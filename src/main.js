@@ -10,6 +10,7 @@ import { initPinCards } from './js/pin-cards.js';
 import { initTitleMotion } from './js/title-motion.js';
 import { initDotGlobes } from './js/dot-globe.js';
 import { initBdRing } from './js/bd-ring.js';
+import { initHexWall } from './js/hex-wall.js';
 
 initI18n();
 initTitleMotion(); // after i18n, so Bangla titles split by word
@@ -22,3 +23,4 @@ initScatter();
 initPinCards();
 initDotGlobes();
 initBdRing();
+initHexWall();

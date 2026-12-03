@@ -1,7 +1,9 @@
-<!-- CTA — Figma 249:22319 (panel 1820 wide with 50px page margin) -->
+<!-- CTA — Figma 249:22319 (panel 1820 wide with 50px page margin).
+     The background is the still Figma image; js/hex-wall.js swaps in the live 3D hexagon wall when the
+     panel nears the screen (not with reduced motion or without WebGL). -->
 <section aria-labelledby="cta-title" class="px-3 md:px-6 desk:px-[50px]">
-  <div class="relative isolate mx-auto max-w-[1820px] overflow-hidden rounded-2xl border border-primary bg-primary">
-    <img src="/images/cta-bg.webp" alt="" width="1820" height="611" class="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-right select-none" loading="lazy" />
+  <div data-hex-wall class="relative isolate mx-auto max-w-[1820px] overflow-hidden rounded-2xl border border-primary bg-primary">
+    <img src="/images/cta-bg.webp" alt="" width="1818" height="609" class="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-right select-none" loading="lazy" />
     <div class="container-x py-16 md:py-20 desk:py-[119px]">
       <h2 id="cta-title" data-title-anim="track" class="max-w-[900px] text-[40px] leading-[1.1] font-extrabold tracking-[-0.019em] text-soft md:text-[64px] desk:text-[96px] desk:leading-[110px]">
         <span class="tm-line"><span data-i18n="cta.title_1">Open your clinic on</span></span>
