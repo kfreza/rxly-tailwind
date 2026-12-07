@@ -11,7 +11,7 @@
     </header>
 
     <!-- Fanned step cards: stacked on mobile/tablet, fanned (±5°) from 1200px -->
-    <ol data-scatter data-start="0.8" data-end="0.2" class="reveal mx-auto mt-10 grid max-w-[464px] gap-6 desk:mt-[52px] desk:max-w-none desk:grid-cols-3">
+    <ol data-scatter data-start="0.8" data-end="0.2" class="reveal mx-auto mt-10 grid max-w-[464px] gap-6 md:max-w-none md:grid-cols-2 desk:mt-[52px] desk:grid-cols-3">
       <!-- Step 1 (249:22626) -->
       <li class="step-card" data-scatter-item data-offset="-101.6" data-rot="-5" data-y="0" data-z="1">
         <p class="step-card__label desk:-mt-[7px]" data-i18n="how.step1_label">STEP - 01</p>
@@ -64,7 +64,7 @@
       </li>
 
       <!-- Step 3 (249:22745) -->
-      <li class="step-card" data-scatter-item data-offset="102.5" data-rot="5" data-y="5" data-z="3">
+      <li class="step-card md:col-span-2 desk:col-span-1" data-scatter-item data-offset="102.5" data-rot="5" data-y="5" data-z="3">
         <p class="step-card__label desk:mt-[2.5px]" data-i18n="how.step3_label">STEP - 03</p>
         <h3 class="step-card__title desk:mt-[14px]" data-i18n="how.step3_title">Call the next patient</h3>
         <p class="step-card__body" data-i18n="how.step3_body">The television updates, the next patient gets a text, the pad opens with their history. The cash is counted for you at the end of the day.</p>
