@@ -2,9 +2,9 @@
 <section id="top" class="relative isolate -mt-[76px] overflow-hidden pt-[124px] pb-16 desk:-mt-[109px] desk:pt-[190px] desk:pb-[120px]">
   <!-- Background waves (249:22254) + corner glow (345:7) -->
   <picture>
-    <source type="image/avif" srcset="/images/hero-bg-waves-1920.avif 1920w, /images/hero-bg-waves-3840.avif 3840w" sizes="1920px" />
-    <source type="image/webp" srcset="/images/hero-bg-waves-1920.webp 1920w, /images/hero-bg-waves-3840.webp 3840w" sizes="1920px" />
-    <img src="/images/hero-bg-waves-3840.webp" alt="" width="1920" height="1024" class="pointer-events-none absolute top-0 left-1/2 -z-10 h-[1024px] w-[1920px] max-w-none -translate-x-1/2 select-none" fetchpriority="low" decoding="async" />
+    <source type="image/avif" srcset="/images/hero-bg-waves-1920.avif 1920w, /images/hero-bg-waves-3840.avif 3840w" sizes="(min-width: 1920px) 100vw, 1920px" />
+    <source type="image/webp" srcset="/images/hero-bg-waves-1920.webp 1920w, /images/hero-bg-waves-3840.webp 3840w" sizes="(min-width: 1920px) 100vw, 1920px" />
+    <img src="/images/hero-bg-waves-3840.webp" alt="" width="1920" height="1024" class="pointer-events-none absolute top-0 left-1/2 -z-10 h-auto w-[max(1920px,100vw)] max-w-none -translate-x-1/2 select-none" fetchpriority="low" decoding="async" />
   </picture>
   <img src="/images/hero-glow-ellipse.svg" alt="" class="pointer-events-none absolute -top-[308px] -left-[291px] -z-10 size-[655px] max-w-none select-none" />
 
