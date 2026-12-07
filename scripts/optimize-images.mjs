@@ -25,7 +25,7 @@ const DISPLAY = {
   'hero-bg-waves.png': [1920, true],
   'hero-desk.png': [1174, true],
   'screens-panel-bg.png': [1376, true],
-  'screens-desk.jpg': [779, true],
+  'screens-desk.png': [779, true],
   'screens-room.jpg': [779, true],
   'screens-pad.jpg': [779, true],
   'faq-dome.png': [603, true],
