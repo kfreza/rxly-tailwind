@@ -518,25 +518,6 @@
     background-size: 100% 100%;
   }
 
-  /* FAQ glow behind the dome (Figma 249:22182). The Figma PNG exported fully transparent, so the
-     blurred circle is rebuilt as a gradient: #beebf8, Gaussian sigma ~150px inside the 812px frame.
-     Peak alpha 0.55 matches what the hero's blurred circle (hero-glow-ellipse.svg) actually renders,
-     so both light sections glow alike. Desktop only, as in Figma. */
-  .faq-glow {
-    background: radial-gradient(
-      circle closest-side,
-      rgb(190 235 248 / 0.55) 0%,
-      rgb(190 235 248 / 0.52) 12.5%,
-      rgb(190 235 248 / 0.44) 25%,
-      rgb(190 235 248 / 0.33) 37.5%,
-      rgb(190 235 248 / 0.22) 50%,
-      rgb(190 235 248 / 0.13) 62.5%,
-      rgb(190 235 248 / 0.07) 75%,
-      rgb(190 235 248 / 0.03) 87.5%,
-      rgb(190 235 248 / 0) 100%
-    );
-  }
-
   /* FAQ — Figma 249:22276: rows 83px, question 18/27 medium, icon 35 circle #f2f1f3 */
   .faq-item {
     @apply relative border-b border-line;
