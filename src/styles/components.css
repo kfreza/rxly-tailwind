@@ -308,13 +308,13 @@
     animation-delay: 0.12s;
   }
   /* Patient's phone: the two phones arrive one after the other inside their box */
-  .screen-panel.is-entering .screen-phones > img {
+  .screen-panel.is-entering .screen-phones > picture {
     animation: tab-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  .screen-panel.is-entering .screen-phones > img:first-child {
+  .screen-panel.is-entering .screen-phones > picture:first-child {
     animation-delay: 0.2s;
   }
-  .screen-panel.is-entering .screen-phones > img:last-child {
+  .screen-panel.is-entering .screen-phones > picture:last-child {
     animation-delay: 0.28s;
   }
   @keyframes tab-in {
