@@ -72,7 +72,7 @@ export function mountHexWall(panel, reduced) {
   } catch {
     return; // no WebGL: keep the still image
   }
-  if (img) img.after(canvas, shade);
+  if (img) (img.closest('picture') ?? img).after(canvas, shade);
   else panel.prepend(canvas, shade);
   canvas.style.opacity = '0';
 

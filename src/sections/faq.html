@@ -19,7 +19,11 @@
       </div>
       <!-- Dome (Figma 364:2): image enlarged and cropped inside a 467×478 frame -->
       <div aria-hidden="true" class="pointer-events-none relative mx-auto mt-8 aspect-[467/478] w-[260px] overflow-hidden select-none md:w-[340px] desk:absolute desk:top-[260px] desk:-left-10 desk:mt-0 desk:w-[380px] wide:-left-[186px] wide:w-[467px]">
-        <img src="/images/faq-dome.webp" alt="" width="1210" height="1100" class="absolute top-[-8.45%] left-[-17.81%] h-[114.8%] w-[129.03%] max-w-none" loading="lazy" />
+        <picture>
+          <source type="image/avif" srcset="/images/faq-dome-603.avif 603w, /images/faq-dome-1206.avif 1206w, /images/faq-dome-1809.avif 1809w" sizes="(min-width: 1440px) 603px, (min-width: 1200px) 490px, (min-width: 768px) 439px, 335px" />
+          <source type="image/webp" srcset="/images/faq-dome-603.webp 603w, /images/faq-dome-1206.webp 1206w, /images/faq-dome-1809.webp 1809w" sizes="(min-width: 1440px) 603px, (min-width: 1200px) 490px, (min-width: 768px) 439px, 335px" />
+          <img src="/images/faq-dome-1809.webp" alt="" width="1210" height="1100" class="absolute top-[-8.45%] left-[-17.81%] h-[114.8%] w-[129.03%] max-w-none" loading="lazy" />
+        </picture>
       </div>
     </div>
 

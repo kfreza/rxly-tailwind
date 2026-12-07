@@ -1,45 +1,113 @@
-// Convert heavy PNG/JPG in public/images (flat folder, <section>-<what>.<ext>) to WebP at 2× their largest display size,
-// move the originals to design/source-images/, and rewrite references in src/ + index.html.
-// Usage: node scripts/optimize-images.mjs
+// Build public/images/*.{avif,webp} from the masters in design/source-images.
+// Usage: node scripts/optimize-images.mjs   (idempotent — sources are never modified)
+//
+// Every image ships in two formats. AVIF is the one browsers actually use; WebP is the
+// fallback for older Safari/Android, served through <picture>. Measured on this set, AVIF q65
+// is both smaller AND higher quality than WebP q80 everywhere — e.g. screens-panel-bg goes
+// 435 KB @ 31.2 dB -> 273 KB @ 40.2 dB. That efficiency is what pays for 3x resolution.
+//
+// DISPLAY is the largest CSS width the image is ever shown at. Big images get 1x/2x/3x
+// variants and a srcset, so a phone never downloads desktop pixels; small ones ship a single
+// 3x file, because a srcset would cost more in markup than it saves in bytes. Every width is
+// capped at the master's own width — several masters cannot reach 3x (see README note below).
 import sharp from 'sharp';
-import { readdirSync, statSync, readFileSync, writeFileSync, mkdirSync, renameSync, existsSync } from 'node:fs';
-import { join, dirname, relative } from 'node:path';
+import { readdirSync, statSync, unlinkSync, mkdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 
-const PUB = 'public/images';
-const SRC_KEEP = 'design/source-images';
-const MIN_BYTES = 40 * 1024;
-// largest CSS width the image is shown at (px); output = 2× (capped at source width)
+const SRC = 'design/source-images';
+const OUT = 'public/images';
+
+// master filename: [largest CSS width shown, responsive?, explicit widths?]
+// The third entry overrides the 1x/2x/3x ladder. It exists for CSS backgrounds, where
+// image-set() can only key off device pixel ratio, not element size: a DPR-3 phone would
+// otherwise pull a 3900px file for an element a few hundred px wide.
 const DISPLAY = {
-  'faq-dome.png': 603, 'how-stethoscope.png': 293,
-  'feature-pad.png': 416, 'feature-cash.png': 416, 'feature-video.png': 538,
-  'feature-cash-bg.png': 464, 'feature-glow-card-bg.png': 1300, 'feature-video-bg.png': 586,
-  'screens-panel-bg.png': 1440, 'screens-card-waves.png': 554, 'screens-book.png': 200, 'screens-status.png': 200,
-  'screens-desk.jpg': 798, 'screens-room.jpg': 798, 'screens-pad.jpg': 798,
-  'hero-desk.png': 1174, 'hero-bg-waves.png': 1920, 'cta-bg.png': 1820, 'pricing-bg.png': 1920,
+  'hero-bg-waves.png': [1920, true],
+  'hero-desk.png': [1174, true],
+  'screens-panel-bg.png': [1376, true],
+  'screens-desk.jpg': [779, true],
+  'screens-room.jpg': [779, true],
+  'screens-pad.jpg': [779, true],
+  'faq-dome.png': [603, true],
+  'pricing-bg.png': [1920, true],
+  'cta-bg.png': [1820, true],
+  'feature-video.png': [538, true],
+  'feature-glow-card-bg.png': [1300, true, [1300, 2600]],
+  'screens-book.png': [200, false],
+  'screens-status.png': [200, false],
+  'screens-card-waves.png': [554, false],
+  'feature-pad.png': [416, false],
+  'feature-cash.png': [416, false],
+  'feature-cash-bg.png': [464, false],
+  'feature-video-bg.png': [586, false],
+  'how-stethoscope.png': [293, false],
 };
 
-const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
-const targets = walk(PUB).filter((f) => /\.(png|jpe?g)$/i.test(f) && statSync(f).size > MIN_BYTES);
+const AVIF = { quality: 65, effort: 4 };
+const WEBP = { quality: 80, effort: 6, alphaQuality: 90 };
 
-const renames = [];
-for (const file of targets) {
-  const rel = relative(PUB, file).split('\\').join('/');
-  const out = file.replace(/\.(png|jpe?g)$/i, '.webp');
-  const meta = await sharp(file).metadata();
-  const width = Math.min(meta.width, (DISPLAY[rel] ?? 960) * 2);
-  // .rotate() with no args applies EXIF orientation (some Figma exports are rotated JPEGs)
-  await sharp(file).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 80, effort: 6, alphaQuality: 90 }).toFile(out);
-  const before = statSync(file).size, after = statSync(out).size;
-  const keep = join(SRC_KEEP, rel);
-  mkdirSync(dirname(keep), { recursive: true });
-  renameSync(file, keep);
-  renames.push([`/images/${rel}`, `/images/${rel.replace(/\.(png|jpe?g)$/i, '.webp')}`]);
-  console.log(`${rel.padEnd(28)} ${(before / 1024).toFixed(0).padStart(6)} KB -> ${(after / 1024).toFixed(0).padStart(5)} KB  (${width}px)`);
+const base = (f) => f.replace(/\.(png|jpe?g)$/i, '');
+const kb = (b) => (b / 1024).toFixed(0).padStart(6);
+
+if (!existsSync(OUT)) mkdirSync(OUT, { recursive: true });
+
+const expected = new Set();
+const manifest = [];
+
+for (const [file, [css, responsive, explicit]] of Object.entries(DISPLAY)) {
+  const src = join(SRC, file);
+  if (!existsSync(src)) {
+    console.log(`SKIP (no master) ${file}`);
+    continue;
+  }
+  const meta = await sharp(src).metadata();
+  // EXIF orientation 5-8 means .rotate() swaps the axes, so measure the rotated master
+  const srcW = meta.orientation >= 5 ? meta.height : meta.width;
+
+  const wanted = explicit ?? (responsive ? [css, css * 2, css * 3] : [css * 3]);
+  // Cap at the master, then drop steps that land within 15% of the one below: when 3x is
+  // capped it often collapses onto 2x, and two near-identical files help nobody.
+  const widths = [...new Set(wanted.map((w) => Math.min(w, srcW)))]
+    .sort((a, b) => a - b)
+    .filter((w, i, all) => i === 0 || w >= all[i - 1] * 1.15);
+
+  const variants = [];
+  for (const w of widths) {
+    const stem = responsive ? `${base(file)}-${w}` : base(file);
+    const pipe = () => sharp(src).rotate().resize({ width: w, withoutEnlargement: true });
+    const avif = join(OUT, `${stem}.avif`);
+    const webp = join(OUT, `${stem}.webp`);
+    const info = await pipe().avif(AVIF).toFile(avif);
+    await pipe().webp(WEBP).toFile(webp);
+    expected.add(`${stem}.avif`).add(`${stem}.webp`);
+    variants.push({ w, h: info.height, avif: statSync(avif).size, webp: statSync(webp).size });
+  }
+
+  const capped = css * 3 > srcW;
+  const dpr = (widths.at(-1) / css).toFixed(1);
+  manifest.push({ file, css, responsive, srcW, dpr, capped, variants });
+  console.log(
+    `${base(file).padEnd(24)} ${String(css).padStart(4)}css  ${dpr}x${capped ? '*' : ' '}  ` +
+      variants.map((v) => `${v.w}px ${kb(v.avif)}/${kb(v.webp)}KB`).join('  '),
+  );
 }
 
-const codeFiles = ['index.html', ...walk('src').filter((f) => /\.(html|css|js)$/.test(f))];
-for (const f of codeFiles) {
-  let s = readFileSync(f, 'utf8'); const orig = s;
-  for (const [a, b] of renames) s = s.split(a).join(b);
-  if (s !== orig) { writeFileSync(f, s); console.log(`updated refs: ${f}`); }
+// Drop files this run superseded (old single-size exports, earlier hand-made hero variants).
+const keep = new RegExp(`^(${Object.keys(DISPLAY).map(base).join('|')})(-\\d+)?\\.(avif|webp|png|jpe?g)$`);
+let removed = 0;
+for (const f of readdirSync(OUT)) {
+  if (keep.test(f) && !expected.has(f)) {
+    unlinkSync(join(OUT, f));
+    console.log(`removed stale  ${f}`);
+    removed++;
+  }
+}
+
+const total = manifest.reduce((t, m) => t + m.variants.at(-1).avif, 0);
+console.log(`\n${manifest.length} images, ${expected.size} files written, ${removed} stale removed`);
+console.log(`largest AVIF of each: ${(total / 1024).toFixed(0)} KB total`);
+const short = manifest.filter((m) => m.capped);
+if (short.length) {
+  console.log(`\n* master too small for 3x — re-export from Figma to go sharper:`);
+  for (const m of short) console.log(`    ${m.file.padEnd(24)} ${m.srcW}px master, ${m.dpr}x at ${m.css}css`);
 }

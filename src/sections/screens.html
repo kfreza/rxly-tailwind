@@ -28,13 +28,21 @@
 
       <!-- Panel frame (301:4937) -->
       <div data-tab-frame class="reveal relative isolate mt-6 overflow-hidden rounded-[20px] bg-white p-4 md:p-6 desk:px-8 desk:pt-6 desk:pb-6">
-        <img src="/images/screens-panel-bg.webp" alt="" class="pointer-events-none absolute inset-0 -z-10 size-full object-cover" loading="lazy" />
+        <picture>
+          <source type="image/avif" srcset="/images/screens-panel-bg-1376.avif 1376w, /images/screens-panel-bg-2752.avif 2752w" sizes="(min-width: 1440px) 1376px, calc(100vw - 64px)" />
+          <source type="image/webp" srcset="/images/screens-panel-bg-1376.webp 1376w, /images/screens-panel-bg-2752.webp 2752w" sizes="(min-width: 1440px) 1376px, calc(100vw - 64px)" />
+          <img src="/images/screens-panel-bg-2752.webp" alt="" class="pointer-events-none absolute inset-0 -z-10 size-full object-cover" loading="lazy" />
+        </picture>
 
         <!-- Front desk -->
         <div role="tabpanel" id="panel-desk" aria-labelledby="tab-desk" class="screen-panel">
           <h3 class="screen-panel__name" data-i18n="screens.tab_desk">Front desk</h3>
           <div class="screen-panel__grid">
             <div class="screen-copy">
+              <picture>
+                <source type="image/avif" srcset="/images/screens-card-waves.avif" />
+                <img src="/images/screens-card-waves.webp" alt="" class="pointer-events-none absolute inset-0 -z-10 size-full" loading="lazy" />
+              </picture>
               <h4 class="feature-title" data-i18n="screens.desk_title">The whole day on one board</h4>
               <p class="mt-2 text-base leading-6 text-pretty text-body" data-i18n="screens.desk_body">Sittings, floors and rooms across the top; quick booking on the left; the queue in four lanes on the right. The desk never opens a second screen.</p>
               <ul class="mt-6 flex max-w-[390px] flex-col gap-3">
@@ -45,7 +53,11 @@
             </div>
             <figure class="screen-browser">
               <div class="screen-browser__bar"><span class="screen-browser__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="screen-browser__url">apollo.rxly.net/desk</span></div>
-              <img src="/images/screens-desk.webp" alt="The front desk screen" width="1174" height="732" class="screen-browser__img" loading="lazy" />
+              <picture>
+                <source type="image/avif" srcset="/images/screens-desk-779.avif 779w, /images/screens-desk-1558.avif 1558w, /images/screens-desk-2160.avif 2160w" sizes="(min-width: 1440px) 779px, (min-width: 1200px) 57vw, calc(100vw - 96px)" />
+                <source type="image/webp" srcset="/images/screens-desk-779.webp 779w, /images/screens-desk-1558.webp 1558w, /images/screens-desk-2160.webp 2160w" sizes="(min-width: 1440px) 779px, (min-width: 1200px) 57vw, calc(100vw - 96px)" />
+                <img src="/images/screens-desk-2160.webp" alt="The front desk screen" width="1174" height="732" class="screen-browser__img" loading="lazy" />
+              </picture>
             </figure>
           </div>
         </div>
@@ -55,6 +67,10 @@
           <h3 class="screen-panel__name" data-i18n="screens.tab_room">Doctor's room</h3>
           <div class="screen-panel__grid">
             <div class="screen-copy">
+              <picture>
+                <source type="image/avif" srcset="/images/screens-card-waves.avif" />
+                <img src="/images/screens-card-waves.webp" alt="" class="pointer-events-none absolute inset-0 -z-10 size-full" loading="lazy" />
+              </picture>
               <h4 class="feature-title" data-i18n="screens.room_title">The next patient, one key away</h4>
               <p class="mt-2 text-base leading-6 text-pretty text-body" data-i18n="screens.room_body">The doctor sees who is waiting, calls the next, and has their earlier visits and reports on the same screen as the pad.</p>
               <ul class="mt-6 flex max-w-[390px] flex-col gap-3">
@@ -65,7 +81,11 @@
             </div>
             <figure class="screen-browser">
               <div class="screen-browser__bar"><span class="screen-browser__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="screen-browser__url">apollo.rxly.net/room</span></div>
-              <img src="/images/screens-room.webp" alt="The doctor's room screen" width="1174" height="732" class="screen-browser__img" loading="lazy" />
+              <picture>
+                <source type="image/avif" srcset="/images/screens-room-779.avif 779w, /images/screens-room-1558.avif 1558w, /images/screens-room-2160.avif 2160w" sizes="(min-width: 1440px) 779px, (min-width: 1200px) 57vw, calc(100vw - 96px)" />
+                <source type="image/webp" srcset="/images/screens-room-779.webp 779w, /images/screens-room-1558.webp 1558w, /images/screens-room-2160.webp 2160w" sizes="(min-width: 1440px) 779px, (min-width: 1200px) 57vw, calc(100vw - 96px)" />
+                <img src="/images/screens-room-2160.webp" alt="The doctor's room screen" width="1174" height="732" class="screen-browser__img" loading="lazy" />
+              </picture>
             </figure>
           </div>
         </div>
@@ -75,6 +95,10 @@
           <h3 class="screen-panel__name" data-i18n="screens.tab_pad">Prescription pad</h3>
           <div class="screen-panel__grid">
             <div class="screen-copy">
+              <picture>
+                <source type="image/avif" srcset="/images/screens-card-waves.avif" />
+                <img src="/images/screens-card-waves.webp" alt="" class="pointer-events-none absolute inset-0 -z-10 size-full" loading="lazy" />
+              </picture>
               <h4 class="feature-title" data-i18n="screens.pad_title">Written in seconds, printed on your paper</h4>
               <p class="mt-2 text-base leading-6 text-pretty text-body" data-i18n="screens.pad_body">Complaints, findings, diagnosis, medicines, advice and the follow-up date, each a few keystrokes. The print matches your pad, and the patient gets a link too.</p>
               <ul class="mt-6 flex max-w-[390px] flex-col gap-3">
@@ -85,7 +109,11 @@
             </div>
             <figure class="screen-browser">
               <div class="screen-browser__bar"><span class="screen-browser__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="screen-browser__url">apollo.rxly.net/room/14</span></div>
-              <img src="/images/screens-pad.webp" alt="The prescription pad screen" width="1174" height="732" class="screen-browser__img" loading="lazy" />
+              <picture>
+                <source type="image/avif" srcset="/images/screens-pad-779.avif 779w, /images/screens-pad-1558.avif 1558w, /images/screens-pad-2160.avif 2160w" sizes="(min-width: 1440px) 779px, (min-width: 1200px) 57vw, calc(100vw - 96px)" />
+                <source type="image/webp" srcset="/images/screens-pad-779.webp 779w, /images/screens-pad-1558.webp 1558w, /images/screens-pad-2160.webp 2160w" sizes="(min-width: 1440px) 779px, (min-width: 1200px) 57vw, calc(100vw - 96px)" />
+                <img src="/images/screens-pad-2160.webp" alt="The prescription pad screen" width="1174" height="732" class="screen-browser__img" loading="lazy" />
+              </picture>
             </figure>
           </div>
         </div>
@@ -95,6 +123,10 @@
           <h3 class="screen-panel__name" data-i18n="screens.tab_phone">Patient's phone</h3>
           <div class="screen-panel__grid">
             <div class="screen-copy">
+              <picture>
+                <source type="image/avif" srcset="/images/screens-card-waves.avif" />
+                <img src="/images/screens-card-waves.webp" alt="" class="pointer-events-none absolute inset-0 -z-10 size-full" loading="lazy" />
+              </picture>
               <h4 class="feature-title" data-i18n="screens.phone_title">Booking and waiting, from any phone</h4>
               <p class="mt-2 text-base leading-6 text-pretty text-body" data-i18n="screens.phone_body">No app. The booking page works on the cheapest phone in the queue, and the status page updates by itself while they wait.</p>
               <ul class="mt-6 flex max-w-[390px] flex-col gap-3">
@@ -104,8 +136,14 @@
               </ul>
             </div>
             <div class="screen-phones flex items-center justify-center gap-4 rounded-2xl border border-line bg-soft p-4 md:gap-8 md:p-6">
-              <img src="/images/screens-book.webp" alt="The booking page on a phone" class="h-auto max-h-[400px] w-[44%] max-w-[200px] object-contain" loading="lazy" />
-              <img src="/images/screens-status.webp" alt="The live queue page on a phone" class="h-auto max-h-[400px] w-[44%] max-w-[200px] object-contain" loading="lazy" />
+              <picture>
+                <source type="image/avif" srcset="/images/screens-book.avif" />
+                <img src="/images/screens-book.webp" alt="The booking page on a phone" width="780" height="1688" class="h-auto max-h-[400px] w-[44%] max-w-[200px] object-contain" loading="lazy" />
+              </picture>
+              <picture>
+                <source type="image/avif" srcset="/images/screens-status.avif" />
+                <img src="/images/screens-status.webp" alt="The live queue page on a phone" width="780" height="1688" class="h-auto max-h-[400px] w-[44%] max-w-[200px] object-contain" loading="lazy" />
+              </picture>
             </div>
           </div>
         </div>

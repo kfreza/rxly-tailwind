@@ -331,8 +331,6 @@
   }
   .screen-copy {
     @apply relative isolate overflow-hidden rounded-lg border border-line bg-white p-6 md:p-10 desk:h-[470px] desk:px-[65px] desk:pt-[65px];
-    background-image: url('/images/screens-card-waves.webp');
-    background-size: 100% 100%;
   }
   .screen-check {
     @apply flex items-start gap-3 text-sm leading-5 text-body;
@@ -503,6 +501,21 @@
   }
   .plan__features img {
     @apply mt-0.5 size-6 shrink-0 wide:mt-0;
+  }
+
+  /* Feature-card glows: Figma's blurred backdrops, AVIF with a WebP fallback. */
+  .feature-glow-bg {
+    background-image: url('/images/feature-glow-card-bg-2600.webp');
+    background-image: image-set(
+      url('/images/feature-glow-card-bg-1300.avif') 1x,
+      url('/images/feature-glow-card-bg-2600.avif') 2x
+    );
+    background-size: 100% 100%;
+  }
+  .feature-video-bg {
+    background-image: url('/images/feature-video-bg.webp');
+    background-image: image-set(url('/images/feature-video-bg.avif') type('image/avif'));
+    background-size: 100% 100%;
   }
 
   /* FAQ glow behind the dome (Figma 249:22182). The Figma PNG exported fully transparent, so the

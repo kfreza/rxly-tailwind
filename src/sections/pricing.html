@@ -3,7 +3,11 @@
      Figma row as you scroll through [data-pin-spacer]. See js/pin-cards.js. -->
 <section id="pricing" data-pricing data-billing="monthly" data-pin-section class="relative isolate">
   <div class="pin-stage relative isolate overflow-x-clip pt-24 pb-20 desk:pt-[120px] desk:pb-[121px]" data-pin-stage>
-  <img src="/images/pricing-bg.webp" alt="" width="1920" height="1068" class="pointer-events-none absolute top-0 left-1/2 -z-10 h-[1068px] w-[1920px] max-w-none -translate-x-1/2 rotate-180 select-none" loading="lazy" />
+  <picture>
+    <source type="image/avif" srcset="/images/pricing-bg-1920.avif 1920w, /images/pricing-bg-3840.avif 3840w" sizes="1920px" />
+    <source type="image/webp" srcset="/images/pricing-bg-1920.webp 1920w, /images/pricing-bg-3840.webp 3840w" sizes="1920px" />
+    <img src="/images/pricing-bg-3840.webp" alt="" width="1920" height="1068" class="pointer-events-none absolute top-0 left-1/2 -z-10 h-[1068px] w-[1920px] max-w-none -translate-x-1/2 rotate-180 select-none" loading="lazy" />
+  </picture>
   <img src="/images/pricing-overlay.svg" alt="" class="pointer-events-none absolute top-0 left-1/2 -z-10 h-[1068px] w-[1920px] max-w-none -translate-x-1/2 select-none" loading="lazy" />
 
   <div class="container-x pin-fit" data-pin-fit>
