@@ -29,6 +29,29 @@ so these are the only names available.
 | `xxl` | ≥ 1400 | (available; unused so far) |
 | `wide` | ≥ 1440 | Not a Bootstrap size — Figma's content width, where the pinned desktop refinements (hero float cards, FAQ dome, Bangladesh dots) reach their design values |
 
+### Section spacing
+
+One scale, stepping with the breakpoints. `py` on the section; `xl` keeps the Figma values.
+
+| Band | Section padding | Gap between sections |
+|---|---|---|
+| < 768 | 48 | 96 |
+| `md` 768–991 | 64 | 128 |
+| `lg` 992–1199 | 80 | 160 |
+| `xl` ≥ 1200 | 120 | 240 |
+
+Three sections do not take the plain value, and the reasons matter:
+
+- **hero** — its `pt` is nav clearance, not a gap. The section is pulled under the fixed
+  nav with a negative margin, so the real gap is `pt − |mt|`: 124/140/156 over a 76px nav
+  gives 48/64/80. At `xl` the nav is 109 and `pt` is Figma's 190.
+- **features** — no top padding at all; the hero's bottom padding serves that boundary.
+- **bangladesh** — `xl:pb-193` is 73px of ring hanging below the cards plus the 120 gap.
+  The ring is absolutely positioned so it adds no layout height. Below `xl` it sits in
+  normal flow and needs nothing extra, so the plain scale applies there.
+
+The footer keeps its own tighter rhythm (32/40) and does not follow this scale.
+
 ## Folder structure
 
 ```
