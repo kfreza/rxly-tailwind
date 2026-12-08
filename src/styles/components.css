@@ -134,7 +134,7 @@
 
   /* Section heading + hand-drawn underline on the highlighted word */
   .section-title {
-    @apply text-[32px] leading-[1.15] font-bold tracking-[-0.025em] text-ink md:text-[40px] xl:text-[48px] xl:leading-[50.4px];
+    @apply text-[clamp(30px,7.7vw,40px)] leading-[1.15] font-bold tracking-[-0.025em] text-ink md:text-[40px] xl:text-[48px] xl:leading-[50.4px];
   }
   .mark {
     @apply relative inline-block font-medium whitespace-nowrap text-primary;
