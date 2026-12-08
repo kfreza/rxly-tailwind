@@ -442,6 +442,18 @@
   [aria-pressed='true'] > .billing-badge {
     @apply bg-white/20 text-white;
   }
+  /* Hero background waves. The image renders 1920x1024 at every width below 1920, so from
+     320 to about 690 it is taller than the hero box and overflow-hidden cuts the wave at a
+     hard line — which lands just above the next section's pill and eats the gap. Fade it out
+     inside the hero instead. From 768 up the image ends well short of the hero bottom, so no
+     mask: the desktop look is untouched. The mask makes a stacking context, which is why the
+     -z-10 moved from the img to the picture. */
+  @media (width < 48rem) {
+    .hero-waves {
+      mask-image: linear-gradient(to top, transparent 40px, #000 160px);
+    }
+  }
+
   /* Pricing pinned stage (js/pin-cards.js). The stage (background + heading + cards) pins under
      the nav ONLY when the whole Figma section (120px + content + 121px) fits the window at real
      size — js adds .is-pinned. Otherwise the section scrolls normally (exact Figma layout) and the
