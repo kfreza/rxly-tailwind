@@ -362,7 +362,7 @@
 
   /* How it works — step cards (Figma 249:22712: 464×485, bg #f5f7fa, r16) */
   .step-card {
-    @apply relative flex list-none flex-col rounded-2xl border border-transparent p-[23px] pt-[30px] will-change-transform xl:min-h-[485px];
+    @apply relative flex list-none flex-col rounded-2xl border border-transparent p-4 pt-5 will-change-transform sm:p-[23px] sm:pt-[30px] xl:min-h-[485px];
     /* Figma 249:22627/22713/22746: 1px gradient stroke, #066afe at the top → #e5edf5 at 60% */
     background:
       linear-gradient(#f5f7fa, #f5f7fa) padding-box,
@@ -378,7 +378,7 @@
     @apply mt-[15px] text-base leading-6 text-pretty text-body;
   }
   .step-card__demo {
-    @apply mt-6 shrink-0 rounded-2xl bg-white p-6 xl:mt-auto xl:h-[250px];
+    @apply mt-6 shrink-0 rounded-2xl bg-white p-4 sm:p-6 xl:mt-auto xl:h-[250px];
   }
   .step-card__kicker {
     @apply text-xs leading-3 font-semibold tracking-[0.32px] text-ink uppercase;
