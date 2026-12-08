@@ -456,6 +456,13 @@
       height: calc(100vh - var(--nav-h, 109px));
       /* !important: beats the stage's Tailwind relative / overflow-x-clip utilities */
       overflow: hidden !important;
+      /* The stage is the full window, but the Figma block is a fixed height, so on a tall
+         window there is slack. Centre it — top-aligned, all of it piles up under the cards.
+         pin-cards.js only pins when the block fits, so this never clips. The background and
+         overlay are absolutely positioned and stay anchored to the stage top. */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     [data-pin-section].is-pinned .pin-spacer {
       height: 140vh;
