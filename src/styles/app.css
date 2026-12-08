@@ -9,9 +9,17 @@
    Design tokens — values from Figma frame 249:22153
    --------------------------------------------------------------- */
 @theme {
-  /* Breakpoints: mobile < 768 ≤ tablet < 1200 ≤ desktop (Figma layout) */
+  /* Breakpoints: the Bootstrap 5 scale. 2xl is cleared so only these names exist.
+     mobile < 768 ≤ tablet < 1200 ≤ desktop (xl is where the Figma layout starts). */
+  --breakpoint-sm: 36rem; /* 576 */
   --breakpoint-md: 48rem; /* 768 */
-  --breakpoint-desk: 75rem; /* 1200 — same layout as Figma from here up */
+  --breakpoint-lg: 62rem; /* 992 */
+  --breakpoint-xl: 75rem; /* 1200 — same layout as Figma from here up */
+  --breakpoint-xxl: 87.5rem; /* 1400 */
+  --breakpoint-2xl: initial;
+
+  /* Not a device breakpoint: Figma's content width, where the pinned
+     desktop refinements (dome, float cards, dots) reach their design values. */
   --breakpoint-wide: 90rem; /* 1440 */
 
   /* Colours */

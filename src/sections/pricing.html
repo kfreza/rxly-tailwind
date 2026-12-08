@@ -2,7 +2,7 @@
      Desktop: one pinned stage (background + heading + cards) under the nav; the cards rise into the
      Figma row as you scroll through [data-pin-spacer]. See js/pin-cards.js. -->
 <section id="pricing" data-pricing data-billing="monthly" data-pin-section class="relative isolate">
-  <div class="pin-stage relative isolate overflow-x-clip pt-24 pb-20 desk:pt-[120px] desk:pb-[120px]" data-pin-stage>
+  <div class="pin-stage relative isolate overflow-x-clip pt-24 pb-20 xl:pt-[120px] xl:pb-[120px]" data-pin-stage>
   <picture>
     <source type="image/avif" srcset="/images/pricing-bg-1920.avif 1920w, /images/pricing-bg-3840.avif 3840w" sizes="(min-width: 1920px) 100vw, 1920px" />
     <source type="image/webp" srcset="/images/pricing-bg-1920.webp 1920w, /images/pricing-bg-3840.webp 3840w" sizes="(min-width: 1920px) 100vw, 1920px" />
@@ -21,7 +21,7 @@
       <p class="section-lead mt-4 max-w-[810px]" data-i18n="pricing.lead">Only the number of doctors changes. Start with 14 free days and some free texts; pay by bKash, Nagad or bank, monthly or yearly.</p>
 
       <!-- Billing toggle (249:22426) -->
-      <div class="mt-8 inline-flex items-center rounded-full border border-[#f2f1f3] bg-white p-1 desk:mt-[33.7px]" role="group" aria-label="Billing period">
+      <div class="mt-8 inline-flex items-center rounded-full border border-[#f2f1f3] bg-white p-1 xl:mt-[33.7px]" role="group" aria-label="Billing period">
         <button type="button" data-billing-option="monthly" aria-pressed="true" class="billing-btn billing-btn--monthly" data-i18n="pricing.monthly">Monthly</button>
         <button type="button" data-billing-option="yearly" aria-pressed="false" class="billing-btn billing-btn--yearly">
           <span data-i18n="pricing.yearly">Yearly</span>
@@ -30,7 +30,7 @@
       </div>
     </header>
 
-    <div data-pin-grid class="mt-8 grid gap-6 md:grid-cols-2 desk:grid-cols-3">
+    <div data-pin-grid class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       <!-- Solo (249:22345) -->
       <div class="pin-track" data-pin-track>
         <article class="plan h-full" data-pin-card data-ry="-32">
@@ -70,7 +70,7 @@
       </div>
 
       <!-- Hospital (249:22399) -->
-      <div class="pin-track md:col-span-2 desk:col-span-1" data-pin-track>
+      <div class="pin-track md:col-span-2 xl:col-span-1" data-pin-track>
         <article class="plan h-full" data-pin-card data-ry="32">
         <h3 class="plan__name">Hospital</h3>
         <p class="plan__desc" data-i18n="pricing.hospital_desc">As many doctors as you have</p>

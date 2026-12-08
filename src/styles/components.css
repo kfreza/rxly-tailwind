@@ -134,7 +134,7 @@
 
   /* Section heading + hand-drawn underline on the highlighted word */
   .section-title {
-    @apply text-[32px] leading-[1.15] font-bold tracking-[-0.025em] text-ink md:text-[40px] desk:text-[48px] desk:leading-[50.4px];
+    @apply text-[32px] leading-[1.15] font-bold tracking-[-0.025em] text-ink md:text-[40px] xl:text-[48px] xl:leading-[50.4px];
   }
   .mark {
     @apply relative inline-block font-medium whitespace-nowrap text-primary;
@@ -324,13 +324,13 @@
     }
   }
   .screen-panel__name {
-    @apply text-[28px] leading-tight font-bold text-ink md:text-[40px] desk:text-[48px] desk:leading-[50px];
+    @apply text-[28px] leading-tight font-bold text-ink md:text-[40px] xl:text-[48px] xl:leading-[50px];
   }
   .screen-panel__grid {
-    @apply mt-5 grid gap-6 desk:mt-8 desk:grid-cols-[554fr_798fr];
+    @apply mt-5 grid gap-6 xl:mt-8 xl:grid-cols-[554fr_798fr];
   }
   .screen-copy {
-    @apply relative isolate overflow-hidden rounded-lg border border-line bg-white p-6 md:p-10 desk:h-[470px] desk:px-[65px] desk:pt-[65px];
+    @apply relative isolate overflow-hidden rounded-lg border border-line bg-white p-6 md:p-10 xl:h-[470px] xl:px-[65px] xl:pt-[65px];
   }
   .screen-check {
     @apply flex items-start gap-3 text-sm leading-5 text-body;
@@ -342,7 +342,7 @@
     @apply size-3;
   }
   .screen-browser {
-    @apply flex flex-col overflow-hidden rounded-2xl border border-line bg-soft pr-[9px] pb-[9px] pl-[10px] desk:h-[470px];
+    @apply flex flex-col overflow-hidden rounded-2xl border border-line bg-soft pr-[9px] pb-[9px] pl-[10px] xl:h-[470px];
   }
   .screen-browser__bar {
     @apply flex h-[46px] shrink-0 items-center gap-2 px-[13px];
@@ -362,7 +362,7 @@
 
   /* How it works — step cards (Figma 249:22712: 464×485, bg #f5f7fa, r16) */
   .step-card {
-    @apply relative flex list-none flex-col rounded-2xl border border-transparent p-[23px] pt-[30px] will-change-transform desk:min-h-[485px];
+    @apply relative flex list-none flex-col rounded-2xl border border-transparent p-[23px] pt-[30px] will-change-transform xl:min-h-[485px];
     /* Figma 249:22627/22713/22746: 1px gradient stroke, #066afe at the top → #e5edf5 at 60% */
     background:
       linear-gradient(#f5f7fa, #f5f7fa) padding-box,
@@ -378,7 +378,7 @@
     @apply mt-[15px] text-base leading-6 text-pretty text-body;
   }
   .step-card__demo {
-    @apply mt-6 shrink-0 rounded-2xl bg-white p-6 desk:mt-auto desk:h-[250px];
+    @apply mt-6 shrink-0 rounded-2xl bg-white p-6 xl:mt-auto xl:h-[250px];
   }
   .step-card__kicker {
     @apply text-xs leading-3 font-semibold tracking-[0.32px] text-ink uppercase;
@@ -402,7 +402,7 @@
   /* Built for Bangladesh tiles — Figma 249:22199: 464×132, p24, icon 50, shadow card */
   .bd-tile {
     /* Figma: icon at 25.7 / 25, text at 98 / 24 from the outer edge (1px border inside) */
-    @apply relative z-10 flex gap-[22.3px] rounded-2xl border border-line bg-white p-[23px] pl-[24.7px] shadow-card desk:min-h-[132px];
+    @apply relative z-10 flex gap-[22.3px] rounded-2xl border border-line bg-white p-[23px] pl-[24.7px] shadow-card xl:min-h-[132px];
   }
   .bd-tile__icon {
     @apply mt-px flex size-[50px] shrink-0 items-center justify-center rounded-lg bg-primary/10;
@@ -416,7 +416,7 @@
   /* Figma: dot centre 61px down the 132px card. Between 1200 and 1439 the cards grow taller (text
      wraps), so the dot is centred instead, keeping the top and bottom dots level with the ring. */
   .bd-dot {
-    @apply absolute top-[calc(50%-4px)] wide:top-[56.8px] hidden size-2 rounded-[4px] border-2 border-white bg-primary shadow-[0_0_0_1px_var(--color-primary),0_0_12.8px_rgb(6_106_254/0.4)] desk:block;
+    @apply absolute top-[calc(50%-4px)] wide:top-[56.8px] hidden size-2 rounded-[4px] border-2 border-white bg-primary shadow-[0_0_0_1px_var(--color-primary),0_0_12.8px_rgb(6_106_254/0.4)] xl:block;
   }
 
   /* Pricing — Figma 249:22345 (464×489, p24, r16) */
@@ -466,7 +466,7 @@
     display: none;
   }
   .plan {
-    @apply relative flex flex-col rounded-2xl border border-line bg-white p-[23px] desk:min-h-[489px];
+    @apply relative flex flex-col rounded-2xl border border-line bg-white p-[23px] xl:min-h-[489px];
   }
   .plan--featured {
     @apply border-primary bg-linear-to-b from-white from-[17%] to-[#f2f8ff];
@@ -536,14 +536,14 @@
     @apply flex w-full cursor-pointer items-center justify-between gap-6 pt-6 pb-[23px] text-left transition-[padding] duration-300 ease-out text-base leading-[27px] font-medium text-ink md:text-lg;
   }
   .faq-item:first-child .faq-q {
-    @apply desk:pt-0;
+    @apply xl:pt-0;
   }
   /* Figma: the last question has no divider and no bottom padding (column = 617px) */
   .faq-item:last-child {
-    @apply desk:border-b-0;
+    @apply xl:border-b-0;
   }
   .faq-item:last-child:not([data-open]) .faq-q {
-    @apply desk:pb-0;
+    @apply xl:pb-0;
   }
   .faq-icon {
     @apply flex size-[35px] shrink-0 items-center justify-center rounded-full bg-[#f2f1f3] transition-[rotate,background-color] duration-300 ease-out;

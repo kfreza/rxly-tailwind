@@ -16,12 +16,18 @@ Companion to [BRIEF.md](BRIEF.md). **Status (2026-11-28): all 8 phases done, plu
 
 ## Breakpoints
 
+The Bootstrap 5 breakpoint scale, set in `src/styles/app.css`. Tailwind's `2xl` is cleared,
+so these are the only names available.
+
 | Name | Width | Layout |
 |---|---|---|
-| mobile | < 768 | single column |
+| mobile | < 576 | single column |
+| `sm` | ≥ 576 | nav shows the Start free button |
 | `md` tablet | 768–1199 | 2 columns, hamburger menu |
-| `desk` | **≥ 1200** | **same layout as Figma**; content max 1440, centred |
-| `wide` | ≥ 1440 | Figma's large offsets (hero floating cards, FAQ dome) |
+| `lg` | ≥ 992 | (available; unused so far) |
+| `xl` | **≥ 1200** | **same layout as Figma**; content max 1440, centred |
+| `xxl` | ≥ 1400 | (available; unused so far) |
+| `wide` | ≥ 1440 | Not a Bootstrap size — Figma's content width, where the pinned desktop refinements (hero float cards, FAQ dome, Bangladesh dots) reach their design values |
 
 ## Folder structure
 
