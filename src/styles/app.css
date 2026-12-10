@@ -63,6 +63,15 @@ html[lang='bn'] :is(h3, h4, .faq-q, .step-card__title) {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
+  /* No scrollbar anywhere — the page and every inner scroller still scroll, they just do not
+     draw a bar. On desktop this also gives back the ~15px the gutter used to take, so the
+     layout is the full window width. */
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
   html[lang='bn'] body {
     font-family: var(--font-bn);
     line-height: 1.7;
