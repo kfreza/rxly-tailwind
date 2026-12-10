@@ -15,8 +15,8 @@
            js/dot-globe.js). One frame holds both so the globe keeps the dome's placement at every
            width; Earth centre (364, 321), radius 325 in Figma units. The globe spills past the frame,
            so only the dome's own crop box clips — the frame itself must not. -->
-      <div aria-hidden="true" class="pointer-events-none relative mx-auto mt-8 aspect-[467/478] w-[260px] select-none md:w-[340px] md:-translate-x-[23.77%] xl:absolute xl:translate-x-0 xl:top-[260px] xl:-left-10 xl:mt-0 xl:w-[380px] wide:-left-[186px] wide:w-[467px]">
-        <canvas data-dot-globe class="absolute top-[-0.900%] left-[8.351%] hidden h-[135.983%] w-[139.186%] md:block"></canvas>
+      <div aria-hidden="true" class="pointer-events-none relative mx-auto mt-8 aspect-[467/478] w-[min(260px,67vw)] -translate-x-[23.77%] select-none md:w-[340px] xl:absolute xl:translate-x-0 xl:top-[260px] xl:-left-10 xl:mt-0 xl:w-[380px] wide:-left-[186px] wide:w-[467px]">
+        <canvas data-dot-globe class="absolute top-[-0.900%] left-[8.351%] block h-[135.983%] w-[139.186%]"></canvas>
         <picture class="absolute inset-0 block overflow-hidden">
           <source type="image/avif" srcset="/images/faq-dome-603.avif 603w, /images/faq-dome-1206.avif 1206w, /images/faq-dome-1809.avif 1809w" sizes="(min-width: 1440px) 603px, (min-width: 1200px) 490px, (min-width: 768px) 439px, 335px" />
           <source type="image/webp" srcset="/images/faq-dome-603.webp 603w, /images/faq-dome-1206.webp 1206w, /images/faq-dome-1809.webp 1809w" sizes="(min-width: 1440px) 603px, (min-width: 1200px) 490px, (min-width: 768px) 439px, 335px" />

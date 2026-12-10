@@ -219,15 +219,68 @@
   .icon-btn:active {
     scale: 0.94;
   }
+  /* Below sm the globe and the burger sit side by side as bare icons, same 24px box. Hovering
+     one of them should not plate it while the other stays flat, so drop the tint there — focus
+     keeps its plate, which is the only thing marking keyboard position. */
+  @media (width < 36rem) {
+    .icon-btn[data-lang-toggle]:hover,
+    .icon-btn[data-menu-open]:hover {
+      @apply bg-transparent text-ink;
+    }
+  }
   /* the globe is inline SVG in currentColor, so it turns blue with the text and spins */
   .icon-btn > :is(img, svg) {
     transition: rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .icon-btn[data-lang-toggle]:is(:hover, :focus-visible) > svg {
-    rotate: 180deg;
+  /* The globe's half-spin is driven by the click (js/i18n.js), not by :hover. As a hover rule it
+     parked at 180deg while the pointer stayed on the button after the first click, so the second
+     click had nothing left to turn. */
+  /* Mobile menu (js/nav.js). The panel grows out of the burger's own box into the full screen,
+     then the links stagger in. nav.js measures the button into --clip-* on every open and close,
+     so the shape always starts and ends at wherever the button actually is. --clip-* live on the
+     wrapper, which is also what carries [hidden] and .is-open. */
+  .menu-panel {
+    @apply flex flex-col;
+    clip-path: inset(
+      var(--clip-top, 16px) var(--clip-right, 20px) var(--clip-bottom, calc(100% - 60px))
+        var(--clip-left, calc(100% - 64px)) round 10px
+    );
+    transition: clip-path 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .mobile-link {
-    @apply rounded-lg px-3 py-3 text-lg font-medium text-ink hover:bg-soft;
+  .is-open .menu-panel {
+    clip-path: inset(0px 0px 0px 0px round 0px);
+    /* Not easeOut: that curve is 66% done in 90ms, so the growth is over before it is seen. */
+    transition-duration: 520ms;
+    transition-timing-function: cubic-bezier(0.62, 0.05, 0.22, 1);
+  }
+  .menu-item {
+    opacity: 0;
+    translate: 0 16px;
+    transition:
+      opacity 180ms linear,
+      translate 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .is-open .menu-item {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 320ms;
+    /* 45ms apart, not the 100-150ms the guides suggest: with 8 items that would run 1.2s. */
+    transition-delay: calc(150ms + var(--i, 0) * 45ms);
+  }
+  .menu-link {
+    /* One size at every width, phone and tablet alike. */
+    @apply block border-b border-[#f0f4f9] py-3 text-[24px] font-bold tracking-[-0.025em] text-ink;
+  }
+  /* A media query adds no specificity, so these have to match .is-open's two-class selectors
+     or the 520ms/320ms above keep winning and the menu stays clipped shut. */
+  @media (prefers-reduced-motion: reduce) {
+    .menu-panel,
+    .menu-item,
+    .is-open .menu-panel,
+    .is-open .menu-item {
+      transition-duration: 1ms;
+      transition-delay: 0ms;
+    }
   }
 
   /* Scroll reveal (js/reveal.js adds .is-in) */

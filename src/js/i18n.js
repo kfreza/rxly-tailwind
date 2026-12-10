@@ -49,7 +49,16 @@ export function initI18n() {
   } catch {}
   apply(lang);
 
+  // The globe turns another half-spin on every switch. Cumulative, so it keeps turning the same
+  // way instead of snapping back, and every toggle on the page turns together.
+  let turns = 0;
   document.querySelectorAll('[data-lang-toggle]').forEach((btn) =>
-    btn.addEventListener('click', () => apply(document.documentElement.lang === 'bn' ? 'en' : 'bn')),
+    btn.addEventListener('click', () => {
+      turns += 1;
+      document
+        .querySelectorAll('[data-lang-toggle] svg')
+        .forEach((svg) => (svg.style.rotate = `${turns * 180}deg`));
+      apply(document.documentElement.lang === 'bn' ? 'en' : 'bn');
+    }),
   );
 }

@@ -26,25 +26,47 @@ export function initNav() {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', spy, { passive: true });
 
-  const menu = header.querySelector('[data-menu]');
+  // The menu lives outside <header> (see sections/nav.html), so query the document for it.
+  const menu = document.querySelector('[data-menu]');
   const openBtn = header.querySelector('[data-menu-open]');
   if (!menu || !openBtn) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const EXIT_MS = 180; // must match .menu-panel's closing transition
+  let exitTimer = 0;
 
   const focusables = () =>
     [...menu.querySelectorAll('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
 
+  // The panel is clipped to the burger's own box, so it grows out of the button that was pressed.
+  // Measured on every open and close: the button moves with the gutter and the header's height.
+  const setClipOrigin = () => {
+    const r = openBtn.getBoundingClientRect();
+    menu.style.setProperty('--clip-top', `${Math.round(r.top)}px`);
+    menu.style.setProperty('--clip-right', `${Math.round(window.innerWidth - r.right)}px`);
+    menu.style.setProperty('--clip-bottom', `${Math.round(window.innerHeight - r.bottom)}px`);
+    menu.style.setProperty('--clip-left', `${Math.round(r.left)}px`);
+  };
+
   const open = () => {
+    clearTimeout(exitTimer);
+    setClipOrigin();
     menu.hidden = false;
+    void menu.offsetWidth; // flush the closed clip-path so it is the transition's start value
+    menu.classList.add('is-open');
     openBtn.setAttribute('aria-expanded', 'true');
     document.documentElement.style.overflow = 'hidden';
     focusables()[0]?.focus();
   };
   const close = ({ restoreFocus = true } = {}) => {
     if (menu.hidden) return;
-    menu.hidden = true;
+    setClipOrigin(); // shrink back to where the button is now, not where it was on open
+    menu.classList.remove('is-open');
     openBtn.setAttribute('aria-expanded', 'false');
     document.documentElement.style.overflow = '';
     if (restoreFocus) openBtn.focus();
+    clearTimeout(exitTimer);
+    exitTimer = setTimeout(() => (menu.hidden = true), reduced.matches ? 0 : EXIT_MS);
   };
 
   openBtn.addEventListener('click', open);

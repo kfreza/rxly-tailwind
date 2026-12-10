@@ -50,18 +50,34 @@ async function run(width) {
   check(`${tag} pricing toggle`, monthly.includes('1,000') && yearly.includes('10,000'), `${monthly} → ${yearly}`);
   await page.click('[data-billing-option="monthly"]');
 
-  // Mobile menu
-  if (width < 1200) {
+  // Mobile menu. The panel grows out of the burger (clip-path), so opening and closing are both
+  // animated: wait for the end state instead of reading it in the same tick. Waiting for the
+  // panel to be fully grown also matters because clip-path clips hit-testing — clicking anything
+  // inside it mid-morph would land on whatever is underneath.
+  const openMenu = async () => {
     await page.click('[data-menu-open]');
+    await page.waitForFunction(
+      () => {
+        const p = document.querySelector('.menu-panel');
+        return p && getComputedStyle(p).clipPath.startsWith('inset(0px)');
+      },
+      { timeout: 3000 },
+    );
+  };
+
+  if (width < 1200) {
+    await openMenu();
     const opened = await page.evaluate(() => !document.querySelector('[data-menu]').hidden);
     await page.keyboard.press('Escape');
-    const closed = await page.evaluate(() => document.querySelector('[data-menu]').hidden && document.activeElement.matches('[data-menu-open]'));
+    await page.waitForFunction(() => document.querySelector('[data-menu]').hidden, { timeout: 3000 });
+    const closed = await page.evaluate(
+      () => document.querySelector('[data-menu]').hidden && document.activeElement.matches('[data-menu-open]'),
+    );
     check(`${tag} mobile menu opens and closes with Esc (focus restored)`, opened && closed);
   }
 
-  // Language switch
-  const toggle = width < 768 ? '[data-menu] [data-lang-toggle]' : 'header nav [data-lang-toggle]';
-  if (width < 768) await page.click('[data-menu-open]');
+  // Language switch. The toggle sits in the bar at every width now, so no menu to open.
+  const toggle = 'header nav [data-lang-toggle]';
   await page.click(toggle);
   const bn = await page.evaluate(() => ({
     lang: document.documentElement.lang,
@@ -72,7 +88,6 @@ async function run(width) {
   check(`${tag} switch to Bangla`, bn.lang === 'bn' && /ক্লিনিক/.test(bn.h1) && bn.stored === 'bn' && bn.price === '৳১,০০০', bn.h1);
   await page.reload({ waitUntil: 'networkidle0' });
   check(`${tag} Bangla persists after reload`, await page.evaluate(() => document.documentElement.lang === 'bn'));
-  if (width < 768) await page.click('[data-menu-open]');
   await page.click(toggle);
   check(`${tag} back to English`, await page.evaluate(() => document.documentElement.lang === 'en' && /Run your clinic/.test(document.querySelector('h1').textContent)));
 
