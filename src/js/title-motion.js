@@ -1,7 +1,7 @@
 // Section title entrances; animations live in styles/title-motion.css.
 const SPLIT = { rise: 'masked', blur: 'words', wave: 'chars', flip: 'words', track: 'chars' };
 
-const isHighlight = (el) => el.classList?.contains('mark') || !!el.querySelector?.(':scope > img, :scope > svg');
+const isHighlight = (el) => el.classList?.contains('cs_mark') || !!el.querySelector?.(':scope > img, :scope > svg');
 
 function splitText(textNode, mode, counter) {
   const frag = document.createDocumentFragment();
@@ -13,10 +13,10 @@ function splitText(textNode, mode, counter) {
     }
     if (mode === 'chars') {
       const word = document.createElement('span');
-      word.className = 'tm-w';
+      word.className = 'cs_tm_w';
       for (const ch of part) {
         const c = document.createElement('span');
-        c.className = 'tm-c';
+        c.className = 'cs_tm_c';
         c.textContent = ch;
         c.style.setProperty('--i', counter.n++);
         word.appendChild(c);
@@ -25,12 +25,12 @@ function splitText(textNode, mode, counter) {
       return;
     }
     const w = document.createElement('span');
-    w.className = 'tm-w';
+    w.className = 'cs_tm_w';
     w.textContent = part;
     w.style.setProperty('--i', counter.n++);
     if (mode === 'masked') {
       const m = document.createElement('span');
-      m.className = 'tm-mask';
+      m.className = 'cs_tm_mask';
       m.appendChild(w);
       frag.appendChild(m);
     } else frag.appendChild(w);
@@ -46,14 +46,14 @@ function split(node, mode, counter) {
     }
     if (child.nodeType !== Node.ELEMENT_NODE || /^(br|img|svg)$/i.test(child.tagName)) return;
     if (isHighlight(child)) {
-      child.classList.add('tm-hl');
+      child.classList.add('cs_tm_hl');
       child.style.setProperty('--i', counter.n++);
       if (mode === 'masked') {
         const m = document.createElement('span');
-        m.className = 'tm-mask';
+        m.className = 'cs_tm_mask';
         child.replaceWith(m);
         m.appendChild(child);
-        child.classList.add('tm-w');
+        child.classList.add('cs_tm_w');
       }
       return;
     }
@@ -68,16 +68,16 @@ function prepare(title) {
   if (mode) split(title, mode, { n: 0 });
   if (anim === 'track') {
     // --o = index in line; CSS fakes wide letter-spacing with transforms, no reflow.
-    title.querySelectorAll('.tm-line').forEach((line) => {
-      line.querySelectorAll('.tm-c, .tm-w:not(:has(.tm-c)), .tm-hl').forEach((u, i) => u.style.setProperty('--o', i));
+    title.querySelectorAll('.cs_tm_line').forEach((line) => {
+      line.querySelectorAll('.cs_tm_c, .cs_tm_w:not(:has(.cs_tm_c)), .cs_tm_hl').forEach((u, i) => u.style.setProperty('--o', i));
     });
   }
   if (anim === 'lines') {
     const inner = document.createElement('span');
-    inner.className = 'tm-in';
+    inner.className = 'cs_tm_in';
     while (title.firstChild) inner.appendChild(title.firstChild);
     const mask = document.createElement('span');
-    mask.className = 'tm-mask';
+    mask.className = 'cs_tm_mask';
     mask.appendChild(inner);
     title.appendChild(mask);
   }
@@ -85,15 +85,15 @@ function prepare(title) {
 
 // Rejoin text after the entrance to restore kerning; [data-i18n] spans stay untouched.
 function unsplit(title) {
-  title.querySelectorAll('.tm-c').forEach((c) => c.replaceWith(document.createTextNode(c.textContent)));
-  title.querySelectorAll('.tm-w').forEach((w) => {
-    if (w.classList.contains('mark') || w.querySelector('svg, img')) {
-      w.classList.remove('tm-w');
+  title.querySelectorAll('.cs_tm_c').forEach((c) => c.replaceWith(document.createTextNode(c.textContent)));
+  title.querySelectorAll('.cs_tm_w').forEach((w) => {
+    if (w.classList.contains('cs_mark') || w.querySelector('svg, img')) {
+      w.classList.remove('cs_tm_w');
       w.style.removeProperty('--i');
     } else w.replaceWith(document.createTextNode(w.textContent));
   });
-  title.querySelectorAll('.tm-mask, .tm-in').forEach((m) => m.replaceWith(...m.childNodes));
-  title.querySelectorAll('.tm-hl').forEach((el) => el.classList.remove('tm-hl'));
+  title.querySelectorAll('.cs_tm_mask, .cs_tm_in').forEach((m) => m.replaceWith(...m.childNodes));
+  title.querySelectorAll('.cs_tm_hl').forEach((el) => el.classList.remove('cs_tm_hl'));
   title.querySelectorAll('[style]').forEach((el) => {
     el.style.removeProperty('--i');
     el.style.removeProperty('--o');
@@ -107,19 +107,19 @@ export function initTitleMotion() {
   if (!titles.length) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) {
-    titles.forEach((t) => t.classList.add('tm-play'));
+    titles.forEach((t) => t.classList.add('cs_tm_play'));
     return;
   }
   titles.forEach(prepare);
 
   // tm-done after all animations finish lets CSS drop layers so text renders crisp.
   const finish = (t) => {
-    if (t.classList.contains('tm-done')) return;
-    t.classList.add('tm-done');
+    if (t.classList.contains('cs_tm_done')) return;
+    t.classList.add('cs_tm_done');
     unsplit(t);
   };
   const play = (t) => {
-    t.classList.add('tm-play');
+    t.classList.add('cs_tm_play');
     requestAnimationFrame(() => {
       const running = t.getAnimations({ subtree: true });
       Promise.all(running.map((a) => a.finished.catch(() => {}))).then(() => finish(t));

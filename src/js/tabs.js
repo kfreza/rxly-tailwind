@@ -18,15 +18,15 @@ export function initTabs() {
 
     const placePill = (animate) => {
       if (!pill || !current) return;
-      if (!animate) list.classList.add('no-anim');
+      if (!animate) list.classList.add('cs_no_anim');
       const t = current.getBoundingClientRect();
       const l = list.getBoundingClientRect();
       pill.style.translate = `${t.left - l.left - list.clientLeft}px 0`;
       pill.style.width = `${t.width}px`;
-      list.classList.add('has-pill');
+      list.classList.add('cs_has_pill');
       if (!animate) {
         void pill.offsetWidth;
-        list.classList.remove('no-anim');
+        list.classList.remove('cs_no_anim');
       }
     };
 
@@ -43,11 +43,11 @@ export function initTabs() {
       const to = frame.getBoundingClientRect().height;
       const panel = panelOf(tab);
       if (panel) {
-        panel.classList.remove('is-entering');
+        panel.classList.remove('cs_is_entering');
         void panel.offsetWidth; // reflow restarts the entrance on quick re-clicks
-        panel.classList.add('is-entering');
+        panel.classList.add('cs_is_entering');
         clearTimeout(panel.enterTimer);
-        panel.enterTimer = setTimeout(() => panel.classList.remove('is-entering'), ENTER_MS);
+        panel.enterTimer = setTimeout(() => panel.classList.remove('cs_is_entering'), ENTER_MS);
       }
       if (Math.abs(from - to) < 1) {
         frame.style.removeProperty('transition');

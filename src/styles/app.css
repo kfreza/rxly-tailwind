@@ -42,7 +42,7 @@
 html[lang='bn'] :is(h1, h2) {
   line-height: 1.28;
 }
-html[lang='bn'] :is(h3, h4, .faq-q, .step-card__title) {
+html[lang='bn'] :is(h3, h4, .cs_faq_q, .cs_step_card_title) {
   line-height: 1.5;
 }
 

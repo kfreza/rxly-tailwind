@@ -4,7 +4,7 @@ export function initNav() {
   if (!header) return;
 
   // Scroll-spy: the section crossing 35% down the viewport gets aria-current.
-  const links = [...header.querySelectorAll('nav a.nav-link[href^="#"]')].filter((a) => !a.closest('[data-menu]'));
+  const links = [...header.querySelectorAll('nav a.cs_nav_link[href^="#"]')].filter((a) => !a.closest('[data-menu]'));
   const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
   const spy = () => {
     const line = window.innerHeight * 0.35;
@@ -80,7 +80,7 @@ export function initNav() {
     setClipOrigin();
     menu.hidden = false;
     void menu.offsetWidth; // reflow so the closed clip-path is the transition start
-    menu.classList.add('is-open');
+    menu.classList.add('cs_is_open');
     openBtn.setAttribute('aria-expanded', 'true');
     document.documentElement.style.overflow = 'hidden';
     focusables()[0]?.focus();
@@ -88,7 +88,7 @@ export function initNav() {
   const close = ({ restoreFocus = true } = {}) => {
     if (menu.hidden) return;
     setClipOrigin();
-    menu.classList.remove('is-open');
+    menu.classList.remove('cs_is_open');
     openBtn.setAttribute('aria-expanded', 'false');
     document.documentElement.style.overflow = '';
     if (restoreFocus) openBtn.focus();

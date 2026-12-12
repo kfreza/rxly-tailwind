@@ -21,7 +21,7 @@ await page.goto(url, { waitUntil: 'networkidle0' });
 await page.evaluate(async () => {
   for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
   window.scrollTo(0, 0);
-  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
+  document.querySelectorAll('.cs_reveal').forEach((el) => el.classList.add('cs_is_in'));
 });
 if (click) await page.click(click);
 if (el) await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'start', behavior: 'instant' }), el);

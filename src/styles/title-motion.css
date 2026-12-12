@@ -4,18 +4,18 @@
 [data-title-anim] svg {
   overflow: visible;
 }
-.tm-line {
+.cs_tm_line {
   display: block;
 }
-.tm-lead {
+.cs_tm_lead {
   display: inline-block;
 }
-.tm-w,
-.tm-c {
+.cs_tm_w,
+.cs_tm_c {
   display: inline-block;
 }
 /* Padded so tall glyphs and descenders aren't clipped */
-.tm-mask {
+.cs_tm_mask {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
@@ -25,12 +25,12 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Hidden until played, so the final state never flashes first */
-  .js [data-title-anim]:not(.tm-play) {
+  .cs_js [data-title-anim]:not(.cs_tm_play) {
     opacity: 0;
   }
 
   /* Underline draws along its path after the words land; --tm-draw sets the delay */
-  .tm-play svg path {
+  .cs_tm_play svg path {
     stroke-dasharray: 1;
     animation: tm-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) var(--tm-draw, 0.6s) both;
   }
@@ -46,7 +46,7 @@
   [data-title-anim='rise'] {
     --tm-draw: 0.75s;
   }
-  .tm-play[data-title-anim='rise'] .tm-w {
+  .cs_tm_play[data-title-anim='rise'] .cs_tm_w {
     animation: tm-rise 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     animation-delay: calc(var(--i) * 70ms);
   }
@@ -59,11 +59,11 @@
   [data-title-anim='blur'] {
     --tm-draw: 1s;
   }
-  .tm-play[data-title-anim='blur'] .tm-w {
+  .cs_tm_play[data-title-anim='blur'] .cs_tm_w {
     animation: tm-blur 0.7s ease-out both;
     animation-delay: calc(var(--i) * 60ms);
   }
-  .tm-play[data-title-anim='blur'] .mark {
+  .cs_tm_play[data-title-anim='blur'] .cs_mark {
     animation: tm-slide-r 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
   }
   @keyframes tm-blur {
@@ -83,10 +83,10 @@
   [data-title-anim='wipe'] {
     --tm-draw: 1.05s;
   }
-  .tm-play[data-title-anim='wipe'] .tm-lead {
+  .cs_tm_play[data-title-anim='wipe'] .cs_tm_lead {
     animation: tm-drop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  .tm-play[data-title-anim='wipe'] .mark {
+  .cs_tm_play[data-title-anim='wipe'] .cs_mark {
     animation: tm-wipe 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
   }
   @keyframes tm-drop {
@@ -107,12 +107,12 @@
   [data-title-anim='wave'] {
     --tm-draw: 1.2s;
   }
-  .tm-play[data-title-anim='wave'] .tm-c,
-  .tm-play[data-title-anim='wave'] .tm-w {
+  .cs_tm_play[data-title-anim='wave'] .cs_tm_c,
+  .cs_tm_play[data-title-anim='wave'] .cs_tm_w {
     animation: tm-wave 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     animation-delay: calc(var(--i) * 28ms);
   }
-  .tm-play[data-title-anim='wave'] .mark > [data-i18n] {
+  .cs_tm_play[data-title-anim='wave'] .cs_mark > [data-i18n] {
     background: linear-gradient(90deg, var(--color-primary) 0 45%, var(--color-ink) 55% 100%);
     background-size: 230% 100%;
     background-position: 100% 0;
@@ -136,10 +136,10 @@
   [data-title-anim='converge'] {
     --tm-draw: 0.85s;
   }
-  .tm-play[data-title-anim='converge'] .tm-line:first-child {
+  .cs_tm_play[data-title-anim='converge'] .cs_tm_line:first-child {
     animation: tm-from-l 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  .tm-play[data-title-anim='converge'] .tm-line:last-child {
+  .cs_tm_play[data-title-anim='converge'] .cs_tm_line:last-child {
     animation: tm-from-r 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s both;
   }
   @keyframes tm-from-l {
@@ -159,8 +159,8 @@
     --tm-draw: 0.75s;
     perspective: 700px;
   }
-  .tm-play[data-title-anim='flip'] .tm-w,
-  .tm-play[data-title-anim='flip'] .mark {
+  .cs_tm_play[data-title-anim='flip'] .cs_tm_w,
+  .cs_tm_play[data-title-anim='flip'] .cs_mark {
     transform-origin: 50% 100%;
     animation: tm-flip 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     animation-delay: calc(var(--i) * 65ms);
@@ -175,11 +175,11 @@
   [data-title-anim='lines'] {
     --tm-draw: 0.55s;
   }
-  .tm-play[data-title-anim='lines'] .tm-mask > .tm-in {
+  .cs_tm_play[data-title-anim='lines'] .cs_tm_mask > .cs_tm_in {
     display: inline-block;
     animation: tm-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  .tm-play[data-title-anim='lines'] svg path {
+  .cs_tm_play[data-title-anim='lines'] svg path {
     animation-duration: 1.1s;
     animation-timing-function: cubic-bezier(0.3, 0.6, 0.3, 1);
   }
@@ -188,10 +188,10 @@
     --tm-draw: 1.05s;
   }
   /* Transform, not letter-spacing, so lines never re-wrap or shift layout */
-  .tm-play[data-title-anim='track'] :is(.tm-c, .tm-w:not(:has(.tm-c)), .tm-hl) {
+  .cs_tm_play[data-title-anim='track'] :is(.cs_tm_c, .cs_tm_w:not(:has(.cs_tm_c)), .cs_tm_hl) {
     animation: tm-track 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  .tm-play[data-title-anim='track'] .tm-line:last-child :is(.tm-c, .tm-w:not(:has(.tm-c)), .tm-hl) {
+  .cs_tm_play[data-title-anim='track'] .cs_tm_line:last-child :is(.cs_tm_c, .cs_tm_w:not(:has(.cs_tm_c)), .cs_tm_hl) {
     animation-delay: 0.12s;
   }
   @keyframes tm-track {
@@ -203,18 +203,18 @@
   }
 
   /* Done: drop animations and clip-text gradient so text renders sharp */
-  .tm-done,
-  .tm-done * {
+  .cs_tm_done,
+  .cs_tm_done * {
     animation: none !important;
   }
-  .tm-done .mark > [data-i18n] {
+  .cs_tm_done .cs_mark > [data-i18n] {
     background: none !important;
     color: inherit !important;
   }
-  .tm-done svg path {
+  .cs_tm_done svg path {
     stroke-dasharray: none !important;
   }
-  .tm-done[data-title-anim='flip'] {
+  .cs_tm_done[data-title-anim='flip'] {
     perspective: none;
   }
 }

@@ -8,16 +8,16 @@ export function initAccordion() {
       btn.closest('[data-acc-item]').toggleAttribute('data-open', open);
       const panel = root.querySelector(`#${btn.getAttribute('aria-controls')}`);
       if (panel) {
-        panel.hidden = false; // components.css .faq-a animates height via grid rows
+        panel.hidden = false; // components.css .cs_faq_a animates height via grid rows
         panel.inert = !open;
         panel.setAttribute('aria-hidden', String(!open));
       }
     };
 
     // Keeps the block one height so sections below never jump.
-    const inners = [...root.querySelectorAll('[data-acc-panel] > *, .faq-a > *')];
+    const inners = [...root.querySelectorAll('[data-acc-panel] > *, .cs_faq_a > *')];
     const reserve = () => {
-      const open = root.querySelector('[data-acc-item][data-open] .faq-a > *, [data-acc-item][data-open] [data-acc-panel] > *');
+      const open = root.querySelector('[data-acc-item][data-open] .cs_faq_a > *, [data-acc-item][data-open] [data-acc-panel] > *');
       if (!open || !inners.length) return; // needs exactly one open answer to measure
       root.style.minHeight = '';
       const longest = Math.max(...inners.map((el) => el.scrollHeight));

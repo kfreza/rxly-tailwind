@@ -1,4 +1,4 @@
-@utility container-x {
+@utility cs_container_x {
   width: min(1440px, 100% - 2.5rem);
   margin-inline: auto;
   @media (width >= 48rem) {
@@ -11,7 +11,7 @@
 
 @layer components {
   /* Buttons */
-  .btn {
+  .cs_btn {
     @apply relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-lg px-[22px] py-[11px] text-base leading-[27px] font-medium whitespace-nowrap;
     transition:
       background-color 0.2s,
@@ -20,30 +20,30 @@
       transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
       background-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .btn > img {
+  .cs_btn > img {
     @apply size-4 shrink-0;
   }
 
   /* Primary: shine sweep + arrow slide */
-  .btn-primary {
+  .cs_btn_primary {
     @apply bg-primary text-white;
   }
-  .btn-primary::after,
-  .btn-dark::after {
+  .cs_btn_primary::after,
+  .cs_btn_dark::after {
     content: '';
     @apply pointer-events-none absolute inset-0 -z-10;
     background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
     translate: -120% 0;
   }
-  .btn-primary:is(:hover, :focus-visible) {
+  .cs_btn_primary:is(:hover, :focus-visible) {
     @apply bg-primary-dark;
   }
   @media (prefers-reduced-motion: no-preference) {
-    :is(.btn-primary, .btn-dark):is(:hover, :focus-visible)::after {
+    :is(.cs_btn_primary, .cs_btn_dark):is(:hover, :focus-visible)::after {
       translate: 120% 0;
       transition: translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    :is(.btn-primary, .btn-dark):is(:hover, :focus-visible) > img {
+    :is(.cs_btn_primary, .cs_btn_dark):is(:hover, :focus-visible) > img {
       animation: btn-arrow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
   }
@@ -59,41 +59,41 @@
   }
 
   /* Outline: fill anchored right at rest, left on hover */
-  .btn-outline {
+  .cs_btn_outline {
     /* Border sits inside Figma's 49px height, so py loses 1px */
     @apply border border-primary py-[10px] text-primary;
     background: linear-gradient(var(--color-primary), var(--color-primary)) no-repeat right / 0% 100%;
   }
-  .btn-outline:is(:hover, :focus-visible) {
+  .cs_btn_outline:is(:hover, :focus-visible) {
     @apply text-white;
     background-position: left;
     background-size: 100% 100%;
   }
-  .btn-outline > img {
+  .cs_btn_outline > img {
     transition: filter 0.25s;
   }
-  .btn-outline:is(:hover, :focus-visible) > img {
+  .cs_btn_outline:is(:hover, :focus-visible) > img {
     filter: brightness(0) invert(1);
   }
 
   /* Dark (Solo / Hospital plans): accent blue on plan-card hover */
-  .btn-dark {
+  .cs_btn_dark {
     @apply bg-ink text-white;
   }
-  .plan:hover .btn-dark {
+  .cs_plan:hover .cs_btn_dark {
     @apply bg-primary;
   }
-  .plan .btn-dark:is(:hover, :focus-visible) {
+  .cs_plan .cs_btn_dark:is(:hover, :focus-visible) {
     @apply bg-primary-dark;
   }
 
   /* CTA on blue panel: halo, overrides primary shine */
-  .btn-cta::after {
+  .cs_btn_cta::after {
     content: none;
   }
-  .js .reveal.btn-cta,
-  .btn-cta {
-    /* Must keep .reveal's opacity/translate or the scroll-in fade breaks */
+  .cs_js .cs_reveal.cs_btn_cta,
+  .cs_btn_cta {
+    /* Must keep .cs_reveal's opacity/translate or the scroll-in fade breaks */
     transition:
       opacity 0.7s ease-out,
       translate 0.7s ease-out,
@@ -101,61 +101,61 @@
       box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
       transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .btn-cta:is(:hover, :focus-visible) {
+  .cs_btn_cta:is(:hover, :focus-visible) {
     @apply bg-primary;
     box-shadow:
       0 0 0 4px rgb(255 255 255 / 0.25),
       0 10px 24px -8px rgb(0 0 0 / 0.35);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .btn-cta:is(:hover, :focus-visible) {
+    .cs_btn_cta:is(:hover, :focus-visible) {
       transform: translateY(-1px);
     }
-    .btn-cta:is(:hover, :focus-visible) > img {
+    .cs_btn_cta:is(:hover, :focus-visible) > img {
       animation: none;
       translate: 3px 0;
     }
-    .btn-cta > img {
+    .cs_btn_cta > img {
       transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
   }
 
   /* Section label pill — Figma 249:22466 */
-  .pill {
+  .cs_pill {
     @apply inline-flex items-center justify-center rounded-full bg-soft px-[18px] py-[9px] text-base leading-[18px] tracking-[-0.02em] text-body;
   }
 
   /* Section heading + underlined word */
-  .section-title {
+  .cs_section_title {
     @apply text-[clamp(30px,7.7vw,40px)] leading-[1.15] font-bold tracking-[-0.025em] text-ink md:text-[40px] xl:text-[48px] xl:leading-[50.4px];
   }
-  .mark {
+  .cs_mark {
     @apply relative inline-block font-medium whitespace-nowrap text-primary;
   }
-  .mark > img,
-  .mark > svg {
+  .cs_mark > img,
+  .cs_mark > svg {
     @apply pointer-events-none absolute top-[calc(100%-0.02em)] right-0 left-0 h-auto w-full select-none;
   }
-  .section-lead {
+  .cs_section_lead {
     @apply text-base leading-[27px] text-body md:text-lg;
   }
 
   /* Cards */
-  .card {
+  .cs_card {
     @apply rounded-[var(--radius-card)] border border-line bg-white shadow-card;
   }
-  .float-card {
+  .cs_float_card {
     @apply flex items-center gap-2.5 rounded-[14px] bg-white px-[17px] py-[22px] shadow-float;
   }
-  .float-card__icon {
+  .cs_float_card_icon {
     @apply flex size-[43px] shrink-0 items-center justify-center rounded-full bg-linear-to-b from-[#e2edfe] to-[#f6faff];
   }
   /* Hero float-card drift */
   @media (prefers-reduced-motion: no-preference) {
-    .float-card--up {
+    .cs_float_card_up {
       animation: float-up 9s ease-in-out infinite;
     }
-    .float-card--down {
+    .cs_float_card_down {
       animation: float-down 11s ease-in-out -2.5s infinite;
     }
   }
@@ -170,58 +170,58 @@
 
   /* Nav links — Figma 249:22444 */
   /* Underline also marks the current section (js/nav.js sets aria-current) */
-  .nav-link {
+  .cs_nav_link {
     @apply relative items-center rounded-full px-3.5 py-2 text-base leading-5 text-body transition-colors;
   }
-  .nav-link::after {
+  .cs_nav_link::after {
     content: '';
     @apply pointer-events-none absolute inset-x-3.5 bottom-0.5 h-0.5 scale-x-0 rounded-full bg-primary;
     transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .nav-link:is(:hover, :focus-visible, [aria-current='true']) {
+  .cs_nav_link:is(:hover, :focus-visible, [aria-current='true']) {
     @apply text-ink;
   }
-  .nav-link:is(:hover, :focus-visible, [aria-current='true'])::after {
+  .cs_nav_link:is(:hover, :focus-visible, [aria-current='true'])::after {
     @apply scale-x-100;
   }
   /* Footer menu: plain underline links */
-  .nav-link--plain::after {
+  .cs_nav_link_plain::after {
     content: none;
   }
-  .nav-link--plain {
+  .cs_nav_link_plain {
     @apply underline decoration-transparent decoration-1 underline-offset-4;
     transition:
       color 0.2s,
       text-decoration-color 0.2s;
   }
-  .nav-link--plain:is(:hover, :focus-visible) {
+  .cs_nav_link_plain:is(:hover, :focus-visible) {
     @apply text-ink decoration-primary;
   }
   /* Language switch + icon buttons */
-  .icon-btn {
+  .cs_icon_btn {
     @apply bg-tint transition-[background-color,color,scale] duration-200;
   }
-  .icon-btn::after {
+  .cs_icon_btn::after {
     content: none;
   }
   /* Hover gated to real pointers: sticky touch :hover left the icon blue */
-  .icon-btn:is(:active, :focus-visible) {
+  .cs_icon_btn:is(:active, :focus-visible) {
     @apply text-primary;
   }
   @media (hover: hover) and (width >= 36rem) {
-    .icon-btn:hover {
+    .cs_icon_btn:hover {
       @apply text-primary;
     }
   }
-  .icon-btn:active {
+  .cs_icon_btn:active {
     scale: 0.94;
   }
-  .icon-btn > :is(img, svg) {
+  .cs_icon_btn > :is(img, svg) {
     transition: rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   /* Globe spin is click-driven (js/i18n.js); a :hover rotate breaks repeat clicks */
   /* Mobile menu: js/nav.js sets --clip-* to the burger's box */
-  .menu-panel {
+  .cs_menu_panel {
     @apply flex flex-col;
     clip-path: inset(
       var(--clip-top, 16px) var(--clip-right, 20px) var(--clip-bottom, calc(100% - 60px))
@@ -229,123 +229,123 @@
     );
     transition: clip-path 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .is-open .menu-panel {
+  .cs_is_open .cs_menu_panel {
     clip-path: inset(0px 0px 0px 0px round 0px);
     /* Not easeOut: it finishes before the growth is visible */
     transition-duration: 520ms;
     transition-timing-function: cubic-bezier(0.62, 0.05, 0.22, 1);
   }
-  .menu-item {
+  .cs_menu_item {
     opacity: 0;
     translate: 0 16px;
     transition:
       opacity 180ms linear,
       translate 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .is-open .menu-item {
+  .cs_is_open .cs_menu_item {
     opacity: 1;
     translate: 0 0;
     transition-duration: 320ms;
     /* 45ms stagger: longer gaps make 8 items drag */
     transition-delay: calc(150ms + var(--i, 0) * 45ms);
   }
-  .menu-link {
+  .cs_menu_link {
     @apply block border-b border-[#f0f4f9] py-3 text-[24px] font-bold tracking-[-0.025em] text-ink;
   }
-  /* Must match .is-open specificity, else the long durations above win */
+  /* Must match .cs_is_open specificity, else the long durations above win */
   @media (prefers-reduced-motion: reduce) {
-    .menu-panel,
-    .menu-item,
-    .is-open .menu-panel,
-    .is-open .menu-item {
+    .cs_menu_panel,
+    .cs_menu_item,
+    .cs_is_open .cs_menu_panel,
+    .cs_is_open .cs_menu_item {
       transition-duration: 1ms;
       transition-delay: 0ms;
     }
   }
 
-  /* Scroll reveal (js/reveal.js adds .is-in) */
-  .js .reveal {
+  /* Scroll reveal (js/reveal.js adds .cs_is_in) */
+  .cs_js .cs_reveal {
     @apply translate-y-4 opacity-0 transition-[opacity,translate] duration-700 ease-out;
   }
-  .js .reveal.is-in {
+  .cs_js .cs_reveal.cs_is_in {
     @apply translate-y-0 opacity-100;
   }
   @media (prefers-reduced-motion: reduce) {
-    .js .reveal {
+    .cs_js .cs_reveal {
       @apply translate-y-0 opacity-100;
     }
   }
 
   /* Feature cards */
-  .feature-title {
+  .cs_feature_title {
     @apply text-lg leading-7 font-bold text-ink md:text-xl;
   }
   /* Card titles wrap normally; Figma balances only section titles */
-  .feature-title,
-  .step-card__title,
-  .bd-tile__title,
-  .plan__name {
+  .cs_feature_title,
+  .cs_step_card_title,
+  .cs_bd_tile_title,
+  .cs_plan_name {
     text-wrap: wrap;
   }
-  .feature-body {
+  .cs_feature_body {
     @apply mt-3 text-base leading-6 text-pretty text-body md:mt-4;
   }
 
   /* Screens section — Figma 249:22523 */
-  .screen-tab {
+  .cs_screen_tab {
     @apply flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-soft px-[17px] text-base leading-[27px] font-medium whitespace-nowrap text-body transition-[color,background-color,box-shadow] duration-300 aria-selected:bg-primary aria-selected:text-white;
   }
-  .screen-tab:not([aria-selected='true']):is(:hover, :focus-visible) {
+  .cs_screen_tab:not([aria-selected='true']):is(:hover, :focus-visible) {
     @apply bg-tint text-primary shadow-[inset_0_0_0_1px_rgb(6_106_254/0.25)];
   }
   /* Label sits above the sliding pill */
-  .screen-tab > span {
+  .cs_screen_tab > span {
     @apply relative z-[1];
   }
   /* Sliding pill (js/tabs.js sets x, width); selected tab then drops its blue */
-  .tab-pill {
+  .cs_tab_pill {
     @apply pointer-events-none absolute top-1 left-0 z-0 h-10 rounded-full bg-primary opacity-0;
     transition:
       translate 0.45s cubic-bezier(0.65, 0, 0.35, 1),
       width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
   }
-  .has-pill .tab-pill {
+  .cs_has_pill .cs_tab_pill {
     @apply opacity-100;
   }
-  .has-pill .screen-tab[aria-selected='true'] {
+  .cs_has_pill .cs_screen_tab[aria-selected='true'] {
     @apply bg-soft;
   }
-  /* Colour timing matches .tab-pill's 0.45s slide */
-  .has-pill .screen-tab {
+  /* Colour timing matches .cs_tab_pill's 0.45s slide */
+  .cs_has_pill .cs_screen_tab {
     transition:
       color 0.45s cubic-bezier(0.65, 0, 0.35, 1),
       background-color 0.3s,
       box-shadow 0.3s;
   }
-  .has-pill.no-anim .screen-tab {
+  .cs_has_pill.cs_no_anim .cs_screen_tab {
     transition: none;
   }
-  .no-anim .tab-pill {
+  .cs_no_anim .cs_tab_pill {
     transition: none;
   }
   /* Panel switch: parts fade up in turn */
-  .screen-panel.is-entering :is(.screen-panel__name, .screen-copy, .screen-browser, .screen-phones) {
+  .cs_screen_panel.cs_is_entering :is(.cs_screen_panel_name, .cs_screen_copy, .cs_screen_browser, .cs_screen_phones) {
     animation: tab-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  .screen-panel.is-entering .screen-copy {
+  .cs_screen_panel.cs_is_entering .cs_screen_copy {
     animation-delay: 0.06s;
   }
-  .screen-panel.is-entering :is(.screen-browser, .screen-phones) {
+  .cs_screen_panel.cs_is_entering :is(.cs_screen_browser, .cs_screen_phones) {
     animation-delay: 0.12s;
   }
-  .screen-panel.is-entering .screen-phones > picture {
+  .cs_screen_panel.cs_is_entering .cs_screen_phones > picture {
     animation: tab-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  .screen-panel.is-entering .screen-phones > picture:first-child {
+  .cs_screen_panel.cs_is_entering .cs_screen_phones > picture:first-child {
     animation-delay: 0.2s;
   }
   /* Ends at 0.78s; tabs.js ENTER_MS must stay longer */
-  .screen-panel.is-entering .screen-phones > picture:last-child {
+  .cs_screen_panel.cs_is_entering .cs_screen_phones > picture:last-child {
     animation-delay: 0.28s;
   }
   @keyframes tab-in {
@@ -354,134 +354,134 @@
       transform: translateY(14px);
     }
   }
-  .screen-panel__name {
+  .cs_screen_panel_name {
     @apply text-[28px] leading-tight font-bold text-ink md:text-[40px] xl:text-[48px] xl:leading-[50px];
   }
-  .screen-panel__grid {
+  .cs_screen_panel_grid {
     @apply mt-5 grid gap-6 xl:mt-8 xl:grid-cols-[554fr_798fr];
   }
-  .screen-copy {
+  .cs_screen_copy {
     @apply relative isolate overflow-hidden rounded-lg border border-line bg-white p-6 md:p-10 xl:h-[470px] xl:px-[65px] xl:pt-[65px];
   }
-  .screen-check {
+  .cs_screen_check {
     @apply flex items-start gap-3 text-sm leading-5 text-body;
   }
-  .screen-check__icon {
+  .cs_screen_check_icon {
     @apply mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10;
   }
-  .screen-check__icon img {
+  .cs_screen_check_icon img {
     @apply size-3;
   }
-  .screen-browser {
+  .cs_screen_browser {
     @apply flex flex-col overflow-hidden rounded-2xl border border-line bg-soft pr-[9px] pb-[9px] pl-[10px] xl:h-[470px];
   }
-  .screen-browser__bar {
+  .cs_screen_browser_bar {
     @apply flex h-[46px] shrink-0 items-center gap-2 px-[13px];
   }
-  .screen-browser__dots {
+  .cs_screen_browser_dots {
     @apply flex gap-1.5;
   }
-  .screen-browser__dots i {
+  .cs_screen_browser_dots i {
     @apply size-2.5 rounded-full bg-[#ee6b5f] not-italic nth-2:bg-[#f6c04f] nth-3:bg-[#63c653];
   }
-  .screen-browser__url {
+  .cs_screen_browser_url {
     @apply ml-2 rounded border border-line bg-white/75 px-3 py-1 text-[10px] leading-4 text-body/50;
   }
-  .screen-browser__img {
+  .cs_screen_browser_img {
     @apply block aspect-[777/413] w-full rounded-lg object-cover object-top;
   }
 
   /* How it works — Figma 249:22712 */
-  .step-card {
+  .cs_step_card {
     @apply relative flex list-none flex-col rounded-2xl border border-transparent p-4 pt-5 will-change-transform sm:p-[23px] sm:pt-[30px] xl:min-h-[485px];
     /* Figma 249:22627: 1px gradient stroke via padding-box/border-box */
     background:
       linear-gradient(#f5f7fa, #f5f7fa) padding-box,
       linear-gradient(to bottom, var(--color-primary) 0%, var(--color-line) 60%) border-box;
   }
-  .step-card__label {
+  .cs_step_card_label {
     @apply text-base leading-6 text-body;
   }
-  .step-card__title {
+  .cs_step_card_title {
     @apply mt-[17px] text-lg leading-7 font-bold text-ink md:text-xl;
   }
-  .step-card__body {
+  .cs_step_card_body {
     @apply mt-[15px] text-base leading-6 text-pretty text-body;
   }
-  .step-card__demo {
+  .cs_step_card_demo {
     @apply mt-6 shrink-0 rounded-2xl bg-white p-4 sm:p-6 xl:mt-auto xl:h-[250px];
   }
-  .step-card__kicker {
+  .cs_step_card_kicker {
     @apply text-xs leading-3 font-semibold tracking-[0.32px] text-ink uppercase;
   }
-  .step-field {
+  .cs_step_field {
     @apply flex h-[45px] flex-col justify-center gap-1 rounded-lg border border-[#f2f1f3] bg-soft px-[9.6px];
   }
-  .step-day {
+  .cs_step_day {
     @apply flex size-6 items-center justify-center rounded bg-primary text-xs leading-[10px] font-semibold text-soft;
   }
-  .step-day--off {
+  .cs_step_day_off {
     @apply bg-soft text-primary;
   }
-  .step-channel {
+  .cs_step_channel {
     @apply flex w-[70px] flex-col items-center gap-2 text-center text-sm leading-[10px] whitespace-nowrap text-body;
   }
-  .step-channel__icon {
+  .cs_step_channel_icon {
     @apply flex size-12 items-center justify-center rounded-lg;
   }
 
   /* Bangladesh tiles — Figma 249:22199 */
-  .bd-tile {
+  .cs_bd_tile {
     /* Figma: icon at 25.7, text at 98 from outer edge */
     @apply relative z-10 flex gap-4 rounded-2xl border border-line bg-white px-4 py-[23px] shadow-card md:gap-[22.3px] md:p-[23px] md:pl-[24.7px] xl:min-h-[132px];
   }
-  .bd-tile__icon {
+  .cs_bd_tile_icon {
     @apply mt-px flex size-[50px] shrink-0 items-center justify-center rounded-lg bg-primary/10;
   }
-  .bd-tile__title {
+  .cs_bd_tile_title {
     @apply text-lg leading-7 font-bold text-ink md:text-xl;
   }
-  .bd-tile__body {
+  .cs_bd_tile_body {
     @apply mt-2 max-w-[342px] text-base leading-6 text-pretty text-body;
   }
   /* Figma: dot at 61px; centred at 1200–1439 where cards grow taller */
-  .bd-dot {
+  .cs_bd_dot {
     @apply absolute top-[calc(50%-4px)] wide:top-[56.8px] hidden size-2 rounded-[4px] border-2 border-white bg-primary shadow-[0_0_0_1px_var(--color-primary),0_0_12.8px_rgb(6_106_254/0.4)] xl:block;
   }
 
   /* Pricing — Figma 249:22345 */
-  .billing-btn {
+  .cs_billing_btn {
     @apply inline-flex h-10 cursor-pointer items-center rounded-full px-[17px] text-base leading-[27px] font-medium text-ink transition-colors aria-pressed:bg-primary aria-pressed:text-soft;
   }
-  .billing-btn:not([aria-pressed='true']):is(:hover, :focus-visible) {
+  .cs_billing_btn:not([aria-pressed='true']):is(:hover, :focus-visible) {
     @apply text-primary;
   }
   /* Figma 249:22428 / 249:22432: pill 96×40, Yearly area 150 wide, badge 79×20 */
-  .billing-btn--monthly {
+  .cs_billing_btn_monthly {
     @apply min-w-24 justify-center;
   }
-  .billing-btn--yearly {
+  .cs_billing_btn_yearly {
     @apply min-w-[150px] gap-[5px] pr-0 pl-5 aria-pressed:pr-[10px] aria-pressed:pl-[17px];
   }
-  .billing-badge {
+  .cs_billing_badge {
     @apply inline-flex min-w-[79px] justify-center rounded-full bg-[#f2f1f3] px-1 text-[10px] leading-5 font-medium text-body transition-colors;
   }
-  [aria-pressed='true'] > .billing-badge {
+  [aria-pressed='true'] > .cs_billing_badge {
     @apply bg-white/20 text-white;
   }
   /* Fades the overflowing hero wave; mask's stacking context needs -z-10 on picture */
   @media (width < 48rem) {
-    .hero-waves {
+    .cs_hero_waves {
       mask-image: linear-gradient(to top, transparent 40px, #000 160px);
     }
   }
 
-  /* Pinned pricing: js/pin-cards.js adds .is-pinned only when the section fits */
-  .pin-spacer {
+  /* Pinned pricing: js/pin-cards.js adds .cs_is_pinned only when the section fits */
+  .cs_pin_spacer {
     height: 0;
   }
   @media (width >= 75rem) and (prefers-reduced-motion: no-preference) {
-    [data-pin-section].is-pinned .pin-stage {
+    [data-pin-section].cs_is_pinned .cs_pin_stage {
       position: sticky !important;
       top: var(--nav-h);
       height: calc(100vh - var(--nav-h));
@@ -492,54 +492,54 @@
       flex-direction: column;
       justify-content: center;
     }
-    [data-pin-section].is-pinned .pin-spacer {
+    [data-pin-section].cs_is_pinned .cs_pin_spacer {
       height: 140vh;
     }
   }
-  [data-billing='monthly'] .when-yearly,
-  [data-billing='yearly'] .when-monthly {
+  [data-billing='monthly'] .cs_when_yearly,
+  [data-billing='yearly'] .cs_when_monthly {
     display: none;
   }
-  .plan {
+  .cs_plan {
     @apply relative flex flex-col rounded-2xl border border-line bg-white p-[23px] xl:min-h-[489px];
   }
-  .plan--featured {
+  .cs_plan_featured {
     @apply border-primary bg-linear-to-b from-white from-[17%] to-[#f2f8ff];
   }
-  .plan__name {
+  .cs_plan_name {
     @apply text-xl leading-7 font-bold text-ink;
   }
-  .plan__desc {
+  .cs_plan_desc {
     @apply text-base leading-[27px] text-body;
   }
-  .plan__price {
+  .cs_plan_price {
     /* Figma: "a month" is centred on the price, not baseline-aligned */
     @apply mt-6 flex items-center gap-2;
   }
-  .plan__price > span {
+  .cs_plan_price > span {
     @apply text-[40px] leading-[50.4px] font-bold tracking-[-0.025em] text-ink md:text-[48px];
   }
-  .plan__price > small {
+  .cs_plan_price > small {
     @apply text-base leading-[27px] text-body;
   }
-  .plan__alt {
+  .cs_plan_alt {
     @apply mt-1 text-base leading-[27px] text-body;
   }
-  .plan__cta {
+  .cs_plan_cta {
     @apply mt-8 w-full;
   }
-  .plan__features {
+  .cs_plan_features {
     @apply mt-8 flex flex-col gap-2;
   }
-  .plan__features li {
+  .cs_plan_features li {
     @apply flex items-start gap-4 text-base leading-7 text-body wide:items-center wide:text-lg wide:leading-9;
   }
-  .plan__features img {
+  .cs_plan_features img {
     @apply mt-0.5 size-6 shrink-0 wide:mt-0;
   }
 
   /* Feature-card glows: Figma's blurred backdrops, AVIF with a WebP fallback. */
-  .feature-glow-bg {
+  .cs_feature_glow_bg {
     background-image: url('/images/feature-glow-card-bg-2600.webp');
     background-image: image-set(
       url('/images/feature-glow-card-bg-1300.avif') 1x,
@@ -547,78 +547,78 @@
     );
     background-size: 100% 100%;
   }
-  .feature-video-bg {
+  .cs_feature_video_bg {
     background-image: url('/images/feature-video-bg.webp');
     background-image: image-set(url('/images/feature-video-bg.avif') type('image/avif'));
     background-size: 100% 100%;
   }
 
   /* FAQ — Figma 249:22276 */
-  .faq-item {
+  .cs_faq_item {
     @apply relative border-b border-line;
   }
   /* Accent line: origin flips so it retracts toward the right */
-  .faq-item::after {
+  .cs_faq_item::after {
     content: '';
     @apply pointer-events-none absolute right-0 -bottom-px left-0 h-px origin-right scale-x-0 bg-primary;
     transition: scale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .faq-item[data-open]::after {
+  .cs_faq_item[data-open]::after {
     @apply origin-left scale-x-100;
   }
-  .faq-q {
+  .cs_faq_q {
     @apply flex w-full cursor-pointer items-center justify-between gap-6 pt-6 pb-[23px] text-left transition-[padding] duration-300 ease-out text-base leading-[27px] font-medium text-ink md:text-lg;
   }
-  .faq-item:first-child .faq-q {
+  .cs_faq_item:first-child .cs_faq_q {
     @apply xl:pt-0;
   }
   /* Figma: the last question has no divider and no bottom padding (column = 617px) */
-  .faq-item:last-child {
+  .cs_faq_item:last-child {
     @apply xl:border-b-0;
   }
-  .faq-item:last-child:not([data-open]) .faq-q {
+  .cs_faq_item:last-child:not([data-open]) .cs_faq_q {
     @apply xl:pb-0;
   }
-  .faq-icon {
+  .cs_faq_icon {
     @apply flex size-[35px] shrink-0 items-center justify-center rounded-full bg-[#f2f1f3] transition-[rotate,background-color] duration-300 ease-out;
   }
-  .faq-q {
+  .cs_faq_q {
     @apply transition-[padding,color];
   }
-  .faq-q:is(:hover, :focus-visible) {
+  .cs_faq_q:is(:hover, :focus-visible) {
     @apply text-primary;
   }
   /* Colour only, no scale/filter, so the icon never shifts */
-  .faq-icon {
+  .cs_faq_icon {
     @apply text-ink;
     transition-property: rotate, background-color, color;
   }
-  .faq-q:is(:hover, :focus-visible) .faq-icon {
+  .cs_faq_q:is(:hover, :focus-visible) .cs_faq_icon {
     @apply bg-primary text-white;
   }
-  .faq-item[data-open] .faq-icon {
+  .cs_faq_item[data-open] .cs_faq_icon {
     @apply rotate-45;
   }
   /* Grid row animates 0fr↔1fr; js/accordion.js makes closed answers inert */
-  .faq-a {
+  .cs_faq_a {
     @apply -mt-[11px] grid max-w-[708px] grid-rows-[1fr] text-base leading-6 text-pretty text-body;
     transition:
       grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1),
       margin-top 0.4s cubic-bezier(0.4, 0, 0.2, 1),
       opacity 0.3s ease;
   }
-  .faq-a__inner {
+  .cs_faq_a_inner {
     @apply min-h-0 overflow-hidden;
   }
-  .faq-a__inner > p {
+  .cs_faq_a_inner > p {
     @apply pb-[23px];
   }
-  .js .faq-item:not([data-open]) .faq-a {
+  .cs_js .cs_faq_item:not([data-open]) .cs_faq_a {
     @apply mt-0 grid-rows-[0fr] opacity-0;
   }
 
   /* Checklist item */
-  .check-item {
+  .cs_check_item {
     @apply flex items-start gap-3 text-base leading-6 text-body;
   }
 }

@@ -46,7 +46,7 @@ export function initPinCards() {
       const need = PAD_TOP + fit.offsetHeight + PAD_BOTTOM;
       mode = window.innerHeight - navH >= need ? 'pinned' : 'flow';
     }
-    section.classList.toggle('is-pinned', mode === 'pinned');
+    section.classList.toggle('cs_is_pinned', mode === 'pinned');
   };
 
   const measure = () => {

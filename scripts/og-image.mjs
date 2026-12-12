@@ -7,7 +7,7 @@ await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
 await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
 await page.goto('http://localhost:4173/', { waitUntil: 'networkidle0' });
 await page.evaluate(() => {
-  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
+  document.querySelectorAll('.cs_reveal').forEach((el) => el.classList.add('cs_is_in'));
   window.scrollTo(0, 70);
 });
 await new Promise((r) => setTimeout(r, 400));

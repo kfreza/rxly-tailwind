@@ -22,28 +22,28 @@ async function run(width) {
   const tag = `[${width}]`;
 
   // Tabs
-  await page.click('#tab-pad');
+  await page.click('#cs_tab_pad');
   const tab = await page.evaluate(() => ({
-    sel: document.querySelector('#tab-pad').getAttribute('aria-selected'),
-    padHidden: document.querySelector('#panel-pad').hidden,
-    deskHidden: document.querySelector('#panel-desk').hidden,
+    sel: document.querySelector('#cs_tab_pad').getAttribute('aria-selected'),
+    padHidden: document.querySelector('#cs_panel_pad').hidden,
+    deskHidden: document.querySelector('#cs_panel_desk').hidden,
   }));
   check(`${tag} tabs switch to Prescription pad`, tab.sel === 'true' && !tab.padHidden && tab.deskHidden);
-  await page.focus('#tab-pad');
+  await page.focus('#cs_tab_pad');
   await page.keyboard.press('ArrowRight');
-  check(`${tag} tabs arrow-key navigation`, await page.evaluate(() => document.activeElement.id === 'tab-phone' && !document.querySelector('#panel-phone').hidden));
+  check(`${tag} tabs arrow-key navigation`, await page.evaluate(() => document.activeElement.id === 'cs_tab_phone' && !document.querySelector('#cs_panel_phone').hidden));
 
   // Accordion
-  await page.click('#faq-q-texts');
+  await page.click('#cs_faq_q_texts');
   const acc = await page.evaluate(() => ({
-    open: !document.querySelector('#faq-a-texts').inert,
-    firstClosed: document.querySelector('#faq-a-serial').inert,
-    expanded: document.querySelector('#faq-q-texts').getAttribute('aria-expanded'),
+    open: !document.querySelector('#cs_faq_a_texts').inert,
+    firstClosed: document.querySelector('#cs_faq_a_serial').inert,
+    expanded: document.querySelector('#cs_faq_q_texts').getAttribute('aria-expanded'),
   }));
   check(`${tag} FAQ opens one item and closes the other`, acc.open && acc.firstClosed && acc.expanded === 'true');
 
   // Pricing toggle
-  const visiblePrice = () => page.evaluate(() => [...document.querySelectorAll('.plan__price')].filter((e) => e.offsetParent).map((e) => e.textContent.trim().replace(/\s+/g, ' '))[0]);
+  const visiblePrice = () => page.evaluate(() => [...document.querySelectorAll('.cs_plan_price')].filter((e) => e.offsetParent).map((e) => e.textContent.trim().replace(/\s+/g, ' '))[0]);
   const monthly = await visiblePrice();
   await page.click('[data-billing-option="yearly"]');
   const yearly = await visiblePrice();
@@ -51,11 +51,19 @@ async function run(width) {
   await page.click('[data-billing-option="monthly"]');
 
   // Mobile menu animates (clip-path): wait for end state before reading or clicking.
+  // Header auto-hides after scrolling down; scroll to top so its buttons are clickable.
+  const showHeader = async () => {
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForFunction(() => !document.querySelector('[data-nav]').hasAttribute('data-hidden'));
+    await new Promise((r) => setTimeout(r, 400)); // let the 300ms slide-in finish
+  };
+
   const openMenu = async () => {
+    await showHeader();
     await page.click('[data-menu-open]');
     await page.waitForFunction(
       () => {
-        const p = document.querySelector('.menu-panel');
+        const p = document.querySelector('.cs_menu_panel');
         return p && getComputedStyle(p).clipPath.startsWith('inset(0px)');
       },
       { timeout: 3000 },
@@ -75,6 +83,7 @@ async function run(width) {
 
   // Language switch
   const toggle = 'header nav [data-lang-toggle]';
+  await showHeader();
   await page.click(toggle);
   const bn = await page.evaluate(() => ({
     lang: document.documentElement.lang,
@@ -85,6 +94,7 @@ async function run(width) {
   check(`${tag} switch to Bangla`, bn.lang === 'bn' && /ক্লিনিক/.test(bn.h1) && bn.stored === 'bn' && bn.price === '৳১,০০০', bn.h1);
   await page.reload({ waitUntil: 'networkidle0' });
   check(`${tag} Bangla persists after reload`, await page.evaluate(() => document.documentElement.lang === 'bn'));
+  await showHeader();
   await page.click(toggle);
   check(`${tag} back to English`, await page.evaluate(() => document.documentElement.lang === 'en' && /Run your clinic/.test(document.querySelector('h1').textContent)));
 

@@ -1,15 +1,15 @@
 // Fade/slide elements with .reveal into view once.
 export function initReveal() {
-  const items = document.querySelectorAll('.reveal');
+  const items = document.querySelectorAll('.cs_reveal');
   if (!('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('is-in'));
+    items.forEach((el) => el.classList.add('cs_is_in'));
     return;
   }
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
+        entry.target.classList.add('cs_is_in');
         io.unobserve(entry.target);
       });
     },

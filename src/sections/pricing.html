@@ -2,7 +2,7 @@
 <!-- Prices also in scripts/build-seo.mjs (JSON-LD offers); keep in sync. -->
 <!-- Desktop pinned stage: see js/pin-cards.js and [data-pin-spacer]. -->
 <section id="pricing" data-pricing data-billing="monthly" data-pin-section class="relative isolate">
-  <div class="pin-stage relative isolate overflow-x-clip py-12 md:py-16 lg:py-20 xl:pt-[120px] xl:pb-[120px]" data-pin-stage>
+  <div class="cs_pin_stage relative isolate overflow-x-clip py-12 md:py-16 lg:py-20 xl:pt-[120px] xl:pb-[120px]" data-pin-stage>
   <picture>
     <source type="image/avif" srcset="/images/pricing-bg-1920.avif 1920w, /images/pricing-bg-3840.avif 3840w" sizes="(min-width: 1920px) 100vw, 1920px" />
     <source type="image/webp" srcset="/images/pricing-bg-1920.webp 1920w, /images/pricing-bg-3840.webp 3840w" sizes="(min-width: 1920px) 100vw, 1920px" />
@@ -10,38 +10,38 @@
   </picture>
   <img src="/images/pricing-overlay.svg" alt="" class="pointer-events-none absolute top-0 left-1/2 -z-10 h-auto w-[max(1920px,100vw)] max-w-none -translate-x-1/2 select-none" loading="lazy" />
 
-  <div class="container-x pin-fit" data-pin-fit>
-    <header class="reveal flex flex-col items-center text-center">
-      <p class="pill bg-white" data-i18n="pricing.label">Pricing plan</p>
-      <h2 data-title-anim="flip" class="section-title mt-4">
+  <div class="cs_container_x cs_pin_fit" data-pin-fit>
+    <header class="cs_reveal flex flex-col items-center text-center">
+      <p class="cs_pill bg-white" data-i18n="pricing.label">Pricing plan</p>
+      <h2 data-title-anim="flip" class="cs_section_title mt-4">
         <span data-i18n="pricing.title">One price per clinic.</span><br />
         <span data-i18n="pricing.title_2">Every feature,</span>
-        <span class="mark"><span data-i18n="pricing.title_mark">every plan</span><svg viewBox="0 0 227.794 11.1984" preserveAspectRatio="none" style="height: 0.233em" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" vector-effect="non-scaling-stroke" d="M1.00003 4.56559C24.1893 3.12131 71.8849 0.90675 94.9331 1.00304C152.271 1.19561 184.256 1.1956 227.719 4.4693C175.414 5.67287 76.7427 4.4693 29.5515 10.1983" stroke="#066AFE" stroke-width="2" stroke-linecap="round" /></svg></span><span data-i18n="pricing.title_end">.</span>
+        <span class="cs_mark"><span data-i18n="pricing.title_mark">every plan</span><svg viewBox="0 0 227.794 11.1984" preserveAspectRatio="none" style="height: 0.233em" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" vector-effect="non-scaling-stroke" d="M1.00003 4.56559C24.1893 3.12131 71.8849 0.90675 94.9331 1.00304C152.271 1.19561 184.256 1.1956 227.719 4.4693C175.414 5.67287 76.7427 4.4693 29.5515 10.1983" stroke="#066AFE" stroke-width="2" stroke-linecap="round" /></svg></span><span data-i18n="pricing.title_end">.</span>
       </h2>
-      <p class="section-lead mt-4 max-w-[810px]" data-i18n="pricing.lead">Only the number of doctors changes. Start with 14 free days and some free texts; pay by bKash, Nagad or bank, monthly or yearly.</p>
+      <p class="cs_section_lead mt-4 max-w-[810px]" data-i18n="pricing.lead">Only the number of doctors changes. Start with 14 free days and some free texts; pay by bKash, Nagad or bank, monthly or yearly.</p>
 
       <!-- Billing toggle (249:22426) -->
       <div class="mt-8 inline-flex items-center rounded-full border border-[#f2f1f3] bg-white p-1 xl:mt-[33.7px]" role="group" aria-label="Billing period">
-        <button type="button" data-billing-option="monthly" aria-pressed="true" class="billing-btn billing-btn--monthly" data-i18n="pricing.monthly">Monthly</button>
-        <button type="button" data-billing-option="yearly" aria-pressed="false" class="billing-btn billing-btn--yearly">
+        <button type="button" data-billing-option="monthly" aria-pressed="true" class="cs_billing_btn cs_billing_btn_monthly" data-i18n="pricing.monthly">Monthly</button>
+        <button type="button" data-billing-option="yearly" aria-pressed="false" class="cs_billing_btn cs_billing_btn_yearly">
           <span data-i18n="pricing.yearly">Yearly</span>
-          <span class="billing-badge" data-i18n="pricing.save">Save up to 17%</span>
+          <span class="cs_billing_badge" data-i18n="pricing.save">Save up to 17%</span>
         </button>
       </div>
     </header>
 
     <div data-pin-grid class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       <!-- Solo (249:22345) -->
-      <div class="pin-track" data-pin-track>
-        <article class="plan h-full" data-pin-card data-ry="-32">
-        <h3 class="plan__name">Solo</h3>
-        <p class="plan__desc" data-i18n="pricing.solo_desc">One doctor's chamber</p>
-        <div class="plan__price when-monthly"><span data-i18n="pricing.solo_m">Tk1,000</span><small data-i18n="pricing.per_month">a month</small></div>
-        <div class="plan__price when-yearly"><span data-i18n="pricing.solo_y">Tk10,000</span><small data-i18n="pricing.per_year">a year</small></div>
-        <p class="plan__alt when-monthly" data-i18n="pricing.solo_alt_y">or Tk10,000 a year</p>
-        <p class="plan__alt when-yearly" data-i18n="pricing.solo_alt_m">or Tk1,000 a month</p>
-        <a href="https://app.rxly.net/register?plan=solo" class="btn btn-dark plan__cta"><span data-i18n="cta.start">Start free</span><img src="/images/icon-arrow-right-white.svg" alt="" width="16" height="16" loading="lazy" /></a>
-        <ul class="plan__features">
+      <div class="cs_pin_track" data-pin-track>
+        <article class="cs_plan h-full" data-pin-card data-ry="-32">
+        <h3 class="cs_plan_name">Solo</h3>
+        <p class="cs_plan_desc" data-i18n="pricing.solo_desc">One doctor's chamber</p>
+        <div class="cs_plan_price cs_when_monthly"><span data-i18n="pricing.solo_m">Tk1,000</span><small data-i18n="pricing.per_month">a month</small></div>
+        <div class="cs_plan_price cs_when_yearly"><span data-i18n="pricing.solo_y">Tk10,000</span><small data-i18n="pricing.per_year">a year</small></div>
+        <p class="cs_plan_alt cs_when_monthly" data-i18n="pricing.solo_alt_y">or Tk10,000 a year</p>
+        <p class="cs_plan_alt cs_when_yearly" data-i18n="pricing.solo_alt_m">or Tk1,000 a month</p>
+        <a href="https://app.rxly.net/register?plan=solo" class="cs_btn cs_btn_dark cs_plan_cta"><span data-i18n="cta.start">Start free</span><img src="/images/icon-arrow-right-white.svg" alt="" width="16" height="16" loading="lazy" /></a>
+        <ul class="cs_plan_features">
           <li><img src="/images/icon-check-dark.svg" alt="" width="24" height="24" loading="lazy" /><span data-i18n="pricing.solo_f1">1 doctor</span></li>
           <li><img src="/images/icon-check-dark.svg" alt="" width="24" height="24" loading="lazy" /><span data-i18n="pricing.f_all">Serials, queue, pad, video, cash and reports</span></li>
           <li><img src="/images/icon-check-dark.svg" alt="" width="24" height="24" loading="lazy" /><span data-i18n="pricing.f_texts">Texts to patients and their own pages</span></li>
@@ -51,16 +51,16 @@
       </div>
 
       <!-- Clinic (249:22372) — highlighted -->
-      <div class="pin-track" data-pin-track>
-        <article class="plan plan--featured h-full" data-pin-card data-ry="0">
-        <h3 class="plan__name">Clinic</h3>
-        <p class="plan__desc" data-i18n="pricing.clinic_desc">Up to five doctors under one roof</p>
-        <div class="plan__price when-monthly"><span data-i18n="pricing.clinic_m">Tk2,500</span><small data-i18n="pricing.per_month">a month</small></div>
-        <div class="plan__price when-yearly"><span data-i18n="pricing.clinic_y">Tk25,000</span><small data-i18n="pricing.per_year">a year</small></div>
-        <p class="plan__alt when-monthly" data-i18n="pricing.clinic_alt_y">or Tk25,000 a year</p>
-        <p class="plan__alt when-yearly" data-i18n="pricing.clinic_alt_m">or Tk2,500 a month</p>
-        <a href="https://app.rxly.net/register?plan=clinic" class="btn btn-primary plan__cta"><span data-i18n="cta.start">Start free</span><img src="/images/icon-arrow-right-white.svg" alt="" width="16" height="16" loading="lazy" /></a>
-        <ul class="plan__features">
+      <div class="cs_pin_track" data-pin-track>
+        <article class="cs_plan cs_plan_featured h-full" data-pin-card data-ry="0">
+        <h3 class="cs_plan_name">Clinic</h3>
+        <p class="cs_plan_desc" data-i18n="pricing.clinic_desc">Up to five doctors under one roof</p>
+        <div class="cs_plan_price cs_when_monthly"><span data-i18n="pricing.clinic_m">Tk2,500</span><small data-i18n="pricing.per_month">a month</small></div>
+        <div class="cs_plan_price cs_when_yearly"><span data-i18n="pricing.clinic_y">Tk25,000</span><small data-i18n="pricing.per_year">a year</small></div>
+        <p class="cs_plan_alt cs_when_monthly" data-i18n="pricing.clinic_alt_y">or Tk25,000 a year</p>
+        <p class="cs_plan_alt cs_when_yearly" data-i18n="pricing.clinic_alt_m">or Tk2,500 a month</p>
+        <a href="https://app.rxly.net/register?plan=clinic" class="cs_btn cs_btn_primary cs_plan_cta"><span data-i18n="cta.start">Start free</span><img src="/images/icon-arrow-right-white.svg" alt="" width="16" height="16" loading="lazy" /></a>
+        <ul class="cs_plan_features">
           <li><img src="/images/icon-check-dark.svg" alt="" width="24" height="24" loading="lazy" /><span data-i18n="pricing.clinic_f1">Up to 5 doctors</span></li>
           <li><img src="/images/icon-check-dark.svg" alt="" width="24" height="24" loading="lazy" /><span data-i18n="pricing.f_all">Serials, queue, pad, video, cash and reports</span></li>
           <li><img src="/images/icon-check-dark.svg" alt="" width="24" height="24" loading="lazy" /><span data-i18n="pricing.f_texts">Texts to patients and their own pages</span></li>
@@ -70,16 +70,16 @@
       </div>
 
       <!-- Hospital (249:22399) -->
-      <div class="pin-track md:col-span-2 xl:col-span-1" data-pin-track>
-        <article class="plan h-full" data-pin-card data-ry="32">
-        <h3 class="plan__name">Hospital</h3>
-        <p class="plan__desc" data-i18n="pricing.hospital_desc">As many doctors as you have</p>
-        <div class="plan__price when-monthly"><span data-i18n="pricing.hospital_m">Tk5,000</span><small data-i18n="pricing.per_month">a month</small></div>
-        <div class="plan__price when-yearly"><span data-i18n="pricing.hospital_y">Tk50,000</span><small data-i18n="pricing.per_year">a year</small></div>
-        <p class="plan__alt when-monthly" data-i18n="pricing.hospital_alt_y">or Tk50,000 a year</p>
-        <p class="plan__alt when-yearly" data-i18n="pricing.hospital_alt_m">or Tk5,000 a month</p>
-        <a href="https://app.rxly.net/register?plan=hospital" class="btn btn-dark plan__cta"><span data-i18n="cta.start">Start free</span><img src="/images/icon-arrow-right-white.svg" alt="" width="16" height="16" loading="lazy" /></a>
-        <ul class="plan__features">
+      <div class="cs_pin_track md:col-span-2 xl:col-span-1" data-pin-track>
+        <article class="cs_plan h-full" data-pin-card data-ry="32">
+        <h3 class="cs_plan_name">Hospital</h3>
+        <p class="cs_plan_desc" data-i18n="pricing.hospital_desc">As many doctors as you have</p>
+        <div class="cs_plan_price cs_when_monthly"><span data-i18n="pricing.hospital_m">Tk5,000</span><small data-i18n="pricing.per_month">a month</small></div>
+        <div class="cs_plan_price cs_when_yearly"><span data-i18n="pricing.hospital_y">Tk50,000</span><small data-i18n="pricing.per_year">a year</small></div>
+        <p class="cs_plan_alt cs_when_monthly" data-i18n="pricing.hospital_alt_y">or Tk50,000 a year</p>
+        <p class="cs_plan_alt cs_when_yearly" data-i18n="pricing.hospital_alt_m">or Tk5,000 a month</p>
+        <a href="https://app.rxly.net/register?plan=hospital" class="cs_btn cs_btn_dark cs_plan_cta"><span data-i18n="cta.start">Start free</span><img src="/images/icon-arrow-right-white.svg" alt="" width="16" height="16" loading="lazy" /></a>
+        <ul class="cs_plan_features">
           <li><img src="/images/icon-check-dark.svg" alt="" width="24" height="24" loading="lazy" /><span data-i18n="pricing.hospital_f1">Any number of doctors</span></li>
           <li><img src="/images/icon-check-dark.svg" alt="" width="24" height="24" loading="lazy" /><span data-i18n="pricing.f_all">Serials, queue, pad, video, cash and reports</span></li>
           <li><img src="/images/icon-check-dark.svg" alt="" width="24" height="24" loading="lazy" /><span data-i18n="pricing.f_texts">Texts to patients and their own pages</span></li>
@@ -91,5 +91,5 @@
   </div>
   </div>
   <!-- Scroll distance while the stage is pinned (desktop, motion allowed) -->
-  <div class="pin-spacer" data-pin-spacer aria-hidden="true"></div>
+  <div class="cs_pin_spacer" data-pin-spacer aria-hidden="true"></div>
 </section>

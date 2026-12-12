@@ -3,7 +3,7 @@ export function initBdRing() {
   const ring = document.querySelector('[data-bd-ring]');
   if (!ring) return;
   const lines = [...document.querySelectorAll('[data-bd-line]')];
-  const dots = () => [...document.querySelectorAll('#bangladesh .bd-dot')].filter((d) => d.offsetParent);
+  const dots = () => [...document.querySelectorAll('#bangladesh .cs_bd_dot')].filter((d) => d.offsetParent);
   // Card's scroll-in translate in px; "none" gives [0, 0]
   const slide = (d) => {
     const [tx = 0, ty = 0] = (getComputedStyle(d.parentElement).translate.match(/-?[\d.]+/g) || []).map(Number);
@@ -46,7 +46,7 @@ export function initBdRing() {
   document.fonts?.ready.then(fit);
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.querySelector('#bangladesh'));
   // Re-fit after cards finish sliding in
-  document.querySelectorAll('#bangladesh .bd-tile').forEach((t) =>
+  document.querySelectorAll('#bangladesh .cs_bd_tile').forEach((t) =>
     t.addEventListener('transitionend', (e) => { if (e.propertyName === 'translate') fit(); }),
   );
 }
