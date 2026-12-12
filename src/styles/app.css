@@ -73,6 +73,11 @@ html[lang='bn'] :is(h3, h4, .cs_faq_q, .cs_step_card_title) {
 }
 
 @layer base {
+  /* Tailwind v4 resets buttons to the default arrow; every clickable button gets the hand */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
