@@ -1,12 +1,15 @@
 // EN/Bangla switch; HTML English is the source, missing bn keys fall back.
-import bn from '../i18n/bn.json';
-
 const KEY = 'rxly-lang';
-const dictionaries = { bn };
+// Bangla loads on demand: English visitors never download it.
+const dictionaries = {};
+export const loadDictionary = (lang) =>
+  lang !== 'bn' || dictionaries.bn
+    ? Promise.resolve()
+    : import('../i18n/bn.json').then((m) => (dictionaries.bn = m.default));
 const labels = { en: 'English', bn: 'বাংলা' };
 const originals = new Map();
 
-function apply(lang) {
+function apply(lang, save = true) {
   const dict = dictionaries[lang] ?? {};
   document.documentElement.lang = lang;
 
@@ -30,12 +33,18 @@ function apply(lang) {
   // Shows the current language, per Figma; sr-only prefix keeps the accessible name.
   document.querySelectorAll('[data-lang-label]').forEach((el) => (el.textContent = labels[lang]));
   document.querySelectorAll('[data-lang-toggle]').forEach((el) =>
-    el.setAttribute('title', lang === 'en' ? 'বাংলায় দেখুন' : 'Switch to English'),
+    // Tooltip in the page's current language (WCAG 3.1.2: no unmarked Bangla on an English page).
+    el.setAttribute('title', lang === 'en' ? 'Switch to Bangla' : 'ইংরেজিতে দেখুন'),
   );
 
-  try {
-    localStorage.setItem(KEY, lang);
-  } catch {}
+  originals.get(document) ?? originals.set(document, document.title);
+  document.title = lang === 'bn' ? 'Rxly — বাংলাদেশের ক্লিনিক ও চেম্বারের সফটওয়্যার' : originals.get(document);
+
+  if (save) {
+    try {
+      localStorage.setItem(KEY, lang);
+    } catch {}
+  }
   document.dispatchEvent(new CustomEvent('rxly:lang', { detail: { lang } }));
 }
 
@@ -44,17 +53,45 @@ export function initI18n() {
   try {
     lang = localStorage.getItem(KEY) === 'bn' ? 'bn' : 'en';
   } catch {}
-  apply(lang);
+  let target = lang; // the latest choice; a slow download never overrides a newer click
+  if (lang === 'bn' && !dictionaries.bn) {
+    // Dictionary still loading (or failed): show honest English now, switch when it lands.
+    target = 'en';
+    apply('en', false);
+    let clicked = false;
+    document.addEventListener('click', (e) => e.target.closest?.('[data-lang-toggle]') && (clicked = true), true);
+    loadDictionary('bn').then(
+      () => {
+        if (clicked) return;
+        target = 'bn';
+        apply('bn');
+      },
+      () => {},
+    );
+  } else apply(lang);
 
   // Cumulative rotation so the globe never snaps back.
   let turns = 0;
+  const spin = (by) => {
+    turns += by;
+    document
+      .querySelectorAll('[data-lang-toggle] svg')
+      .forEach((svg) => (svg.style.rotate = `${turns * 180}deg`));
+  };
   document.querySelectorAll('[data-lang-toggle]').forEach((btn) =>
     btn.addEventListener('click', () => {
-      turns += 1;
-      document
-        .querySelectorAll('[data-lang-toggle] svg')
-        .forEach((svg) => (svg.style.rotate = `${turns * 180}deg`));
-      apply(document.documentElement.lang === 'bn' ? 'en' : 'bn');
+      spin(1);
+      target = target === 'bn' ? 'en' : 'bn';
+      const next = target;
+      loadDictionary(next).then(
+        () => target === next && apply(next),
+        () => {
+          // Offline: stay in English and undo the half turn.
+          if (target !== next) return;
+          target = 'en';
+          spin(-1);
+        },
+      );
     }),
   );
 }

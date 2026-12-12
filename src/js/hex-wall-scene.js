@@ -3,6 +3,9 @@ import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { motionPaused } from './motion.js';
+
+const FRAME_MS = 1000 / 30; // slow breathing/glow motion: 30fps looks the same, half the GPU work
 
 const SETTINGS = {
   glowCount: 6, // tiles lit at once
@@ -88,6 +91,8 @@ export function mountHexWall(panel, reduced) {
   sun.shadow.normalBias = 0.03;
   sun.shadow.radius = 7;
   sun.shadow.blurSamples = 8;
+  renderer.shadowMap.autoUpdate = false; // refreshed every other frame in frame()
+  renderer.shadowMap.needsUpdate = true;
   scene.add(sun, sun.target);
 
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 140), new THREE.MeshLambertMaterial({ color: SETTINGS.floor }));
@@ -185,15 +190,24 @@ export function mountHexWall(panel, reduced) {
   };
   const render = () => composer.render();
 
+  let tick = 0;
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(0.05, (now - last) / 1000);
+    if (now - last < FRAME_MS - 2) return;
+    const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     update(dt);
+    if (tick++ % 2 === 0) renderer.shadowMap.needsUpdate = true;
     render();
   };
+  // Before the build starts nothing moves: draw once instead of every frame.
   const play = () => {
-    if (running || reduced.matches) return;
+    if (!started) {
+      renderer.shadowMap.needsUpdate = true;
+      render();
+      return;
+    }
+    if (running || reduced.matches || motionPaused()) return;
     running = true;
     last = performance.now();
     raf = requestAnimationFrame(frame);
@@ -219,6 +233,16 @@ export function mountHexWall(panel, reduced) {
     { threshold: [0, 0.35] },
   );
   io.observe(panel);
+
+  // Pause control (motion.js): show the still image while paused.
+  document.addEventListener('rxly:motion', (e) => {
+    if (!canvas.isConnected) return; // torn down for reduced motion
+    const paused = e.detail.paused;
+    canvas.style.opacity = paused ? '0' : '1';
+    if (img) img.style.visibility = paused ? '' : 'hidden';
+    if (paused) pause();
+    else if (visible) play();
+  });
 
   // reduced motion switched on mid-visit: stop and bring the still image back
   reduced.addEventListener?.('change', () => {

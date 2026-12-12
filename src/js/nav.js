@@ -1,4 +1,38 @@
 // Header: scroll shadow, scroll-spy, auto-hide, logo-to-top, accessible mobile menu.
+
+// Reload or Back at a #hash: Chrome can restore the visitor's spot, then still jump to the hash.
+// Hold the spot they left until they scroll themselves (or 3s pass).
+const SPOT_KEY = 'rxly-spot';
+export function keepRestoredSpot() {
+  window.addEventListener('pagehide', () => {
+    try {
+      sessionStorage.setItem(SPOT_KEY, `${location.href} ${Math.round(window.scrollY)}`);
+    } catch {}
+  });
+  const type = performance.getEntriesByType?.('navigation')[0]?.type;
+  if (!location.hash || (type !== 'reload' && type !== 'back_forward')) return;
+  let saved = '';
+  try {
+    saved = sessionStorage.getItem(SPOT_KEY) ?? '';
+  } catch {}
+  const cut = saved.lastIndexOf(' ');
+  const y = Number(saved.slice(cut + 1));
+  if (cut < 0 || saved.slice(0, cut) !== location.href || !Number.isFinite(y)) return;
+
+  const hold = () => {
+    if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: 'instant' });
+  };
+  const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  const stop = () => {
+    window.removeEventListener('scroll', hold);
+    events.forEach((t) => window.removeEventListener(t, stop));
+  };
+  window.addEventListener('scroll', hold, { passive: true });
+  events.forEach((t) => window.addEventListener(t, stop, { passive: true }));
+  setTimeout(stop, 3000);
+  hold();
+}
+
 export function initNav() {
   const header = document.querySelector('[data-nav]');
   if (!header) return;
@@ -6,7 +40,9 @@ export function initNav() {
   // Scroll-spy: the section crossing 35% down the viewport gets aria-current.
   const links = [...header.querySelectorAll('nav a.cs_nav_link[href^="#"]')].filter((a) => !a.closest('[data-menu]'));
   const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
-  const spy = () => {
+  // Read phase returns the index; the write only happens when it changes.
+  let spied = -2;
+  const spyIndex = () => {
     const line = window.innerHeight * 0.35;
     let current = -1;
     sections.forEach((s, i) => {
@@ -14,6 +50,11 @@ export function initNav() {
       const r = s.getBoundingClientRect();
       if (r.top <= line && r.bottom > line) current = i;
     });
+    return current;
+  };
+  const setSpy = (current) => {
+    if (current === spied) return;
+    spied = current;
     links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
   };
 
@@ -48,8 +89,9 @@ export function initNav() {
     clearTimeout(jumpTimer);
   });
 
-  const updateHidden = (y) => {
-    if (y <= header.offsetHeight || jumping || pinOnScreen()) {
+  let headerH = header.offsetHeight; // fixed per breakpoint; refreshed on resize
+  const updateHidden = (y, pinShown) => {
+    if (y <= headerH || jumping || pinShown) {
       header.removeAttribute('data-hidden');
       lastY = y;
       return;
@@ -60,16 +102,31 @@ export function initNav() {
     lastY = y;
   };
 
-  const onScroll = () => {
+  // One pass per frame: all layout reads first, then attribute writes.
+  let queued = 0;
+  const update = () => {
+    queued = 0;
     const y = window.scrollY;
+    const pinShown = pinOnScreen();
+    const current = spyIndex();
     header.toggleAttribute('data-scrolled', y > 8);
-    updateHidden(y);
-    spy();
+    updateHidden(y, pinShown);
+    setSpy(current);
+  };
+  const onScroll = () => {
+    if (!queued) queued = requestAnimationFrame(update);
   };
   header.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
-  onScroll();
+  update();
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', spy, { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      headerH = header.offsetHeight;
+      onScroll();
+    },
+    { passive: true },
+  );
 
   // Scroll to top without leaving a hash in the URL.
   document.querySelectorAll('[data-scroll-top]').forEach((a) =>
@@ -79,6 +136,8 @@ export function initNav() {
       const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
       history.replaceState(null, '', location.pathname + location.search);
+      // Footer logo: move focus to the top too, so the next Tab starts there.
+      if (!header.contains(a)) header.querySelector('[data-scroll-top]')?.focus({ preventScroll: true });
     }),
   );
 
@@ -145,5 +204,11 @@ export function initNav() {
     }
   });
 
-  window.matchMedia('(min-width: 75rem)').addEventListener('change', (e) => e.matches && close({ restoreFocus: false }));
+  // Widened to desktop while open: the burger disappears, so focus goes to the first desktop link.
+  window.matchMedia('(min-width: 75rem)').addEventListener('change', (e) => {
+    if (!e.matches) return;
+    const hadFocus = menu.contains(document.activeElement);
+    close({ restoreFocus: false });
+    if (hadFocus) header.querySelector('nav a.cs_nav_link[href^="#"]')?.focus();
+  });
 }

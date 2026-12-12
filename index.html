@@ -5,18 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       document.documentElement.classList.add('cs_js');
-      // Failsafe: if main.js fails to load or throws before starting, show the hidden content.
+      // Failsafe: show hidden content if our module fails, throws before starting, or stalls 8s.
+      // Only our own script counts: extension or third-party errors must not trip it.
+      function csFallback() {
+        var c = document.documentElement.classList;
+        if (c.contains('cs_ready')) return;
+        c.remove('cs_js');
+        window.csFellBack = true;
+      }
       addEventListener(
         'error',
         function (e) {
-          var c = document.documentElement.classList;
-          var scriptFailed = e.target && e.target.tagName === 'SCRIPT';
-          if ((scriptFailed || e instanceof ErrorEvent) && !c.contains('cs_ready')) c.remove('cs_js');
+          var t = e.target;
+          var ownScript = t && t.tagName === 'SCRIPT' && t.type === 'module';
+          var ownError = e instanceof ErrorEvent && /\/(assets|src)\//.test(e.filename || '');
+          if (ownScript || ownError) csFallback();
         },
         true,
       );
+      setTimeout(csFallback, 8000);
       try {
         if (localStorage.getItem('rxly-lang') === 'bn') document.documentElement.lang = 'bn';
+        if (localStorage.getItem('rxly-motion') === 'paused') document.documentElement.classList.add('cs_paused');
       } catch (e) {}
     </script>
     <!-- @include partials/head-meta.html -->
@@ -29,6 +39,8 @@
   </head>
   <body>
     <a href="#cs_main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-card" data-i18n="a11y.skip">Skip to content</a>
+    <!-- WCAG 2.2.2: keyboard-revealed like the skip link, so the design is unchanged -->
+    <button type="button" data-motion-toggle aria-pressed="false" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-card" data-i18n="a11y.pause">Pause animations</button>
 
     <!-- @include sections/nav.html -->
 

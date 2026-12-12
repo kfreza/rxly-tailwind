@@ -1,7 +1,7 @@
 <!-- Nav — Figma 345:6 -->
 <header data-nav class="sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter,translate] duration-300 data-[hidden]:-translate-y-full motion-reduce:transition-none data-[scrolled]:bg-white/85 data-[scrolled]:shadow-[0_1px_0_var(--color-line)] data-[scrolled]:backdrop-blur-md">
-  <nav class="cs_container_x flex h-(--nav-h) items-center justify-between gap-6" aria-label="Main">
-    <a href="/" data-scroll-top class="shrink-0" aria-label="Rxly home">
+  <nav data-i18n-attr="aria-label:a11y.nav_main" class="cs_container_x flex h-(--nav-h) items-center justify-between gap-6" aria-label="Main">
+    <a data-i18n-attr="aria-label:a11y.home" href="/" data-scroll-top class="shrink-0" aria-label="Rxly home">
       <img src="/images/logo.svg" alt="Rxly" width="77" height="40" class="h-8 w-auto xl:h-10" />
     </a>
 
@@ -30,7 +30,7 @@
       </a>
 
       <!-- Mobile menu button -->
-      <button type="button" data-menu-open class="cs_icon_btn ml-1 max-sm:ml-0 inline-flex size-11 items-center justify-center rounded-lg text-ink xl:hidden" aria-controls="cs_mobile_menu" aria-expanded="false" aria-label="Open menu">
+      <button data-i18n-attr="aria-label:a11y.menu_open" type="button" data-menu-open class="cs_icon_btn ml-1 max-sm:ml-0 inline-flex size-11 items-center justify-center rounded-lg text-ink xl:hidden" aria-controls="cs_mobile_menu" aria-expanded="false" aria-label="Open menu">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </button>
     </div>
@@ -43,17 +43,17 @@
   <!-- Shield: clip-path clips hit-testing; blocks taps through during the morph. -->
   <div class="absolute inset-0" aria-hidden="true"></div>
   <!-- Gutter and row height mirror the bar so logo and close button align. -->
-  <div role="dialog" aria-modal="true" aria-label="Menu" class="cs_menu_panel absolute inset-0 overflow-y-auto overscroll-contain bg-white px-5 pb-8 md:px-8">
+  <div data-i18n-attr="aria-label:a11y.menu" role="dialog" aria-modal="true" aria-label="Menu" class="cs_menu_panel absolute inset-0 overflow-y-auto overscroll-contain bg-white px-5 pb-8 md:px-8">
   <div class="flex h-(--nav-h) shrink-0 items-center justify-between">
     <img src="/images/logo.svg" alt="Rxly" width="77" height="40" class="h-8 w-auto" />
-    <button type="button" data-menu-close class="cs_icon_btn inline-flex size-11 items-center justify-center rounded-lg text-ink" aria-label="Close menu">
+    <button data-i18n-attr="aria-label:a11y.menu_close" type="button" data-menu-close class="cs_icon_btn inline-flex size-11 items-center justify-center rounded-lg text-ink" aria-label="Close menu">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path d="M6 6l12 12M18 6L6 18" />
       </svg>
     </button>
   </div>
 
-  <nav class="mt-6 flex flex-col" aria-label="Mobile">
+  <nav data-i18n-attr="aria-label:a11y.nav_mobile" class="mt-6 flex flex-col" aria-label="Mobile">
     <a href="#product" data-menu-link class="cs_menu_link cs_menu_item" style="--i: 0"><span data-i18n="nav.product">Product</span></a>
     <a href="#screens" data-menu-link class="cs_menu_link cs_menu_item" style="--i: 1"><span data-i18n="nav.screens">Screens</span></a>
     <a href="#how" data-menu-link class="cs_menu_link cs_menu_item" style="--i: 2"><span data-i18n="nav.how">How it works</span></a>

@@ -1,7 +1,7 @@
 <!-- The screens — Figma 249:22253 (band) … 249:22568 -->
 <section id="screens" class="relative isolate overflow-hidden bg-[#f5f7fa] py-12 md:py-16 lg:py-20 xl:pt-[120px] xl:pb-[120px]">
   <!-- Ring: animated SVG, placed from the 1920 Figma frame -->
-  <img src="/images/screens-ring.svg" alt="" class="pointer-events-none absolute top-[-466px] left-[calc(50%-1532px)] -z-10 hidden size-[1096px] max-w-none select-none xl:block" loading="lazy" />
+  <img src="/images/screens-ring.svg" data-static-src="/images/screens-ring-static.svg" alt="" class="pointer-events-none absolute top-[-466px] left-[calc(50%-1532px)] -z-10 hidden size-[1096px] max-w-none select-none xl:block" loading="lazy" />
 
   <div class="cs_container_x">
     <header class="cs_reveal flex flex-col items-center text-center">
@@ -16,7 +16,7 @@
     <div data-tabs class="mt-8">
       <!-- Tabs (249:22523) -->
       <div data-tabs-scroll class="relative -mx-5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
-        <div role="tablist" aria-label="Rxly screens" class="relative mx-auto flex w-max gap-[5px] rounded-full border border-line bg-white p-1">
+        <div data-i18n-attr="aria-label:a11y.screens" role="tablist" aria-label="Rxly screens" class="relative mx-auto flex w-max gap-[5px] rounded-full border border-line bg-white p-1">
           <span class="cs_tab_pill" aria-hidden="true" data-tab-pill></span>
           <button type="button" role="tab" id="cs_tab_desk" aria-controls="cs_panel_desk" aria-selected="true" class="cs_screen_tab"><span data-i18n="screens.tab_desk">Front desk</span></button>
           <button type="button" role="tab" id="cs_tab_room" aria-controls="cs_panel_room" aria-selected="false" class="cs_screen_tab"><span data-i18n="screens.tab_room">Doctor's room</span></button>
@@ -28,8 +28,8 @@
       <!-- Panel frame (301:4937) -->
       <div data-tab-frame class="cs_reveal relative isolate mt-6 overflow-hidden rounded-[20px] bg-white p-4 md:p-6 xl:px-8 xl:pt-6 xl:pb-6">
         <picture>
-          <source type="image/avif" srcset="/images/screens-panel-bg-1376.avif 1376w, /images/screens-panel-bg-2752.avif 2752w, /images/screens-panel-bg-4128.avif 4128w" sizes="(min-width: 1440px) 1376px, calc(100vw - 64px)" />
-          <source type="image/webp" srcset="/images/screens-panel-bg-1376.webp 1376w, /images/screens-panel-bg-2752.webp 2752w, /images/screens-panel-bg-4128.webp 4128w" sizes="(min-width: 1440px) 1376px, calc(100vw - 64px)" />
+          <source type="image/avif" srcset="/images/screens-panel-bg-1376.avif 1376w, /images/screens-panel-bg-2752.avif 2752w" sizes="(min-width: 1440px) 1376px, calc(100vw - 64px)" />
+          <source type="image/webp" srcset="/images/screens-panel-bg-1376.webp 1376w, /images/screens-panel-bg-2752.webp 2752w" sizes="(min-width: 1440px) 1376px, calc(100vw - 64px)" />
           <img src="/images/screens-panel-bg-2752.webp" alt="" class="pointer-events-none absolute inset-0 -z-10 size-full object-cover" loading="lazy" />
         </picture>
 
@@ -55,14 +55,14 @@
               <picture>
                 <source type="image/avif" srcset="/images/screens-desk-779.avif 779w, /images/screens-desk-1558.avif 1558w, /images/screens-desk-2337.avif 2337w" sizes="(min-width: 1440px) 779px, (min-width: 1200px) 57vw, calc(100vw - 96px)" />
                 <source type="image/webp" srcset="/images/screens-desk-779.webp 779w, /images/screens-desk-1558.webp 1558w, /images/screens-desk-2337.webp 2337w" sizes="(min-width: 1440px) 779px, (min-width: 1200px) 57vw, calc(100vw - 96px)" />
-                <img src="/images/screens-desk-2337.webp" alt="The front desk screen" width="1174" height="732" class="cs_screen_browser_img" loading="lazy" />
+                <img data-i18n-attr="alt:alt.screen_desk" src="/images/screens-desk-2337.webp" alt="The front desk screen" width="1174" height="732" class="cs_screen_browser_img" loading="lazy" />
               </picture>
             </figure>
           </div>
         </div>
 
         <!-- Doctor's room -->
-        <div role="tabpanel" tabindex="0" id="cs_panel_room" aria-labelledby="cs_tab_room" class="cs_screen_panel" hidden>
+        <div role="tabpanel" tabindex="0" id="cs_panel_room" aria-labelledby="cs_tab_room" class="cs_screen_panel" data-tab-hidden>
           <h3 class="cs_screen_panel_name" data-i18n="screens.tab_room">Doctor's room</h3>
           <div class="cs_screen_panel_grid">
             <div class="cs_screen_copy">
@@ -83,14 +83,14 @@
               <picture>
                 <source type="image/avif" srcset="/images/screens-room-779.avif 779w, /images/screens-room-1558.avif 1558w, /images/screens-room-2160.avif 2160w" sizes="(min-width: 1440px) 779px, (min-width: 1200px) 57vw, calc(100vw - 96px)" />
                 <source type="image/webp" srcset="/images/screens-room-779.webp 779w, /images/screens-room-1558.webp 1558w, /images/screens-room-2160.webp 2160w" sizes="(min-width: 1440px) 779px, (min-width: 1200px) 57vw, calc(100vw - 96px)" />
-                <img src="/images/screens-room-2160.webp" alt="The doctor's room screen" width="1174" height="732" class="cs_screen_browser_img" loading="lazy" />
+                <img data-i18n-attr="alt:alt.screen_room" src="/images/screens-room-2160.webp" alt="The doctor's room screen" width="1174" height="732" class="cs_screen_browser_img" loading="lazy" />
               </picture>
             </figure>
           </div>
         </div>
 
         <!-- Prescription pad -->
-        <div role="tabpanel" tabindex="0" id="cs_panel_pad" aria-labelledby="cs_tab_pad" class="cs_screen_panel" hidden>
+        <div role="tabpanel" tabindex="0" id="cs_panel_pad" aria-labelledby="cs_tab_pad" class="cs_screen_panel" data-tab-hidden>
           <h3 class="cs_screen_panel_name" data-i18n="screens.tab_pad">Prescription pad</h3>
           <div class="cs_screen_panel_grid">
             <div class="cs_screen_copy">
@@ -111,14 +111,14 @@
               <picture>
                 <source type="image/avif" srcset="/images/screens-pad-779.avif 779w, /images/screens-pad-1558.avif 1558w, /images/screens-pad-2160.avif 2160w" sizes="(min-width: 1440px) 779px, (min-width: 1200px) 57vw, calc(100vw - 96px)" />
                 <source type="image/webp" srcset="/images/screens-pad-779.webp 779w, /images/screens-pad-1558.webp 1558w, /images/screens-pad-2160.webp 2160w" sizes="(min-width: 1440px) 779px, (min-width: 1200px) 57vw, calc(100vw - 96px)" />
-                <img src="/images/screens-pad-2160.webp" alt="The prescription pad screen" width="1174" height="732" class="cs_screen_browser_img" loading="lazy" />
+                <img data-i18n-attr="alt:alt.screen_pad" src="/images/screens-pad-2160.webp" alt="The prescription pad screen" width="1174" height="732" class="cs_screen_browser_img" loading="lazy" />
               </picture>
             </figure>
           </div>
         </div>
 
         <!-- Patient's phone -->
-        <div role="tabpanel" tabindex="0" id="cs_panel_phone" aria-labelledby="cs_tab_phone" class="cs_screen_panel" hidden>
+        <div role="tabpanel" tabindex="0" id="cs_panel_phone" aria-labelledby="cs_tab_phone" class="cs_screen_panel" data-tab-hidden>
           <h3 class="cs_screen_panel_name" data-i18n="screens.tab_phone">Patient's phone</h3>
           <div class="cs_screen_panel_grid">
             <div class="cs_screen_copy">
@@ -137,11 +137,11 @@
             <div class="cs_screen_phones flex items-center justify-center gap-4 rounded-2xl border border-line bg-soft p-4 md:gap-8 md:p-6">
               <picture class="flex w-[44%] max-w-[200px] shrink-0 justify-center">
                 <source type="image/avif" srcset="/images/screens-book.avif" />
-                <img src="/images/screens-book.webp" alt="The booking page on a phone" width="780" height="1688" class="h-auto max-h-[400px] w-full object-contain" loading="lazy" />
+                <img data-i18n-attr="alt:alt.screen_booking" src="/images/screens-book.webp" alt="The booking page on a phone" width="780" height="1688" class="h-auto max-h-[400px] w-full object-contain" loading="lazy" />
               </picture>
               <picture class="flex w-[44%] max-w-[200px] shrink-0 justify-center">
                 <source type="image/avif" srcset="/images/screens-status.avif" />
-                <img src="/images/screens-status.webp" alt="The live queue page on a phone" width="780" height="1688" class="h-auto max-h-[400px] w-full object-contain" loading="lazy" />
+                <img data-i18n-attr="alt:alt.screen_queue" src="/images/screens-status.webp" alt="The live queue page on a phone" width="780" height="1688" class="h-auto max-h-[400px] w-full object-contain" loading="lazy" />
               </picture>
             </div>
           </div>

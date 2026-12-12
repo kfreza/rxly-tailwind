@@ -17,13 +17,24 @@ for (const f of files) {
     if (en[key] && en[key] !== value) console.warn(`! key "${key}" has two different texts:\n   "${en[key]}"\n   "${value}"`);
     en[key] = value;
   }
+  // Attributes: data-i18n-attr="aria-label:key;alt:key2" takes each value from the same tag.
+  for (const [tag] of html.matchAll(/<[a-z0-9]+[^>]*\sdata-i18n-attr="[^"]+"[^>]*>/gi)) {
+    for (const pair of tag.match(/data-i18n-attr="([^"]+)"/)[1].split(';')) {
+      const [attr, key] = pair.split(':').map((s) => s.trim());
+      const value = tag.match(new RegExp(`\\s${attr}="([^"]*)"`))?.[1];
+      if (value === undefined) console.warn(`! ${f}: ${key} has no ${attr}`);
+      else en[key] = norm(value);
+    }
+  }
 }
 
 // design/ is gitignored: without it, keep the committed Bangla so fresh clones still build.
 const officialPath = 'design/i18n/bn-official.json';
 const hasOfficial = existsSync(officialPath);
 const official = hasOfficial ? JSON.parse(readFileSync(officialPath, 'utf8')) : {};
-const previous = !hasOfficial && existsSync('src/i18n/bn.json') ? JSON.parse(readFileSync('src/i18n/bn.json', 'utf8')) : {};
+const readJson = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {});
+const previous = hasOfficial ? {} : readJson('src/i18n/bn.json');
+const previousEn = hasOfficial ? {} : readJson('src/i18n/en.json'); // read before en.json is rewritten below
 if (!hasOfficial) console.warn(`! ${officialPath} not found: reusing src/i18n/bn.json for non-manual keys`);
 const manualPath = 'src/i18n/bn.manual.json';
 const manual = existsSync(manualPath) ? JSON.parse(readFileSync(manualPath, 'utf8')) : {};
@@ -34,7 +45,8 @@ const lookup = (text) => official[text] ?? official[text.replace(/[.:]$/, '')] ?
 const bn = {};
 const missing = [];
 for (const [key, text] of Object.entries(en)) {
-  const v = manual[key] ?? lookup(text) ?? previous[key];
+  // Reuse old Bangla only if its English source is unchanged; otherwise report it as missing.
+  const v = manual[key] ?? lookup(text) ?? (previousEn[key] === text ? previous[key] : undefined);
   if (v !== null && v !== undefined) bn[key] = v;
   else missing.push(key);
 }

@@ -62,7 +62,8 @@
   .cs_btn_outline {
     /* Border sits inside Figma's 49px height, so py loses 1px */
     @apply border border-primary py-[10px] text-primary;
-    background: linear-gradient(var(--color-primary), var(--color-primary)) no-repeat right / 0% 100%;
+    /* White base keeps the blue text at 4.6:1 over the pale hero waves */
+    background: linear-gradient(var(--color-primary), var(--color-primary)) no-repeat right / 0% 100% #fff;
   }
   .cs_btn_outline:is(:hover, :focus-visible) {
     @apply text-white;
@@ -157,6 +158,10 @@
     }
     .cs_float_card_down {
       animation: float-down 11s ease-in-out -2.5s infinite;
+    }
+    /* Pause control (js/motion.js) */
+    .cs_paused :is(.cs_float_card_up, .cs_float_card_down) {
+      animation-play-state: paused;
     }
   }
   @keyframes float-up {
@@ -393,7 +398,7 @@
 
   /* How it works — Figma 249:22712 */
   .cs_step_card {
-    @apply relative flex list-none flex-col rounded-2xl border border-transparent p-4 pt-5 will-change-transform sm:p-[23px] sm:pt-[30px] xl:min-h-[485px];
+    @apply relative flex list-none flex-col rounded-2xl border border-transparent p-4 pt-5 xl:will-change-transform sm:p-[23px] sm:pt-[30px] xl:min-h-[485px];
     /* Figma 249:22627: 1px gradient stroke via padding-box/border-box */
     background:
       linear-gradient(#f5f7fa, #f5f7fa) padding-box,
@@ -467,7 +472,7 @@
     @apply inline-flex min-w-[79px] justify-center rounded-full bg-[#f2f1f3] px-1 text-[10px] leading-5 font-medium text-body transition-colors;
   }
   [aria-pressed='true'] > .cs_billing_badge {
-    @apply bg-white text-primary;
+    @apply bg-white/20 text-white;
   }
   /* Fades the overflowing hero wave; mask's stacking context needs -z-10 on picture */
   @media (width < 48rem) {
@@ -495,12 +500,14 @@
     [data-pin-section].cs_is_pinned .cs_pin_spacer {
       height: 140vh;
     }
-    /* Safari < 16 has no overflow: clip */
-    @supports not (overflow: clip) {
-      [data-pin-section].cs_is_pinned .cs_pin_stage {
-        overflow: hidden !important;
-      }
-    }
+  }
+  /* Inactive Screens panels hide only while JS runs; without it every panel shows */
+  html:is(.cs_js, .cs_ready) [data-tab-hidden] {
+    display: none !important;
+  }
+  /* No JavaScript (never ran or gave up): hide controls that need it */
+  html:not(.cs_js):not(.cs_ready) :is([data-tabs] [role='tablist'], [data-menu-open], [data-motion-toggle], [data-lang-toggle], [data-pricing] [role='group']) {
+    display: none !important;
   }
   /* Focused by pin-cards.js only to move the Tab starting point; not a control */
   [data-pin-section]:focus {
@@ -623,7 +630,9 @@
   .cs_faq_a_inner > p {
     @apply pb-[23px];
   }
-  .cs_js .cs_faq_item:not([data-open]) .cs_faq_a {
+  /* data-acc-ready: accordion.js ran, so closed answers must look closed (they are inert) */
+  .cs_js .cs_faq_item:not([data-open]) .cs_faq_a,
+  [data-acc-ready] .cs_faq_item:not([data-open]) .cs_faq_a {
     @apply mt-0 grid-rows-[0fr] opacity-0;
   }
 

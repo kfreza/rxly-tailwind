@@ -33,6 +33,7 @@ export function initPinCards() {
   let raf = 0;
   let last = 0;
   let visible = false;
+  let landed = false; // flow/mobile: arrived by link/hash, show cards in place until scrolled back above
 
   const navHeight = () => (nav ? nav.offsetHeight : 109); // fallback = --nav-h at xl (app.css)
 
@@ -58,6 +59,9 @@ export function initPinCards() {
       const span = begin - navHeight() + (spacer ? spacer.offsetHeight : 0);
       const p = clamp((begin - top) / Math.max(1, span), 0, 1);
       WINDOWS.forEach(([a, b], i) => (state[i].target = clamp((p - a) / (b - a), 0, 1)));
+    } else if (landed) {
+      if (section.getBoundingClientRect().top > vh) landed = false;
+      else state.forEach((s) => (s.target = 1));
     } else if (mode === 'flow') {
       // Animate while card top moves from 95% to 45% of screen, staggered.
       const range = vh * 0.5;
@@ -168,7 +172,12 @@ export function initPinCards() {
   // "Pricing" links land with all cards up, not at the start of the rise.
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.(`a[href="#${section.id}"]`);
-    if (!a || mode !== 'pinned' || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (mode !== 'pinned') {
+      landed = mode !== 'reduced'; // browser does the jump; cards settle in place
+      kick();
+      return;
+    }
     e.preventDefault();
     jump(landedY(), reduced.matches ? 'auto' : 'smooth');
     const hash = `#${section.id}`;
@@ -184,10 +193,20 @@ export function initPinCards() {
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) =>
     window.addEventListener(t, () => (userMoved = true), { once: true, passive: true }),
   );
+  // Reload / back-forward: the browser restores the visitor's own position; don't yank it to the hash.
+  const navType = performance.getEntriesByType?.('navigation')[0]?.type;
+  if (navType === 'reload' || navType === 'back_forward') userMoved = true;
   const landOnHash = () => {
     if (userMoved || !location.hash) return;
-    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let id;
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return; // malformed hash
+    }
+    const target = document.getElementById(id);
     if (!target) return;
+    if (target === section && mode !== 'pinned') landed = mode !== 'reduced';
     if (target === section && mode === 'pinned') jump(landedY(), 'instant');
     else {
       document.dispatchEvent(new Event('rxly:jump'));
@@ -196,7 +215,12 @@ export function initPinCards() {
     settle();
   };
   window.addEventListener('hashchange', () => {
-    if (location.hash === `#${section.id}` && mode === 'pinned') jump(landedY(), 'instant');
+    if (location.hash !== `#${section.id}`) return;
+    if (mode === 'pinned') jump(landedY(), 'instant');
+    else if (mode !== 'reduced') {
+      landed = true;
+      kick();
+    }
   });
 
   new IntersectionObserver(

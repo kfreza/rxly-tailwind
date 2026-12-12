@@ -1,6 +1,7 @@
 // FAQ accordion: one open at a time; reserves longest answer's height.
 export function initAccordion() {
   document.querySelectorAll('[data-accordion]').forEach((root) => {
+    root.setAttribute('data-acc-ready', ''); // CSS collapses closed answers even without cs_js
     const buttons = [...root.querySelectorAll('[data-acc-item] > h3 > button, [data-acc-item] > button')];
 
     const set = (btn, open) => {

@@ -1,4 +1,10 @@
 // Spinning dotted Earth on <canvas data-dot-globe> behind the FAQ dome.
+import { motionPaused } from './motion.js';
+
+const FRAME_MS = 1000 / 30; // a slow spin looks the same at 30fps; halves the redraw cost
+const SIDES = 12;
+const COS = Array.from({ length: SIDES }, (_, k) => Math.cos((k / SIDES) * 2 * Math.PI));
+const SIN = Array.from({ length: SIDES }, (_, k) => Math.sin((k / SIDES) * 2 * Math.PI));
 
 // Values measured from the Figma video fill (docs/BRIEF.md).
 const SETTINGS = {
@@ -98,7 +104,7 @@ export function initDotGlobes() {
     let elapsed = 0; // seconds of spin shown so far (kept across pauses)
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5); // soft dots: 1.5x is indistinguishable
       size = cv.clientWidth;
       cv.width = Math.round(size * dpr);
       cv.height = Math.round(size * dpr);
@@ -121,24 +127,37 @@ export function initDotGlobes() {
         if (z <= 0) continue; // far side
         const px = R + R * x;
         const py = R - R * y;
-        // flat surface dot: squashed toward the edge, minor axis along the radius
-        const ang = Math.atan2(-y, x);
-        g.moveTo(px + r * z * Math.cos(ang), py + r * z * Math.sin(ang));
-        g.ellipse(px, py, r * z, r, ang, 0, Math.PI * 2);
+        // flat surface dot: squashed toward the edge, minor axis along the radius.
+        // A 12-sided polygon: same look at ~3px, far cheaper than ellipse() on phones.
+        const rho = Math.hypot(x, y);
+        const ca = rho > 1e-6 ? x / rho : 1;
+        const sa = rho > 1e-6 ? -y / rho : 0;
+        const a = r * z;
+        for (let k = 0; k < SIDES; k++) {
+          const u = a * COS[k];
+          const v = r * SIN[k];
+          const qx = px + u * ca - v * sa;
+          const qy = py + u * sa + v * ca;
+          k ? g.lineTo(qx, qy) : g.moveTo(qx, qy);
+        }
+        g.closePath();
       }
       g.fill();
     };
 
+    let lastDraw = 0;
     const frame = (now) => {
+      raf = requestAnimationFrame(frame);
       if (!t0) t0 = now - elapsed * 1000;
+      if (now - lastDraw < FRAME_MS - 2) return;
+      lastDraw = now;
       elapsed = (now - t0) / 1000;
       draw(SETTINGS.start + SETTINGS.speed * elapsed);
-      raf = requestAnimationFrame(frame);
     };
     const update = () => {
       cancelAnimationFrame(raf);
       t0 = 0;
-      if (visible && !reduced.matches) raf = requestAnimationFrame(frame);
+      if (visible && !reduced.matches && !motionPaused()) raf = requestAnimationFrame(frame);
       else draw(SETTINGS.start + SETTINGS.speed * elapsed);
     };
 
@@ -153,5 +172,6 @@ export function initDotGlobes() {
       update();
     }).observe(cv);
     reduced.addEventListener?.('change', update);
+    document.addEventListener('rxly:motion', update);
   });
 }

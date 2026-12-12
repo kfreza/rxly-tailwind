@@ -85,6 +85,8 @@ async function run(width) {
   const toggle = 'header nav [data-lang-toggle]';
   await showHeader();
   await page.click(toggle);
+  // Bangla loads on demand, so the switch lands a moment after the click.
+  await page.waitForFunction(() => document.documentElement.lang === 'bn', { timeout: 5000 }).catch(() => {});
   const bn = await page.evaluate(() => ({
     lang: document.documentElement.lang,
     h1: document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim(),

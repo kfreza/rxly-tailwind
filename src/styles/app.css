@@ -4,6 +4,32 @@
 @import './components.css';
 @import './title-motion.css';
 
+/* Arial sized to Plus Jakarta per weight, so text doesn't reflow when the font arrives */
+@font-face {
+  font-family: 'PJS Fallback';
+  src: local('Arial');
+  font-weight: 100 450;
+  size-adjust: 105%;
+}
+@font-face {
+  font-family: 'PJS Fallback';
+  src: local('Arial');
+  font-weight: 451 549;
+  size-adjust: 107.5%;
+}
+@font-face {
+  font-family: 'PJS Fallback';
+  src: local('Arial Bold');
+  font-weight: 550 699;
+  size-adjust: 99%;
+}
+@font-face {
+  font-family: 'PJS Fallback';
+  src: local('Arial Bold');
+  font-weight: 700 900;
+  size-adjust: 88%;
+}
+
 
 /* Design tokens from Figma frame 249:22153 */
 @theme {
@@ -28,7 +54,7 @@
   --color-band: #f4f6fa;
   --color-tint: #e8f2fc;
 
-  --font-sans: 'Plus Jakarta Sans Variable', 'Noto Sans Bengali Variable', ui-sans-serif, system-ui,
+  --font-sans: 'Plus Jakarta Sans Variable', 'PJS Fallback', 'Noto Sans Bengali Variable', ui-sans-serif, system-ui,
     sans-serif;
   --font-bn: 'Noto Sans Bengali Variable', 'Plus Jakarta Sans Variable', ui-sans-serif, sans-serif;
 

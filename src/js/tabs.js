@@ -91,6 +91,7 @@ export function initTabs() {
     });
 
     select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0], { animate: false });
+    root.querySelectorAll('[data-tab-hidden]').forEach((p) => p.removeAttribute('data-tab-hidden')); // `hidden` now rules
 
     if (pill) {
       const refit = () => placePill(false);

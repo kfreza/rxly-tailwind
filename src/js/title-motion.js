@@ -97,12 +97,29 @@ export function initTitleMotion() {
   const titles = [...document.querySelectorAll('[data-title-anim]')];
   if (!titles.length) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Screen readers get the plain text: split letters would be read one by one, and the
+  // inline-block highlight adds a stray space (e.g. "every plan .").
+  const label = () => titles.forEach((t) => t.setAttribute('aria-label', t.textContent.replace(/\s+/g, ' ').trim()));
+  label();
+  document.addEventListener('rxly:lang', label);
+
   // Without cs_js the titles are already visible: don't hide and replay them.
   if (reduced || !document.documentElement.classList.contains('cs_js')) {
     titles.forEach((t) => t.classList.add('cs_tm_play'));
     return;
   }
-  titles.forEach(prepare);
+  // One bad title must not leave every title hidden.
+  const failed = [];
+  titles.forEach((t) => {
+    try {
+      prepare(t);
+    } catch (e) {
+      console.error(e);
+      failed.push(t);
+    }
+  });
+  failed.forEach((t) => t.classList.add('cs_tm_play', 'cs_tm_done'));
 
   // cs_tm_done after all animations finish lets CSS drop layers so text renders crisp.
   const finish = (t) => {
@@ -119,24 +136,30 @@ export function initTitleMotion() {
     setTimeout(() => finish(t), 4000); // safety net
   };
 
-  // Uses top < line, not intersection, so titles skipped by fast flicks still play.
-  let pending = titles.slice();
-  const check = () => {
-    const line = window.innerHeight * 0.88;
-    pending = pending.filter((t) => {
-      if (t.getBoundingClientRect().top < line) {
-        play(t);
-        return false;
-      }
-      return true;
-    });
-    if (!pending.length) {
+  // Plays once the top crosses 88% of the viewport. Titles already above the fold
+  // (skipped by a fast flick or a jump) also play. No per-scroll layout reads.
+  const pending = new Set(titles);
+  const start = (t) => {
+    if (!pending.delete(t)) return;
+    io.unobserve(t);
+    play(t);
+    if (!pending.size) {
+      window.removeEventListener('scrollend', catchUp);
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
     }
   };
-  const onScroll = () => check();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  check();
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => (e.isIntersecting || e.boundingClientRect.top < 0) && start(e.target)),
+    { rootMargin: '0px 0px -12% 0px' },
+  );
+  titles.forEach((t) => io.observe(t));
+  // A jump straight past a title never intersects it: check once scrolling stops.
+  const catchUp = () => [...pending].forEach((t) => t.getBoundingClientRect().bottom < 0 && start(t));
+  let idle = 0;
+  const onScroll = () => {
+    clearTimeout(idle);
+    idle = setTimeout(catchUp, 150);
+  };
+  if ('onscrollend' in window) window.addEventListener('scrollend', catchUp);
+  else window.addEventListener('scroll', onScroll, { passive: true });
 }
