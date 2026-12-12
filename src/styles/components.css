@@ -208,25 +208,23 @@
   }
   /* Language switch + icon buttons: pale blue, blue text; the globe turns half a spin */
   .icon-btn {
-    @apply transition-[background-color,color,scale] duration-200;
+    @apply bg-tint transition-[background-color,color,scale] duration-200;
   }
   .icon-btn::after {
     content: none;
   }
-  .icon-btn:is(:hover, :focus-visible) {
+  /* The plate shows while pressed and for keyboard focus. Hover adds it only where a real pointer
+     can hover and the bar has room (sm+); on touch, a sticky :hover left it on after the tap. */
+  .icon-btn:is(:active, :focus-visible) {
     @apply bg-tint text-primary;
+  }
+  @media (hover: hover) and (width >= 36rem) {
+    .icon-btn:hover {
+      @apply bg-tint text-primary;
+    }
   }
   .icon-btn:active {
     scale: 0.94;
-  }
-  /* Below sm the globe and the burger sit side by side as bare icons, same 24px box. Hovering
-     one of them should not plate it while the other stays flat, so drop the tint there — focus
-     keeps its plate, which is the only thing marking keyboard position. */
-  @media (width < 36rem) {
-    .icon-btn[data-lang-toggle]:hover,
-    .icon-btn[data-menu-open]:hover {
-      @apply bg-transparent text-ink;
-    }
   }
   /* the globe is inline SVG in currentColor, so it turns blue with the text and spins */
   .icon-btn > :is(img, svg) {
@@ -455,7 +453,7 @@
   /* Built for Bangladesh tiles — Figma 249:22199: 464×132, p24, icon 50, shadow card */
   .bd-tile {
     /* Figma: icon at 25.7 / 25, text at 98 / 24 from the outer edge (1px border inside) */
-    @apply relative z-10 flex gap-[22.3px] rounded-2xl border border-line bg-white p-[23px] pl-[24.7px] shadow-card xl:min-h-[132px];
+    @apply relative z-10 flex gap-4 rounded-2xl border border-line bg-white px-4 py-[23px] shadow-card md:gap-[22.3px] md:p-[23px] md:pl-[24.7px] xl:min-h-[132px];
   }
   .bd-tile__icon {
     @apply mt-px flex size-[50px] shrink-0 items-center justify-center rounded-lg bg-primary/10;

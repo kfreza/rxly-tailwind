@@ -18,13 +18,35 @@ export function initNav() {
     links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
 
+  // Auto-hide: slide the header up while scrolling down, bring it back on any scroll up.
+  // A small delta ignores trackpad jitter; it always shows near the top of the page.
+  let lastY = window.scrollY;
   const onScroll = () => {
-    header.toggleAttribute('data-scrolled', window.scrollY > 8);
+    const y = window.scrollY;
+    header.toggleAttribute('data-scrolled', y > 8);
+    const delta = y - lastY;
+    if (y <= header.offsetHeight) header.removeAttribute('data-hidden');
+    else if (delta > 6) header.setAttribute('data-hidden', '');
+    else if (delta < -6) header.removeAttribute('data-hidden');
+    if (Math.abs(delta) > 6 || y <= header.offsetHeight) lastY = y;
     spy();
   };
+  // Keyboard users tabbing into a hidden header should see it.
+  header.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', spy, { passive: true });
+
+  // Logo links scroll to the top without leaving a hash in the URL (and clear any section hash).
+  document.querySelectorAll('[data-scroll-top]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // let "open in new tab" work
+      e.preventDefault();
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      history.replaceState(null, '', location.pathname + location.search);
+    }),
+  );
 
   // The menu lives outside <header> (see sections/nav.html), so query the document for it.
   const menu = document.querySelector('[data-menu]');
