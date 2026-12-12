@@ -1,8 +1,5 @@
-// CTA hexagon wall — the Figma background rebuilt as a live 3D scene (js/hex-wall-scene.js).
-// Approved demo: https://claude.ai/artifact/AUKxRYTudcb3CdUMv726Se, motion 1 "Build, then breathe".
-// Usage: <div data-hex-wall> on the CTA panel, with the still Figma <img> inside it. The image stays
-// as the poster, and is all that shows with reduced motion, without WebGL, or before the scene loads.
-// Three.js is fetched only when the panel comes near the screen, so it never slows the first load.
+// Lazy-loads the three.js CTA hex wall when [data-hex-wall] nears view.
+// The panel's still <img> stays as poster and no-WebGL/reduced-motion fallback.
 
 export function initHexWall() {
   const panels = document.querySelectorAll('[data-hex-wall]');

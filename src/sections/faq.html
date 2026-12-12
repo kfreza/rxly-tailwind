@@ -1,4 +1,4 @@
-<!-- FAQ — Figma 249:22276 (+ dome 364:2, glow 249:22182). Answers from the live site. -->
+<!-- FAQ — Figma 249:22276 -->
 <section id="faq" class="relative isolate overflow-hidden py-12 md:py-16 lg:py-20 xl:pt-[120px] xl:pb-[120px]">
   <div class="container-x grid gap-10 xl:grid-cols-[586px_1fr] xl:gap-0">
     <!-- Left -->
@@ -11,10 +11,7 @@
         </h2>
         <p class="mt-4 max-w-[366px] text-lg leading-[27px] text-body" data-i18n="faq.lead">Plans start at ৳1,000 a month. Every plan has every feature; only the number of doctors changes.</p>
       </div>
-      <!-- Dome (Figma 364:2) and the dotted Earth behind it (the Figma video fill, rebuilt in code,
-           js/dot-globe.js). One frame holds both so the globe keeps the dome's placement at every
-           width; Earth centre (364, 321), radius 325 in Figma units. The globe spills past the frame,
-           so only the dome's own crop box clips — the frame itself must not. -->
+      <!-- Globe (js/dot-globe.js) spills past this frame; don't clip the frame. -->
       <div aria-hidden="true" class="pointer-events-none relative mx-auto mt-8 aspect-[467/478] w-[min(260px,67vw)] -translate-x-[23.77%] select-none md:w-[340px] xl:absolute xl:translate-x-0 xl:top-[260px] xl:-left-10 xl:mt-0 xl:w-[380px] wide:-left-[186px] wide:w-[467px]">
         <canvas data-dot-globe class="absolute top-[-0.900%] left-[8.351%] block h-[135.983%] w-[139.186%]"></canvas>
         <picture class="absolute inset-0 block overflow-hidden">

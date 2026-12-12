@@ -1,17 +1,5 @@
-// Scroll-linked "scatter" (used on "How it works"): cards start in Figma's fanned stack
-// and spread into a row as you scroll.
-//
-// Markup:
-//   <ol data-scatter data-start="0.8" data-end="0.2">
-//     <li data-scatter-item data-offset="-100" data-rot="-5" data-y="0" data-z="1">…
-//   data-start / data-end: grid top position (fraction of viewport height) where the
-//                          spread starts (still stacked) and ends (fully spread)
-//   data-offset: px from the container centre while stacked (− = left)
-//   data-rot:    degrees while stacked
-//   data-y:      px down while stacked
-//   data-z:      stacking order while stacked
-//
-// Runs only from 1200px (cards in one row) and when motion is allowed.
+// Scroll-linked spread of stacked cards into a row; desktop only.
+// data-start/data-end: viewport fractions; items: data-offset/rot/y/z for stacked pose.
 const START = 0.8;
 const END = 0.2;
 
@@ -36,7 +24,7 @@ export function initScatter() {
       });
     });
 
-  // Distance from each card's resting centre to the stacked position (measured without transforms).
+  // Measured with transforms cleared, from resting centre to stacked position.
   const measure = () =>
     state.forEach((s) => {
       s.items.forEach((it) => it.style.removeProperty('transform'));
@@ -56,7 +44,7 @@ export function initScatter() {
       const start = Number(el.dataset.start ?? START);
       const end = Number(el.dataset.end ?? END);
       const p = ease(clamp((vh * start - top) / (vh * (start - end)), 0, 1));
-      const k = 1 - p; // 1 = stacked (Figma fan), 0 = spread
+      const k = 1 - p; // 1 = stacked, 0 = spread
       el.toggleAttribute('data-scattering', k > 0.001);
       items.forEach((it, i) => {
         const rot = Number(it.dataset.rot || 0) * k;

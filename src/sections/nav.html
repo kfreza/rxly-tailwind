@@ -15,15 +15,14 @@
     </ul>
 
     <div class="flex items-center gap-1 max-sm:gap-2 xl:gap-0">
-      <!-- Language sits in the bar at every width, next to Start free — not in the menu. -->
+      <!-- Language stays in the bar at every width, not in the menu. -->
       <button type="button" data-lang-toggle class="nav-link icon-btn inline-flex items-center justify-center gap-2.5 max-sm:size-11 max-sm:rounded-lg max-sm:p-0 max-sm:text-ink">
         <svg class="size-[15px] shrink-0 max-sm:size-[18px]" viewBox="0 0 15.3333 15.3333" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.66667 14.3333C3.98477 14.3333 1 11.3485 1 7.66667C1 3.98477 3.98477 1 7.66667 1C11.3485 1 14.3333 3.98477 14.3333 7.66667C14.3333 11.3485 11.3485 14.3333 7.66667 14.3333ZM6.14001 12.7783C5.49829 11.4173 5.10488 9.91613 5.01821 8.33333H2.37459C2.63867 10.451 4.14426 12.1831 6.14001 12.7783ZM6.3538 8.33333C6.45407 9.9592 6.91853 11.4865 7.66667 12.8347C8.4148 11.4865 8.87927 9.9592 8.97953 8.33333H6.3538ZM12.9587 8.33333H10.3151C10.2285 9.91613 9.83507 11.4173 9.19333 12.7783C11.1891 12.1831 12.6947 10.451 12.9587 8.33333ZM2.37459 7H5.01821C5.10488 5.41718 5.49829 3.91605 6.14001 2.55504C4.14426 3.15022 2.63867 4.88233 2.37459 7ZM6.3538 7H8.97953C8.87927 5.37415 8.4148 3.84683 7.66667 2.49866C6.91853 3.84683 6.45407 5.37415 6.3538 7ZM9.19333 2.55504C9.83507 3.91605 10.2285 5.41718 10.3151 7H12.9587C12.6947 4.88233 11.1891 3.15022 9.19333 2.55504Z" /></svg>
         <span class="sr-only" data-i18n="nav.language">Language:</span>
-        <!-- Icon only below sm, where the bar is tightest. sr-only rather than hidden: the name
-             stays in the accessibility tree, and being absolute it takes no flex gap either. -->
+        <!-- sr-only, not hidden: keeps the accessible name and adds no flex gap. -->
         <span data-lang-label class="sr-only sm:not-sr-only">English</span>
       </button>
-      <!-- Below xl, Log in lives in the menu (after FAQ) instead of here. -->
+      <!-- Below xl, Log in lives in the mobile menu. -->
       <a href="https://app.rxly.net/login" class="nav-link hidden xl:inline-flex" data-i18n="nav.login">Log in</a>
       <a href="https://app.rxly.net/register" class="btn btn-primary ml-2 hidden sm:inline-flex">
         <span data-i18n="cta.start">Start free</span>
@@ -39,22 +38,14 @@
 
 </header>
 
-<!-- Mobile menu. Deliberately OUTSIDE <header>: once scrolled the header gets backdrop-blur, and a
-     backdrop-filter makes an element the containing block for its position:fixed children — which
-     collapsed this panel to the header height and spilled the links over the page.
-     Motion: the panel grows out of the burger's own box to full screen (clip-path; js/nav.js measures
-     the button into --clip-*), then the links stagger in. Demo: https://claude.ai/artifact/TaX9fTDH3vxhSmoA2JCBbv -->
+<!-- Mobile menu: keep outside <header>; its backdrop-filter breaks position:fixed. -->
 <div id="mobile-menu" data-menu hidden class="fixed inset-0 z-[60] xl:hidden">
-  <!-- Shield: clip-path clips hit-testing as well as paint, so without this the not-yet-revealed
-       part of the panel would pass taps through to the page underneath during the morph. -->
+  <!-- Shield: clip-path clips hit-testing; blocks taps through during the morph. -->
   <div class="absolute inset-0" aria-hidden="true"></div>
-  <!-- px and the row height mirror the bar's container-x gutter (20 / 32 from md) and its --nav-h
-       height, so the logo and the close button land exactly on the logo and burger underneath
-       them — nothing shifts as the panel opens. -->
+  <!-- Gutter and row height mirror the bar so logo and close button align. -->
   <div role="dialog" aria-modal="true" aria-label="Menu" class="menu-panel absolute inset-0 overflow-y-auto overscroll-contain bg-white px-5 pb-8 md:px-8">
   <div class="flex h-(--nav-h) shrink-0 items-center justify-between">
     <img src="/images/logo.svg" alt="Rxly" width="77" height="40" class="h-8 w-auto" />
-    <!-- Plain cross, sized and placed to land on the burger underneath it. -->
     <button type="button" data-menu-close class="icon-btn inline-flex size-11 items-center justify-center rounded-lg text-ink" aria-label="Close menu">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path d="M6 6l12 12M18 6L6 18" />
@@ -68,8 +59,7 @@
     <a href="#how" data-menu-link class="menu-link menu-item" style="--i: 2"><span data-i18n="nav.how">How it works</span></a>
     <a href="#pricing" data-menu-link class="menu-link menu-item" style="--i: 3"><span data-i18n="nav.pricing">Pricing</span></a>
     <a href="#faq" data-menu-link class="menu-link menu-item" style="--i: 4"><span data-i18n="nav.faq">FAQ</span></a>
-    <!-- Log in reads as one more row of the list, not a footer link. No data-menu-link: it leaves
-         the page, so there is no in-page scroll for nav.js to close the menu for. -->
+    <!-- No data-menu-link: external link, nav.js needn't close the menu. -->
     <a href="https://app.rxly.net/login" class="menu-link menu-item" style="--i: 5"><span data-i18n="nav.login">Log in</span></a>
   </nav>
 

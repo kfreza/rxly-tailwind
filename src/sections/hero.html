@@ -1,6 +1,6 @@
 <!-- Hero — Figma 249:22466 … 269:3641 -->
 <section id="top" class="relative isolate -mt-(--nav-h) overflow-hidden pt-[124px] pb-12 md:pt-[140px] md:pb-16 lg:pt-[156px] lg:pb-20 xl:pt-[190px] xl:pb-[120px]">
-  <!-- Background waves (249:22254) + corner glow (345:7) -->
+  <!-- Waves (249:22254) + glow (345:7) -->
   <picture class="hero-waves pointer-events-none absolute inset-0 -z-10 block overflow-hidden select-none">
     <source type="image/avif" srcset="/images/hero-bg-waves-1920.avif 1920w, /images/hero-bg-waves-3840.avif 3840w" sizes="(min-width: 1920px) 100vw, 1920px" />
     <source type="image/webp" srcset="/images/hero-bg-waves-1920.webp 1920w, /images/hero-bg-waves-3840.webp 3840w" sizes="(min-width: 1920px) 100vw, 1920px" />
@@ -45,7 +45,7 @@
       <span data-i18n="hero.trust_4">Nothing to install</span>
     </p>
 
-    <!-- App figure (249:22487) with tilted back card (249:22481) and floating cards -->
+    <!-- App figure (249:22487) + floating cards -->
     <div class="relative mt-12 w-full max-w-[1196px] xl:mt-[59px]">
       <div aria-hidden="true" class="absolute top-[3.63%] -left-[1.68%] hidden h-[93.18%] w-[81.77%] -rotate-3 rounded-[24px] border border-line-2 bg-linear-to-b from-white to-tint md:block"></div>
 
@@ -59,6 +59,7 @@
           <span class="ml-2 rounded border border-[#f2f1f3] bg-white px-3 py-1 text-xs leading-4 text-body">apollo.rxly.net/desk</span>
         </div>
         <div class="px-2.5 pb-2.5">
+          <!-- srcset/sizes copied in scripts/build-seo.mjs preload; keep in sync. -->
           <picture>
             <source type="image/avif" srcset="/images/hero-desk-1174.avif 1174w, /images/hero-desk-2348.avif 2348w, /images/hero-desk-3522.avif 3522w" sizes="(min-width: 1276px) 1174px, calc(100vw - 48px)" />
             <source type="image/webp" srcset="/images/hero-desk-1174.webp 1174w, /images/hero-desk-2348.webp 2348w, /images/hero-desk-3522.webp 3522w" sizes="(min-width: 1276px) 1174px, calc(100vw - 48px)" />

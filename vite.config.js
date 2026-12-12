@@ -6,10 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
-/**
- * Tiny HTML include: <!-- @include sections/hero.html -->
- * Keeps each landing-page section in its own file (easy to port to React later).
- */
+// Expands <!-- @include path --> (relative to src/) in index.html.
 function htmlInclude() {
   const pattern = /<!--\s*@include\s+([\w./-]+)\s*-->/g;
   const expand = (html, depth = 0) =>

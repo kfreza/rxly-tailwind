@@ -1,20 +1,15 @@
-// Dotted Earth behind the FAQ dome — a code copy of the Figma video fill, drawn on a <canvas>.
-// The land map, tilt, spin and dot size were measured from the original video (see docs/BRIEF.md).
-// Usage: <canvas data-dot-globe></canvas>; the globe fills the canvas (square). Plays only while on
-// screen; with reduced motion it shows the first frame, still.
+// Spinning dotted Earth on <canvas data-dot-globe> behind the FAQ dome.
 
-// ── Settings ────────────────────────────────────────────────
+// Values measured from the Figma video fill (docs/BRIEF.md).
 const SETTINGS = {
-  speed: 21.67, // degrees per second (the video: one turn every 16.6 s, left → right)
+  speed: 21.67, // degrees/s; video does one turn per 16.6 s
   tilt: 12.5, // degrees the north pole leans toward the viewer
   dot: 0.011, // dot radius as a share of the globe radius
   color: '#424242',
-  start: 0, // starting spin (0 = the video's first frame, Asia in front)
+  start: 0, // degrees; 0 = video's first frame, Asia in front
 };
-// ────────────────────────────────────────────────────────────
 
-// Land cells on a 2.65° latitude × 3.333° longitude grid (108 columns), one hex row per
-// latitude from 71.5°N (row 27) down to 53.0°S (row -20); bit = land.
+// Land bitmap, 2.65° × 3.333° cells, rows 71.5°N to 53°S; bit = land.
 const MAP = {
   dLat: 2.65,
   cols: 108,
@@ -126,7 +121,7 @@ export function initDotGlobes() {
         if (z <= 0) continue; // far side
         const px = R + R * x;
         const py = R - R * y;
-        // a flat dot on the surface: squashed toward the edge (minor axis along the radius)
+        // flat surface dot: squashed toward the edge, minor axis along the radius
         const ang = Math.atan2(-y, x);
         g.moveTo(px + r * z * Math.cos(ang), py + r * z * Math.sin(ang));
         g.ellipse(px, py, r * z, r, ang, 0, Math.PI * 2);

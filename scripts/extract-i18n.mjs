@@ -1,7 +1,4 @@
-// Extract all data-i18n strings from the HTML sources into src/i18n/en.json, then build
-// src/i18n/bn.json from: (1) the official Rxly Bangla strings (design/i18n/bn-official.json,
-// keyed by English text, exported from the live app) and (2) src/i18n/bn.manual.json overrides.
-// Usage: node scripts/extract-i18n.mjs
+// Builds en.json from data-i18n strings; bn.json from official + manual translations.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -26,7 +23,7 @@ const official = JSON.parse(readFileSync('design/i18n/bn-official.json', 'utf8')
 const manualPath = 'src/i18n/bn.manual.json';
 const manual = existsSync(manualPath) ? JSON.parse(readFileSync(manualPath, 'utf8')) : {};
 
-// Official dict is keyed by English source text; try exact, then without trailing punctuation.
+// Official dict is keyed by English; retry without trailing punctuation.
 const lookup = (text) => official[text] ?? official[text.replace(/[.:]$/, '')] ?? null;
 
 const bn = {};

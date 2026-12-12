@@ -1,22 +1,9 @@
-// Pricing: 3D cards rising into the Figma row.
-// Motion modelled on the testimonials section of norio-nextjs-dev.pages.dev (GSAP ScrollTrigger
-// there); re-implemented here without a library. Everything always renders at real Figma size.
-//
-// Modes (chosen from the window size, never while scrolling):
-//  • pinned  — desktop (≥1200px), motion allowed, AND the whole Figma section fits under the nav
-//              (120px top + heading + toggle + cards + 121px bottom). [data-pin-stage] becomes
-//              sticky (CSS, .is-pinned) for the spacer's scroll distance; cards start below the
-//              stage and rise into their slots one after another.
-//  • flow    — desktop, motion allowed, shorter window. No pinning: the section scrolls normally
-//              with Figma's exact layout and spacing; the cards rise/flatten (same 3D values,
-//              staggered) as they scroll into view.
-//  • mobile  — <1200px: lighter tilt per card as it scrolls in.
-//  • reduced — prefers-reduced-motion: static Figma layout, no animation.
+// Pricing cards rise in 3D; CSS .is-pinned makes [data-pin-stage] sticky.
 const DESK = '(min-width: 75rem)';
-const SMOOTH = 0.35; // seconds to catch up with the scroll position (≈ scrub: 0.35)
+const SMOOTH = 0.35; // seconds to catch up with scroll (like GSAP scrub: 0.35)
 const PAD_TOP = 120; // Figma: section top → pill
 const PAD_BOTTOM = 121; // Figma: cards → section bottom
-// Pinned: each card's share of the pinned scroll progress [start, end]; 0.82…1 holds the row.
+// Pinned: each card's [start, end] share of scroll progress; 0.82–1 holds the row.
 const WINDOWS = [
   [0.0, 0.42],
   [0.2, 0.62],
@@ -49,7 +36,7 @@ export function initPinCards() {
 
   const navHeight = () => (nav ? nav.offsetHeight : 109); // fallback = --nav-h at xl (app.css)
 
-  // Pick the mode. Pinned only when the full Figma section fits at real size.
+  // Pinned only when the whole Figma section fits under the nav at real size.
   const layout = () => {
     const navH = navHeight();
     section.style.setProperty('--nav-h', `${navH}px`);
@@ -72,8 +59,7 @@ export function initPinCards() {
       const p = clamp((begin - top) / Math.max(1, span), 0, 1);
       WINDOWS.forEach(([a, b], i) => (state[i].target = clamp((p - a) / (b - a), 0, 1)));
     } else if (mode === 'flow') {
-      // Cards sit in one row: animate from "top at 95% of the screen" to "top at 45%",
-      // each card starting a little after the previous one.
+      // Animate while card top moves from 95% to 45% of screen, staggered.
       const range = vh * 0.5;
       tracks.forEach((track, i) => {
         const top = track.getBoundingClientRect().top; // wrapper is never transformed

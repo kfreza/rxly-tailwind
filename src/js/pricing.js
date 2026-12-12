@@ -1,5 +1,4 @@
-// Monthly / Yearly toggle. Both price blocks are in the HTML (translatable text);
-// CSS shows .when-monthly or .when-yearly based on [data-billing] on the section.
+// Monthly/yearly toggle; CSS shows .when-monthly/.when-yearly from [data-billing].
 export function initPricing() {
   const root = document.querySelector('[data-pricing]');
   if (!root) return;

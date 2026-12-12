@@ -1,10 +1,6 @@
-// ARIA tabs: [data-tabs] > [role=tablist] > [role=tab][aria-controls] ; panels [role=tabpanel]
-// Optional motion hooks: [data-tab-pill] (blue pill that slides to the selected tab) and
-// [data-tab-frame] (panel frame that eases to the new panel's height).
+// ARIA tabs with optional sliding pill and height-easing panel frame.
 const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
-// How long a newly shown panel keeps .is-entering. Must outlast the slowest entrance in
-// components.css (.screen-panel.is-entering: last phone = 0.28s delay + 0.5s tab-in = 780ms).
-const ENTER_MS = 850;
+const ENTER_MS = 850; // must outlast components.css .screen-panel entrance (780ms)
 
 export function initTabs() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,11 +16,9 @@ export function initTabs() {
     let current = null;
     let frameTimer;
 
-    // Move the pill under the selected tab (no slide on first paint, resize or language change).
     const placePill = (animate) => {
       if (!pill || !current) return;
       if (!animate) list.classList.add('no-anim');
-      // exact (sub-pixel) box, relative to the list's padding edge
       const t = current.getBoundingClientRect();
       const l = list.getBoundingClientRect();
       pill.style.translate = `${t.left - l.left - list.clientLeft}px 0`;
@@ -36,7 +30,6 @@ export function initTabs() {
       }
     };
 
-    // Swap panels; with motion, ease the frame from the old height to the new one.
     const showPanel = (tab, animate) => {
       if (!animate || !frame || reduced) {
         tabs.forEach((t) => panelOf(t) && (panelOf(t).hidden = t !== tab));
@@ -51,9 +44,9 @@ export function initTabs() {
       const panel = panelOf(tab);
       if (panel) {
         panel.classList.remove('is-entering');
-        void panel.offsetWidth; // restart the entrance if tabs are clicked quickly
+        void panel.offsetWidth; // reflow restarts the entrance on quick re-clicks
         panel.classList.add('is-entering');
-        clearTimeout(panel.enterTimer); // a quick re-click must not cut the restarted entrance short
+        clearTimeout(panel.enterTimer);
         panel.enterTimer = setTimeout(() => panel.classList.remove('is-entering'), ENTER_MS);
       }
       if (Math.abs(from - to) < 1) {
@@ -80,7 +73,7 @@ export function initTabs() {
       current = tab;
       placePill(animate);
       if (focus) tab.focus({ preventScroll: true });
-      // Only scroll the tab strip horizontally (never the page), and only on user action.
+      // scrollTo on the strip, not scrollIntoView, so the page never scrolls.
       if (reveal && scroller && scroller.scrollWidth > scroller.clientWidth) {
         const left = tab.offsetLeft - (scroller.clientWidth - tab.offsetWidth) / 2;
         scroller.scrollTo({ left, behavior: 'smooth' });
@@ -99,7 +92,6 @@ export function initTabs() {
 
     select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0], { animate: false });
 
-    // Tab widths change with the window, the web font arriving and the language switch.
     if (pill) {
       const refit = () => placePill(false);
       window.addEventListener('resize', refit, { passive: true });

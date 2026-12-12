@@ -1,8 +1,4 @@
-// Section title entrances — see styles/title-motion.css for the eight animations.
-// Splits each [data-title-anim] title into words (or letters for "wave") *inside* its translatable
-// spans, always keeping the blue highlighted word (.mark / the CTA's underlined span) whole.
-// Bangla titles are split by word only, so conjuncts never break. Plays once in view (or once
-// scrolled past), checked on every scroll frame.
+// Section title entrances; animations live in styles/title-motion.css.
 const SPLIT = { rise: 'masked', blur: 'words', wave: 'chars', flip: 'words', track: 'chars' };
 
 const isHighlight = (el) => el.classList?.contains('mark') || !!el.querySelector?.(':scope > img, :scope > svg');
@@ -50,7 +46,6 @@ function split(node, mode, counter) {
     }
     if (child.nodeType !== Node.ELEMENT_NODE || /^(br|img|svg)$/i.test(child.tagName)) return;
     if (isHighlight(child)) {
-      // the highlighted word moves as one unit
       child.classList.add('tm-hl');
       child.style.setProperty('--i', counter.n++);
       if (mode === 'masked') {
@@ -69,17 +64,15 @@ function split(node, mode, counter) {
 function prepare(title) {
   const anim = title.dataset.titleAnim;
   let mode = SPLIT[anim];
-  if (mode === 'chars' && document.documentElement.lang === 'bn') mode = 'words';
+  if (mode === 'chars' && document.documentElement.lang === 'bn') mode = 'words'; // keeps Bangla conjuncts intact
   if (mode) split(title, mode, { n: 0 });
   if (anim === 'track') {
-    // Each letter (or the highlighted word, or a Bangla word) gets its place in its line, so the CSS
-    // can start it where wide letter-spacing would put it, using transform only: no reflow.
+    // --o = index in line; CSS fakes wide letter-spacing with transforms, no reflow.
     title.querySelectorAll('.tm-line').forEach((line) => {
       line.querySelectorAll('.tm-c, .tm-w:not(:has(.tm-c)), .tm-hl').forEach((u, i) => u.style.setProperty('--o', i));
     });
   }
   if (anim === 'lines') {
-    // one masked line holding the whole title
     const inner = document.createElement('span');
     inner.className = 'tm-in';
     while (title.firstChild) inner.appendChild(title.firstChild);
@@ -90,8 +83,7 @@ function prepare(title) {
   }
 }
 
-// After the entrance: turn the split pieces back into plain text in place (keeps kerning and
-// ligatures exact, and the translatable [data-i18n] spans untouched).
+// Rejoin text after the entrance to restore kerning; [data-i18n] spans stay untouched.
 function unsplit(title) {
   title.querySelectorAll('.tm-c').forEach((c) => c.replaceWith(document.createTextNode(c.textContent)));
   title.querySelectorAll('.tm-w').forEach((w) => {
@@ -120,8 +112,7 @@ export function initTitleMotion() {
   }
   titles.forEach(prepare);
 
-  // Start the entrance; when every animation in the title has finished, mark it done so the
-  // CSS drops the animation layers and the text renders crisp again.
+  // tm-done after all animations finish lets CSS drop layers so text renders crisp.
   const finish = (t) => {
     if (t.classList.contains('tm-done')) return;
     t.classList.add('tm-done');
@@ -136,9 +127,7 @@ export function initTitleMotion() {
     setTimeout(() => finish(t), 4000); // safety net
   };
 
-  // Play once a title reaches 88% of the screen height — or if it has already been scrolled past
-  // (fast flicks can skip over it between frames), so no title is ever left hidden.
-  // (At most eight titles, so checking directly on each scroll event is cheap; no frame wait.)
+  // Uses top < line, not intersection, so titles skipped by fast flicks still play.
   let pending = titles.slice();
   const check = () => {
     const line = window.innerHeight * 0.88;

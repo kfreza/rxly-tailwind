@@ -1,15 +1,4 @@
-// Build public/images/*.{avif,webp} from the masters in design/source-images.
-// Usage: node scripts/optimize-images.mjs   (idempotent — sources are never modified)
-//
-// Every image ships in two formats. AVIF is the one browsers actually use; WebP is the
-// fallback for older Safari/Android, served through <picture>. Measured on this set, AVIF q65
-// is both smaller AND higher quality than WebP q80 everywhere — e.g. screens-panel-bg goes
-// 435 KB @ 31.2 dB -> 273 KB @ 40.2 dB. That efficiency is what pays for 3x resolution.
-//
-// DISPLAY is the largest CSS width the image is ever shown at. Big images get 1x/2x/3x
-// variants and a srcset, so a phone never downloads desktop pixels; small ones ship a single
-// 3x file, because a srcset would cost more in markup than it saves in bytes. Every width is
-// capped at the master's own width — several masters cannot reach 3x (see README note below).
+// Builds public/images AVIF + WebP variants from design/source-images masters.
 import sharp from 'sharp';
 import { readdirSync, statSync, unlinkSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,10 +6,7 @@ import { join } from 'node:path';
 const SRC = 'design/source-images';
 const OUT = 'public/images';
 
-// master filename: [largest CSS width shown, responsive?, explicit widths?]
-// The third entry overrides the 1x/2x/3x ladder. It exists for CSS backgrounds, where
-// image-set() can only key off device pixel ratio, not element size: a DPR-3 phone would
-// otherwise pull a 3900px file for an element a few hundred px wide.
+// master: [max CSS width, responsive?, explicit widths for CSS image-set backgrounds?]
 const DISPLAY = {
   'hero-bg-waves.png': [1920, true],
   'hero-desk.png': [1174, true],
@@ -61,12 +47,11 @@ for (const [file, [css, responsive, explicit]] of Object.entries(DISPLAY)) {
     continue;
   }
   const meta = await sharp(src).metadata();
-  // EXIF orientation 5-8 means .rotate() swaps the axes, so measure the rotated master
+  // EXIF orientation 5-8: .rotate() swaps axes, so measure rotated
   const srcW = meta.orientation >= 5 ? meta.height : meta.width;
 
   const wanted = explicit ?? (responsive ? [css, css * 2, css * 3] : [css * 3]);
-  // Cap at the master, then drop steps that land within 15% of the one below: when 3x is
-  // capped it often collapses onto 2x, and two near-identical files help nobody.
+  // Cap at master width; drop steps within 15% of the previous one.
   const widths = [...new Set(wanted.map((w) => Math.min(w, srcW)))]
     .sort((a, b) => a - b)
     .filter((w, i, all) => i === 0 || w >= all[i - 1] * 1.15);
@@ -92,7 +77,7 @@ for (const [file, [css, responsive, explicit]] of Object.entries(DISPLAY)) {
   );
 }
 
-// Drop files this run superseded (old single-size exports, earlier hand-made hero variants).
+// Delete outputs this run superseded.
 const keep = new RegExp(`^(${Object.keys(DISPLAY).map(base).join('|')})(-\\d+)?\\.(avif|webp|png|jpe?g)$`);
 let removed = 0;
 for (const f of readdirSync(OUT)) {

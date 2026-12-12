@@ -1,11 +1,9 @@
-// Header behaviour: shadow once scrolled, active-section underline (scroll-spy), auto-hide on
-// scroll down, logo-to-top without a hash, and the accessible mobile menu (focus trap, Esc, scroll lock).
+// Header: scroll shadow, scroll-spy, auto-hide, logo-to-top, accessible mobile menu.
 export function initNav() {
   const header = document.querySelector('[data-nav]');
   if (!header) return;
 
-  // Active section: the header link of the section that crosses a line ~35% down the screen keeps its
-  // underline (aria-current). None on the hero or below the FAQ.
+  // Scroll-spy: the section crossing 35% down the viewport gets aria-current.
   const links = [...header.querySelectorAll('nav a.nav-link[href^="#"]')].filter((a) => !a.closest('[data-menu]'));
   const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
   const spy = () => {
@@ -19,9 +17,7 @@ export function initNav() {
     links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
 
-  // Auto-hide: slide the header up while scrolling down, bring it back on any scroll up.
-  // It always shows while the page is within one header-height of the top.
-  const JITTER_PX = 6; // ignore scroll moves smaller than this (trackpad wobble)
+  const JITTER_PX = 6; // ignore trackpad wobble
   let lastY = window.scrollY;
 
   const updateHidden = (y) => {
@@ -32,7 +28,7 @@ export function initNav() {
     }
     const delta = y - lastY;
     if (Math.abs(delta) < JITTER_PX) return;
-    header.toggleAttribute('data-hidden', delta > 0); // down = hide, up = show
+    header.toggleAttribute('data-hidden', delta > 0);
     lastY = y;
   };
 
@@ -42,13 +38,12 @@ export function initNav() {
     updateHidden(y);
     spy();
   };
-  // Keyboard users tabbing into a hidden header should see it.
   header.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', spy, { passive: true });
 
-  // Logo links scroll to the top without leaving a hash in the URL (and clear any section hash).
+  // Scroll to top without leaving a hash in the URL.
   document.querySelectorAll('[data-scroll-top]').forEach((a) =>
     a.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // let "open in new tab" work
@@ -59,20 +54,19 @@ export function initNav() {
     }),
   );
 
-  // The menu lives outside <header> (see sections/nav.html), so query the document for it.
+  // Menu lives outside <header> (sections/nav.html).
   const menu = document.querySelector('[data-menu]');
   const openBtn = header.querySelector('[data-menu-open]');
   if (!menu || !openBtn) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const EXIT_MS = 180; // must match .menu-panel's closing transition
+  const EXIT_MS = 180; // must match components.css .menu-panel closing transition
   let exitTimer = 0;
 
   const focusables = () =>
     [...menu.querySelectorAll('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
 
-  // The panel is clipped to the burger's own box, so it grows out of the button that was pressed.
-  // Measured on every open and close: the button moves with the gutter and the header's height.
+  // Panel grows from the burger's box; re-measured each time since the button moves.
   const setClipOrigin = () => {
     const r = openBtn.getBoundingClientRect();
     menu.style.setProperty('--clip-top', `${Math.round(r.top)}px`);
@@ -85,7 +79,7 @@ export function initNav() {
     clearTimeout(exitTimer);
     setClipOrigin();
     menu.hidden = false;
-    void menu.offsetWidth; // flush the closed clip-path so it is the transition's start value
+    void menu.offsetWidth; // reflow so the closed clip-path is the transition start
     menu.classList.add('is-open');
     openBtn.setAttribute('aria-expanded', 'true');
     document.documentElement.style.overflow = 'hidden';
@@ -93,7 +87,7 @@ export function initNav() {
   };
   const close = ({ restoreFocus = true } = {}) => {
     if (menu.hidden) return;
-    setClipOrigin(); // shrink back to where the button is now, not where it was on open
+    setClipOrigin();
     menu.classList.remove('is-open');
     openBtn.setAttribute('aria-expanded', 'false');
     document.documentElement.style.overflow = '';
@@ -123,6 +117,5 @@ export function initNav() {
     }
   });
 
-  // Close if the viewport grows to desktop while open.
   window.matchMedia('(min-width: 75rem)').addEventListener('change', (e) => e.matches && close({ restoreFocus: false }));
 }

@@ -1,6 +1,4 @@
-// EN ⇄ বাংলা switch.
-// English text in the HTML is the source (also exported to src/i18n/en.json by scripts/extract-i18n.mjs).
-// Bangla strings come from src/i18n/bn.json; any missing key falls back to English.
+// EN/Bangla switch; HTML English is the source, missing bn keys fall back.
 import bn from '../i18n/bn.json';
 
 const KEY = 'rxly-lang';
@@ -18,7 +16,7 @@ function apply(lang) {
     el.textContent = value ?? originals.get(el);
   });
 
-  // Attributes: data-i18n-attr="aria-label:key;alt:key2"
+  // Format: data-i18n-attr="aria-label:key;alt:key2"
   document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
     el.dataset.i18nAttr.split(';').forEach((pair) => {
       const [attr, key] = pair.split(':').map((s) => s.trim());
@@ -29,8 +27,7 @@ function apply(lang) {
     });
   });
 
-  // The switch shows the current language (as in Figma); clicking toggles to the other one.
-  // Accessible name = "Language: English" (sr-only prefix + visible label), so it contains the visible text.
+  // Shows the current language, per Figma; sr-only prefix keeps the accessible name.
   document.querySelectorAll('[data-lang-label]').forEach((el) => (el.textContent = labels[lang]));
   document.querySelectorAll('[data-lang-toggle]').forEach((el) =>
     el.setAttribute('title', lang === 'en' ? 'বাংলায় দেখুন' : 'Switch to English'),
@@ -49,8 +46,7 @@ export function initI18n() {
   } catch {}
   apply(lang);
 
-  // The globe turns another half-spin on every switch. Cumulative, so it keeps turning the same
-  // way instead of snapping back, and every toggle on the page turns together.
+  // Cumulative rotation so the globe never snaps back.
   let turns = 0;
   document.querySelectorAll('[data-lang-toggle]').forEach((btn) =>
     btn.addEventListener('click', () => {

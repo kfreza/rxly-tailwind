@@ -1,5 +1,4 @@
-// Render public/og-image.png (1200×630) from the hero of the built site.
-// Usage: npm run build && npm run preview (port 4173), then: node scripts/og-image.mjs
+// Renders public/og-image.png from the hero; needs npm run preview on 4173.
 import puppeteer from 'puppeteer-core';
 const chrome = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true });

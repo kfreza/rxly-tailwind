@@ -1,5 +1,3 @@
-/* Reusable building blocks (Phase 2). Utility-first; only repeated patterns live here. */
-
 @utility container-x {
   width: min(1440px, 100% - 2.5rem);
   margin-inline: auto;
@@ -12,7 +10,7 @@
 }
 
 @layer components {
-  /* Buttons — Figma: 16px medium, px 22 / py 11, radius 8 */
+  /* Buttons */
   .btn {
     @apply relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-lg px-[22px] py-[11px] text-base leading-[27px] font-medium whitespace-nowrap;
     transition:
@@ -26,10 +24,7 @@
     @apply size-4 shrink-0;
   }
 
-  /* Hover effects (approved demo: https://claude.ai/artifact/AjtrzY8TcYdcmJ9JFsEgZQ).
-     Each also applies on keyboard focus. */
-
-  /* Primary — "shine": darker blue, a light sweep crosses the button, the arrow slides out and back in */
+  /* Primary: shine sweep + arrow slide */
   .btn-primary {
     @apply bg-primary text-white;
   }
@@ -63,10 +58,9 @@
     }
   }
 
-  /* Outline — "fill": blue fills in from the left and the text turns white; on leaving it carries on
-     out to the right (the fill is anchored right at rest, left while hovered) */
+  /* Outline: fill anchored right at rest, left on hover */
   .btn-outline {
-    /* Figma strokes sit inside the 49px button: shave the border off the padding */
+    /* Border sits inside Figma's 49px height, so py loses 1px */
     @apply border border-primary py-[10px] text-primary;
     background: linear-gradient(var(--color-primary), var(--color-primary)) no-repeat right / 0% 100%;
   }
@@ -79,11 +73,10 @@
     transition: filter 0.25s;
   }
   .btn-outline:is(:hover, :focus-visible) > img {
-    filter: brightness(0) invert(1); /* blue icon turns white with the text */
+    filter: brightness(0) invert(1);
   }
 
-  /* Dark (Solo / Hospital plans) — turns accent blue while its plan card is hovered; hovering the
-     button itself does exactly what the Clinic (primary) button does: darker blue + shine + arrow */
+  /* Dark (Solo / Hospital plans): accent blue on plan-card hover */
   .btn-dark {
     @apply bg-ink text-white;
   }
@@ -94,13 +87,13 @@
     @apply bg-primary-dark;
   }
 
-  /* CTA on the blue panel — "halo": rises with a soft white ring (overrides the primary shine) */
+  /* CTA on blue panel: halo, overrides primary shine */
   .btn-cta::after {
     content: none;
   }
   .js .reveal.btn-cta,
   .btn-cta {
-    /* keeps the scroll-in fade (opacity, translate) and adds the halo's own easing */
+    /* Must keep .reveal's opacity/translate or the scroll-in fade breaks */
     transition:
       opacity 0.7s ease-out,
       translate 0.7s ease-out,
@@ -132,7 +125,7 @@
     @apply inline-flex items-center justify-center rounded-full bg-soft px-[18px] py-[9px] text-base leading-[18px] tracking-[-0.02em] text-body;
   }
 
-  /* Section heading + hand-drawn underline on the highlighted word */
+  /* Section heading + underlined word */
   .section-title {
     @apply text-[clamp(30px,7.7vw,40px)] leading-[1.15] font-bold tracking-[-0.025em] text-ink md:text-[40px] xl:text-[48px] xl:leading-[50.4px];
   }
@@ -157,8 +150,7 @@
   .float-card__icon {
     @apply flex size-[43px] shrink-0 items-center justify-center rounded-full bg-linear-to-b from-[#e2edfe] to-[#f6faff];
   }
-  /* Hero floating cards: slow vertical-only drift up to 60px from the Figma position and back
-     (left card upward, right card downward, out of phase). Off for reduced motion. */
+  /* Hero float-card drift */
   @media (prefers-reduced-motion: no-preference) {
     .float-card--up {
       animation: float-up 9s ease-in-out infinite;
@@ -176,9 +168,8 @@
     50% { translate: 0 60px; }
   }
 
-  /* Nav links — Figma 249:22444: 16px regular, px 14 / py 8, pill radius */
-  /* Header: a 2px blue line grows from the centre under the word on hover, and stays under the
-     link of the section you are in (js/nav.js sets aria-current) */
+  /* Nav links — Figma 249:22444 */
+  /* Underline also marks the current section (js/nav.js sets aria-current) */
   .nav-link {
     @apply relative items-center rounded-full px-3.5 py-2 text-base leading-5 text-body transition-colors;
   }
@@ -193,7 +184,7 @@
   .nav-link:is(:hover, :focus-visible, [aria-current='true'])::after {
     @apply scale-x-100;
   }
-  /* Footer menu: plain text links; hover darkens the text and shows a blue underline */
+  /* Footer menu: plain underline links */
   .nav-link--plain::after {
     content: none;
   }
@@ -206,16 +197,14 @@
   .nav-link--plain:is(:hover, :focus-visible) {
     @apply text-ink decoration-primary;
   }
-  /* Language switch + icon buttons: pale blue, blue text; the globe turns half a spin */
+  /* Language switch + icon buttons */
   .icon-btn {
     @apply bg-tint transition-[background-color,color,scale] duration-200;
   }
   .icon-btn::after {
     content: none;
   }
-  /* The tint plate is always on (base rule above); interaction only turns the icon blue. Hover
-     does it only where a real pointer can hover and the bar has room (sm+): on touch, a sticky
-     :hover left the icon blue after the tap. */
+  /* Hover gated to real pointers: sticky touch :hover left the icon blue */
   .icon-btn:is(:active, :focus-visible) {
     @apply text-primary;
   }
@@ -227,17 +216,11 @@
   .icon-btn:active {
     scale: 0.94;
   }
-  /* the globe is inline SVG in currentColor, so it turns blue with the text and spins */
   .icon-btn > :is(img, svg) {
     transition: rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  /* The globe's half-spin is driven by the click (js/i18n.js), not by :hover. As a hover rule it
-     parked at 180deg while the pointer stayed on the button after the first click, so the second
-     click had nothing left to turn. */
-  /* Mobile menu (js/nav.js). The panel grows out of the burger's own box into the full screen,
-     then the links stagger in. nav.js measures the button into --clip-* on every open and close,
-     so the shape always starts and ends at wherever the button actually is. --clip-* live on the
-     wrapper, which is also what carries [hidden] and .is-open. */
+  /* Globe spin is click-driven (js/i18n.js); a :hover rotate breaks repeat clicks */
+  /* Mobile menu: js/nav.js sets --clip-* to the burger's box */
   .menu-panel {
     @apply flex flex-col;
     clip-path: inset(
@@ -248,7 +231,7 @@
   }
   .is-open .menu-panel {
     clip-path: inset(0px 0px 0px 0px round 0px);
-    /* Not easeOut: that curve is 66% done in 90ms, so the growth is over before it is seen. */
+    /* Not easeOut: it finishes before the growth is visible */
     transition-duration: 520ms;
     transition-timing-function: cubic-bezier(0.62, 0.05, 0.22, 1);
   }
@@ -263,15 +246,13 @@
     opacity: 1;
     translate: 0 0;
     transition-duration: 320ms;
-    /* 45ms apart, not the 100-150ms the guides suggest: with 8 items that would run 1.2s. */
+    /* 45ms stagger: longer gaps make 8 items drag */
     transition-delay: calc(150ms + var(--i, 0) * 45ms);
   }
   .menu-link {
-    /* One size at every width, phone and tablet alike. */
     @apply block border-b border-[#f0f4f9] py-3 text-[24px] font-bold tracking-[-0.025em] text-ink;
   }
-  /* A media query adds no specificity, so these have to match .is-open's two-class selectors
-     or the 520ms/320ms above keep winning and the menu stays clipped shut. */
+  /* Must match .is-open specificity, else the long durations above win */
   @media (prefers-reduced-motion: reduce) {
     .menu-panel,
     .menu-item,
@@ -295,11 +276,11 @@
     }
   }
 
-  /* Feature cards — Figma: title 20/28 bold, body 16/24 */
+  /* Feature cards */
   .feature-title {
     @apply text-lg leading-7 font-bold text-ink md:text-xl;
   }
-  /* Figma doesn't balance card titles (only section titles): wrap normally */
+  /* Card titles wrap normally; Figma balances only section titles */
   .feature-title,
   .step-card__title,
   .bd-tile__title,
@@ -310,20 +291,18 @@
     @apply mt-3 text-base leading-6 text-pretty text-body md:mt-4;
   }
 
-  /* Screens section — Figma 249:22523 tabs, 301:4939 copy card, 301:4938 browser */
+  /* Screens section — Figma 249:22523 */
   .screen-tab {
     @apply flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-soft px-[17px] text-base leading-[27px] font-medium whitespace-nowrap text-body transition-[color,background-color,box-shadow] duration-300 aria-selected:bg-primary aria-selected:text-white;
   }
-  /* hover (unselected tab): pale blue with a thin blue ring, previewing the selected state */
   .screen-tab:not([aria-selected='true']):is(:hover, :focus-visible) {
     @apply bg-tint text-primary shadow-[inset_0_0_0_1px_rgb(6_106_254/0.25)];
   }
-  /* The label sits above the sliding pill; the tab's grey chip stays below it */
+  /* Label sits above the sliding pill */
   .screen-tab > span {
     @apply relative z-[1];
   }
-  /* Sliding blue pill (js/tabs.js sets its x and width). Once it's ready the selected tab drops its
-     own blue so the pill is what you see moving between tabs. */
+  /* Sliding pill (js/tabs.js sets x, width); selected tab then drops its blue */
   .tab-pill {
     @apply pointer-events-none absolute top-1 left-0 z-0 h-10 rounded-full bg-primary opacity-0;
     transition:
@@ -336,7 +315,7 @@
   .has-pill .screen-tab[aria-selected='true'] {
     @apply bg-soft;
   }
-  /* label colour changes in step with the pill arriving / leaving */
+  /* Colour timing matches .tab-pill's 0.45s slide */
   .has-pill .screen-tab {
     transition:
       color 0.45s cubic-bezier(0.65, 0, 0.35, 1),
@@ -349,7 +328,7 @@
   .no-anim .tab-pill {
     transition: none;
   }
-  /* Panel switch: the frame eases to the new height (js/tabs.js); the new panel's parts fade up in turn */
+  /* Panel switch: parts fade up in turn */
   .screen-panel.is-entering :is(.screen-panel__name, .screen-copy, .screen-browser, .screen-phones) {
     animation: tab-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
@@ -359,14 +338,13 @@
   .screen-panel.is-entering :is(.screen-browser, .screen-phones) {
     animation-delay: 0.12s;
   }
-  /* Patient's phone: the two phones arrive one after the other inside their box */
   .screen-panel.is-entering .screen-phones > picture {
     animation: tab-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
   .screen-panel.is-entering .screen-phones > picture:first-child {
     animation-delay: 0.2s;
   }
-  /* The latest-ending entrance (0.28s + 0.5s). tabs.js ENTER_MS must stay longer than this. */
+  /* Ends at 0.78s; tabs.js ENTER_MS must stay longer */
   .screen-panel.is-entering .screen-phones > picture:last-child {
     animation-delay: 0.28s;
   }
@@ -413,10 +391,10 @@
     @apply block aspect-[777/413] w-full rounded-lg object-cover object-top;
   }
 
-  /* How it works — step cards (Figma 249:22712: 464×485, bg #f5f7fa, r16) */
+  /* How it works — Figma 249:22712 */
   .step-card {
     @apply relative flex list-none flex-col rounded-2xl border border-transparent p-4 pt-5 will-change-transform sm:p-[23px] sm:pt-[30px] xl:min-h-[485px];
-    /* Figma 249:22627/22713/22746: 1px gradient stroke, #066afe at the top → #e5edf5 at 60% */
+    /* Figma 249:22627: 1px gradient stroke via padding-box/border-box */
     background:
       linear-gradient(#f5f7fa, #f5f7fa) padding-box,
       linear-gradient(to bottom, var(--color-primary) 0%, var(--color-line) 60%) border-box;
@@ -452,9 +430,9 @@
     @apply flex size-12 items-center justify-center rounded-lg;
   }
 
-  /* Built for Bangladesh tiles — Figma 249:22199: 464×132, p24, icon 50, shadow card */
+  /* Bangladesh tiles — Figma 249:22199 */
   .bd-tile {
-    /* Figma: icon at 25.7 / 25, text at 98 / 24 from the outer edge (1px border inside) */
+    /* Figma: icon at 25.7, text at 98 from outer edge */
     @apply relative z-10 flex gap-4 rounded-2xl border border-line bg-white px-4 py-[23px] shadow-card md:gap-[22.3px] md:p-[23px] md:pl-[24.7px] xl:min-h-[132px];
   }
   .bd-tile__icon {
@@ -466,21 +444,18 @@
   .bd-tile__body {
     @apply mt-2 max-w-[342px] text-base leading-6 text-pretty text-body;
   }
-  /* Figma: dot centre 61px down the 132px card. Between 1200 and 1439 the cards grow taller (text
-     wraps), so the dot is centred instead, keeping the top and bottom dots level with the ring. */
+  /* Figma: dot at 61px; centred at 1200–1439 where cards grow taller */
   .bd-dot {
     @apply absolute top-[calc(50%-4px)] wide:top-[56.8px] hidden size-2 rounded-[4px] border-2 border-white bg-primary shadow-[0_0_0_1px_var(--color-primary),0_0_12.8px_rgb(6_106_254/0.4)] xl:block;
   }
 
-  /* Pricing — Figma 249:22345 (464×489, p24, r16) */
+  /* Pricing — Figma 249:22345 */
   .billing-btn {
     @apply inline-flex h-10 cursor-pointer items-center rounded-full px-[17px] text-base leading-[27px] font-medium text-ink transition-colors aria-pressed:bg-primary aria-pressed:text-soft;
   }
-  /* hover (option not selected): text turns accent blue */
   .billing-btn:not([aria-pressed='true']):is(:hover, :focus-visible) {
     @apply text-primary;
   }
-  /* Figma 249:22430: "Yearly" sits 20px after Monthly, badge 5px after the word, flush right */
   /* Figma 249:22428 / 249:22432: pill 96×40, Yearly area 150 wide, badge 79×20 */
   .billing-btn--monthly {
     @apply min-w-24 justify-center;
@@ -488,29 +463,20 @@
   .billing-btn--yearly {
     @apply min-w-[150px] gap-[5px] pr-0 pl-5 aria-pressed:pr-[10px] aria-pressed:pl-[17px];
   }
-  /* Selected Yearly mirrors selected Monthly: badge turns translucent white on the blue pill */
   .billing-badge {
     @apply inline-flex min-w-[79px] justify-center rounded-full bg-[#f2f1f3] px-1 text-[10px] leading-5 font-medium text-body transition-colors;
   }
   [aria-pressed='true'] > .billing-badge {
     @apply bg-white/20 text-white;
   }
-  /* Hero background waves. The image renders 1920x1024 at every width below 1920, so from
-     320 to about 690 it is taller than the hero box and overflow-hidden cuts the wave at a
-     hard line — which lands just above the next section's pill and eats the gap. Fade it out
-     inside the hero instead. From 768 up the image ends well short of the hero bottom, so no
-     mask: the desktop look is untouched. The mask makes a stacking context, which is why the
-     -z-10 moved from the img to the picture. */
+  /* Fades the overflowing hero wave; mask's stacking context needs -z-10 on picture */
   @media (width < 48rem) {
     .hero-waves {
       mask-image: linear-gradient(to top, transparent 40px, #000 160px);
     }
   }
 
-  /* Pricing pinned stage (js/pin-cards.js). The stage (background + heading + cards) pins under
-     the nav ONLY when the whole Figma section (120px + content + 121px) fits the window at real
-     size — js adds .is-pinned. Otherwise the section scrolls normally (exact Figma layout) and the
-     cards animate in as they scroll into view. */
+  /* Pinned pricing: js/pin-cards.js adds .is-pinned only when the section fits */
   .pin-spacer {
     height: 0;
   }
@@ -519,12 +485,9 @@
       position: sticky !important;
       top: var(--nav-h);
       height: calc(100vh - var(--nav-h));
-      /* !important: beats the stage's Tailwind relative / overflow-x-clip utilities */
+      /* !important beats the stage's Tailwind relative / overflow-x-clip utilities */
       overflow: hidden !important;
-      /* The stage is the full window, but the Figma block is a fixed height, so on a tall
-         window there is slack. Centre it — top-aligned, all of it piles up under the cards.
-         pin-cards.js only pins when the block fits, so this never clips. The background and
-         overlay are absolutely positioned and stay anchored to the stage top. */
+      /* Centre the fixed-height block on tall windows; pin-cards.js guarantees it fits */
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -590,12 +553,11 @@
     background-size: 100% 100%;
   }
 
-  /* FAQ — Figma 249:22276: rows 83px, question 18/27 medium, icon 35 circle #f2f1f3 */
+  /* FAQ — Figma 249:22276 */
   .faq-item {
     @apply relative border-b border-line;
   }
-  /* Accent line on the open item: draws left → right when opening, retracts toward the right
-     when closing (origin switches sides), sitting on top of the grey divider. */
+  /* Accent line: origin flips so it retracts toward the right */
   .faq-item::after {
     content: '';
     @apply pointer-events-none absolute right-0 -bottom-px left-0 h-px origin-right scale-x-0 bg-primary;
@@ -620,15 +582,13 @@
   .faq-icon {
     @apply flex size-[35px] shrink-0 items-center justify-center rounded-full bg-[#f2f1f3] transition-[rotate,background-color] duration-300 ease-out;
   }
-  /* hover: question turns accent blue; the icon becomes a solid blue circle with a white sign */
   .faq-q {
     @apply transition-[padding,color];
   }
   .faq-q:is(:hover, :focus-visible) {
     @apply text-primary;
   }
-  /* colour only (no scale or filter), so the icon never moves by a pixel; the sign is inline SVG
-     in currentColor */
+  /* Colour only, no scale/filter, so the icon never shifts */
   .faq-icon {
     @apply text-ink;
     transition-property: rotate, background-color, color;
@@ -639,8 +599,7 @@
   .faq-item[data-open] .faq-icon {
     @apply rotate-45;
   }
-  /* Smooth open/close: the answer's grid row animates 0fr ↔ 1fr (no fixed heights).
-     Closed answers are also inert (js/accordion.js), so keyboards and screen readers skip them. */
+  /* Grid row animates 0fr↔1fr; js/accordion.js makes closed answers inert */
   .faq-a {
     @apply -mt-[11px] grid max-w-[708px] grid-rows-[1fr] text-base leading-6 text-pretty text-body;
     transition:

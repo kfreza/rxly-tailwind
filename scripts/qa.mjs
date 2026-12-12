@@ -1,4 +1,4 @@
-// Interaction QA against the production preview (npm run build && npm run preview).
+// Interaction QA against the production preview (npm run preview).
 // Usage: node scripts/qa.mjs [url]
 import puppeteer from 'puppeteer-core';
 
@@ -50,10 +50,7 @@ async function run(width) {
   check(`${tag} pricing toggle`, monthly.includes('1,000') && yearly.includes('10,000'), `${monthly} → ${yearly}`);
   await page.click('[data-billing-option="monthly"]');
 
-  // Mobile menu. The panel grows out of the burger (clip-path), so opening and closing are both
-  // animated: wait for the end state instead of reading it in the same tick. Waiting for the
-  // panel to be fully grown also matters because clip-path clips hit-testing — clicking anything
-  // inside it mid-morph would land on whatever is underneath.
+  // Mobile menu animates (clip-path): wait for end state before reading or clicking.
   const openMenu = async () => {
     await page.click('[data-menu-open]');
     await page.waitForFunction(
@@ -76,7 +73,7 @@ async function run(width) {
     check(`${tag} mobile menu opens and closes with Esc (focus restored)`, opened && closed);
   }
 
-  // Language switch. The toggle sits in the bar at every width now, so no menu to open.
+  // Language switch
   const toggle = 'header nav [data-lang-toggle]';
   await page.click(toggle);
   const bn = await page.evaluate(() => ({

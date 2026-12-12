@@ -1,14 +1,9 @@
-// CTA hexagon wall scene (loaded on demand by js/hex-wall.js).
-// A wall of 3D hexagon tiles in the place of the Figma background image: when the panel is first
-// 35% on screen the tiles rise out of the panel from right to left, then the wall breathes in a slow
-// wave while about six random tiles glow at a time. Plays only while on screen; stops (showing the
-// still image again) if the visitor turns on reduced motion.
+// CTA 3D hexagon wall scene, loaded on demand by hex-wall.js.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
-// ── Settings ────────────────────────────────────────────────
 const SETTINGS = {
   glowCount: 6, // tiles lit at once
   glowHold: [2.2, 4.8], // seconds a tile stays lit (random within)
@@ -19,17 +14,15 @@ const SETTINGS = {
   tile: '#1d4cb0',
   maxPixelRatio: 1.5,
 };
-// ────────────────────────────────────────────────────────────
 
-// World: the desktop panel (1818×609) is 29.8 × 10 units, x 0 → 29.8, y +5 (top) → -5 (bottom).
-const FW = 29.8, VH = 10, R = 1.16, L = 6, FLOOR = 0.04, HR = R * 0.86; // HR: tile size that meets its neighbours with a hairline seam
+// Desktop panel 1818×609 px = 29.8 × 10 world units; y +5 is top.
+const FW = 29.8, VH = 10, R = 1.16, L = 6, FLOOR = 0.04, HR = R * 0.86; // HR leaves a hairline seam between tiles
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const easeBack = (p) => { const c = 1.4; p -= 1; return 1 + (c + 1) * p * p * p + c * p * p; };
 const pick = (a) => a[(Math.random() * a.length) | 0];
 const between = ([a, b]) => a + Math.random() * (b - a);
 
-// Layout: the cluster fills the right of the panel and thins out toward the copy on the left; a lone
-// tile sits low in the middle, as in Figma. Seeded, so every visit shows the same wall.
+// Seeded Figma-like layout: dense on the right, thinning toward the copy.
 function buildLayout() {
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -52,7 +45,7 @@ function buildLayout() {
   const live = tiles.filter((t) => t.m > 0.04);
   live.forEach((t) => { t.b0 = t.m * (0.3 + 2.0 * t.n) + (t.raised ? 0.35 : 0); t.delay = (1 - t.u) * 1.6 + rnd() * 0.45; });
   const nb = live.map((t) => live.filter((o) => o !== t && Math.hypot(o.x - t.x, o.y - t.y) < R * 2.1));
-  // smooth heights so no tile sits at the bottom of a deep well between taller neighbours
+  // smooth heights so no tile sits in a deep well
   live.forEach((t, i) => { const ns = nb[i], avg = ns.reduce((a, o) => a + o.b0, 0) / (ns.length || 1), mx = Math.max(0, ...ns.map((o) => o.b0)); t.b = Math.max(0.65 * t.b0 + 0.35 * avg, mx - 0.8, 0.12); });
   return { live, nbi: nb.map((ns) => ns.map((o) => live.indexOf(o))) };
 }
@@ -102,7 +95,7 @@ export function mountHexWall(panel, reduced) {
   floor.receiveShadow = true;
   scene.add(floor);
 
-  // Tile: a long pointy-top hexagon prism with a soft bevel; its top sits at z = 0 before placing
+  // Pointy-top hexagon prism with soft bevel; top face at z = 0
   const shape = new THREE.Shape();
   for (let k = 0; k < 6; k++) {
     const a = Math.PI / 6 + (k * Math.PI) / 3;
@@ -113,7 +106,7 @@ export function mountHexWall(panel, reduced) {
   const aGlow = new THREE.InstancedBufferAttribute(new Float32Array(live.length), 1);
   geo.setAttribute('aGlow', aGlow);
 
-  // Glow tiles take the Figma colour: bright cyan at the centre fading to blue at the rim, sides a shade darker
+  // Figma glow: cyan centre fading to blue rim, sides darker
   const mat = new THREE.MeshStandardMaterial({ color: SETTINGS.tile, roughness: 0.6, metalness: 0.05 });
   mat.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader
@@ -121,6 +114,7 @@ export function mountHexWall(panel, reduced) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlow = aGlow;\nvLocal = position.xy;');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying float vGlow;\nvarying vec2 vLocal;')
+      // three pinned to 0.147: output_fragment was renamed in r154, this fails silently
       .replace(
         '#include <output_fragment>',
         `#include <output_fragment>
@@ -142,7 +136,7 @@ export function mountHexWall(panel, reduced) {
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(512, 256), 0.42, 0.75, 0.42));
 
-  // Camera: the panel's right edge stays on the wall's right edge; tall (phone) panels see more rows
+  // Camera pins the wall's right edge; tall phone panels see more rows
   let cand = [];
   const V = new THREE.Vector3();
   const resize = () => {
@@ -166,7 +160,6 @@ export function mountHexWall(panel, reduced) {
     if (!running) render(); // keep the still frame sharp after a resize
   };
 
-  // Motion state
   let started = false, visible = false, running = false, raf = 0, last = 0, el = 0;
   let glows = [], nextGlow = SETTINGS.glowStart;
   const breathe = (t, tm) => Math.sin(tm * 0.7 + t.x * 0.32 + t.y * 0.22) * SETTINGS.breathe * t.m;
@@ -210,7 +203,7 @@ export function mountHexWall(panel, reduced) {
   const ro = new ResizeObserver(resize);
   ro.observe(panel);
   resize();
-  // first frame: the tiles lie flat in the panel, ready to rise; then swap the still image for the scene
+  // draw flat tiles first, then swap the still image for the canvas
   update(0);
   render();
   canvas.style.transition = 'opacity .4s';
