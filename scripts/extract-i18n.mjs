@@ -19,7 +19,12 @@ for (const f of files) {
   }
 }
 
-const official = JSON.parse(readFileSync('design/i18n/bn-official.json', 'utf8'));
+// design/ is gitignored: without it, keep the committed Bangla so fresh clones still build.
+const officialPath = 'design/i18n/bn-official.json';
+const hasOfficial = existsSync(officialPath);
+const official = hasOfficial ? JSON.parse(readFileSync(officialPath, 'utf8')) : {};
+const previous = !hasOfficial && existsSync('src/i18n/bn.json') ? JSON.parse(readFileSync('src/i18n/bn.json', 'utf8')) : {};
+if (!hasOfficial) console.warn(`! ${officialPath} not found: reusing src/i18n/bn.json for non-manual keys`);
 const manualPath = 'src/i18n/bn.manual.json';
 const manual = existsSync(manualPath) ? JSON.parse(readFileSync(manualPath, 'utf8')) : {};
 
@@ -29,7 +34,7 @@ const lookup = (text) => official[text] ?? official[text.replace(/[.:]$/, '')] ?
 const bn = {};
 const missing = [];
 for (const [key, text] of Object.entries(en)) {
-  const v = manual[key] ?? lookup(text);
+  const v = manual[key] ?? lookup(text) ?? previous[key];
   if (v !== null && v !== undefined) bn[key] = v;
   else missing.push(key);
 }

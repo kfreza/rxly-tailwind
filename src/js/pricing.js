@@ -1,4 +1,4 @@
-// Monthly/yearly toggle; CSS shows .when-monthly/.when-yearly from [data-billing].
+// Monthly/yearly toggle; CSS shows .cs_when_monthly/.cs_when_yearly from [data-billing].
 export function initPricing() {
   const root = document.querySelector('[data-pricing]');
   if (!root) return;

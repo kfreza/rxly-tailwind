@@ -1,4 +1,4 @@
-// Fade/slide elements with .reveal into view once.
+// Fade/slide elements with .cs_reveal into view once.
 export function initReveal() {
   const items = document.querySelectorAll('.cs_reveal');
   if (!('IntersectionObserver' in window)) {

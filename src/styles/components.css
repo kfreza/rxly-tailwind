@@ -107,6 +107,10 @@
       0 0 0 4px rgb(255 255 255 / 0.25),
       0 10px 24px -8px rgb(0 0 0 / 0.35);
   }
+  /* The global blue focus ring is invisible on the blue CTA panel */
+  .cs_btn_cta:focus-visible {
+    outline-color: #fff;
+  }
   @media (prefers-reduced-motion: no-preference) {
     .cs_btn_cta:is(:hover, :focus-visible) {
       transform: translateY(-1px);
@@ -140,10 +144,6 @@
     @apply text-base leading-[27px] text-body md:text-lg;
   }
 
-  /* Cards */
-  .cs_card {
-    @apply rounded-[var(--radius-card)] border border-line bg-white shadow-card;
-  }
   .cs_float_card {
     @apply flex items-center gap-2.5 rounded-[14px] bg-white px-[17px] py-[22px] shadow-float;
   }
@@ -178,10 +178,10 @@
     @apply pointer-events-none absolute inset-x-3.5 bottom-0.5 h-0.5 scale-x-0 rounded-full bg-primary;
     transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .cs_nav_link:is(:hover, :focus-visible, [aria-current='true']) {
+  .cs_nav_link:is(:hover, :focus-visible, [aria-current]) {
     @apply text-ink;
   }
-  .cs_nav_link:is(:hover, :focus-visible, [aria-current='true'])::after {
+  .cs_nav_link:is(:hover, :focus-visible, [aria-current])::after {
     @apply scale-x-100;
   }
   /* Footer menu: plain underline links */
@@ -206,11 +206,11 @@
   }
   /* Hover gated to real pointers: sticky touch :hover left the icon blue */
   .cs_icon_btn:is(:active, :focus-visible) {
-    @apply text-primary;
+    @apply text-primary-dark;
   }
   @media (hover: hover) and (width >= 36rem) {
     .cs_icon_btn:hover {
-      @apply text-primary;
+      @apply text-primary-dark;
     }
   }
   .cs_icon_btn:active {
@@ -296,7 +296,7 @@
     @apply flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-soft px-[17px] text-base leading-[27px] font-medium whitespace-nowrap text-body transition-[color,background-color,box-shadow] duration-300 aria-selected:bg-primary aria-selected:text-white;
   }
   .cs_screen_tab:not([aria-selected='true']):is(:hover, :focus-visible) {
-    @apply bg-tint text-primary shadow-[inset_0_0_0_1px_rgb(6_106_254/0.25)];
+    @apply bg-tint text-primary-dark shadow-[inset_0_0_0_1px_rgb(6_106_254/0.25)];
   }
   /* Label sits above the sliding pill */
   .cs_screen_tab > span {
@@ -385,7 +385,7 @@
     @apply size-2.5 rounded-full bg-[#ee6b5f] not-italic nth-2:bg-[#f6c04f] nth-3:bg-[#63c653];
   }
   .cs_screen_browser_url {
-    @apply ml-2 rounded border border-line bg-white/75 px-3 py-1 text-[10px] leading-4 text-body/50;
+    @apply ml-2 rounded border border-line bg-white/75 px-3 py-1 text-[10px] leading-4 text-body;
   }
   .cs_screen_browser_img {
     @apply block aspect-[777/413] w-full rounded-lg object-cover object-top;
@@ -418,10 +418,10 @@
     @apply flex h-[45px] flex-col justify-center gap-1 rounded-lg border border-[#f2f1f3] bg-soft px-[9.6px];
   }
   .cs_step_day {
-    @apply flex size-6 items-center justify-center rounded bg-primary text-xs leading-[10px] font-semibold text-soft;
+    @apply flex size-6 items-center justify-center rounded bg-primary text-xs leading-[10px] font-semibold text-white;
   }
   .cs_step_day_off {
-    @apply bg-soft text-primary;
+    @apply bg-soft text-primary-dark;
   }
   .cs_step_channel {
     @apply flex w-[70px] flex-col items-center gap-2 text-center text-sm leading-[10px] whitespace-nowrap text-body;
@@ -451,7 +451,7 @@
 
   /* Pricing — Figma 249:22345 */
   .cs_billing_btn {
-    @apply inline-flex h-10 cursor-pointer items-center rounded-full px-[17px] text-base leading-[27px] font-medium text-ink transition-colors aria-pressed:bg-primary aria-pressed:text-soft;
+    @apply inline-flex h-10 cursor-pointer items-center rounded-full px-[17px] text-base leading-[27px] font-medium text-ink transition-colors aria-pressed:bg-primary aria-pressed:text-white;
   }
   .cs_billing_btn:not([aria-pressed='true']):is(:hover, :focus-visible) {
     @apply text-primary;
@@ -467,7 +467,7 @@
     @apply inline-flex min-w-[79px] justify-center rounded-full bg-[#f2f1f3] px-1 text-[10px] leading-5 font-medium text-body transition-colors;
   }
   [aria-pressed='true'] > .cs_billing_badge {
-    @apply bg-white/20 text-white;
+    @apply bg-white text-primary;
   }
   /* Fades the overflowing hero wave; mask's stacking context needs -z-10 on picture */
   @media (width < 48rem) {
@@ -495,6 +495,16 @@
     [data-pin-section].cs_is_pinned .cs_pin_spacer {
       height: 140vh;
     }
+    /* Safari < 16 has no overflow: clip */
+    @supports not (overflow: clip) {
+      [data-pin-section].cs_is_pinned .cs_pin_stage {
+        overflow: hidden !important;
+      }
+    }
+  }
+  /* Focused by pin-cards.js only to move the Tab starting point; not a control */
+  [data-pin-section]:focus {
+    outline: none;
   }
   [data-billing='monthly'] .cs_when_yearly,
   [data-billing='yearly'] .cs_when_monthly {
@@ -617,8 +627,4 @@
     @apply mt-0 grid-rows-[0fr] opacity-0;
   }
 
-  /* Checklist item */
-  .cs_check_item {
-    @apply flex items-start gap-3 text-base leading-6 text-body;
-  }
 }

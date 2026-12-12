@@ -61,7 +61,7 @@ export function mountHexWall(panel, reduced) {
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false }); // composer target already has 4x MSAA
   } catch {
     return; // no WebGL: keep the still image
   }
@@ -82,12 +82,12 @@ export function mountHexWall(panel, reduced) {
   sun.position.set(6, 14, 16);
   sun.target.position.set(18, 0, 0);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(1024, 1024); // re-rendered every frame; half-size map with half the blur radius
   Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 22, bottom: -22, near: 1, far: 70 });
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.03;
-  sun.shadow.radius = 14;
-  sun.shadow.blurSamples = 16;
+  sun.shadow.radius = 7;
+  sun.shadow.blurSamples = 8;
   scene.add(sun, sun.target);
 
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 140), new THREE.MeshLambertMaterial({ color: SETTINGS.floor }));

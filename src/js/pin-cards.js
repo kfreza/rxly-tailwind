@@ -1,4 +1,4 @@
-// Pricing cards rise in 3D; CSS .is-pinned makes [data-pin-stage] sticky.
+// Pricing cards rise in 3D; CSS .cs_is_pinned makes [data-pin-stage] sticky.
 const DESK = '(min-width: 75rem)';
 const SMOOTH = 0.35; // seconds to catch up with scroll (like GSAP scrub: 0.35)
 const PAD_TOP = 120; // Figma: section top → pill
@@ -142,11 +142,25 @@ export function initPinCards() {
     apply();
   };
 
+  const jump = (top, behavior) => {
+    document.dispatchEvent(new Event('rxly:jump')); // nav.js keeps the header shown
+    window.scrollTo({ top, behavior });
+  };
+  const keyboardFocus = (el) => {
+    try {
+      return el.matches(':focus-visible');
+    } catch {
+      return true; // no :focus-visible support
+    }
+  };
+
   // Keyboard focus on a card that hasn't risen yet: jump to the landed state so it's visible.
+  // Mouse clicks also focus links; those must not move the page.
   section.addEventListener('focusin', (e) => {
     if (mode !== 'pinned' || !e.target.closest('[data-pin-track]') || state.every((s) => s.target >= 1)) return;
+    if (!keyboardFocus(e.target)) return;
     requestAnimationFrame(() => {
-      window.scrollTo({ top: landedY(), behavior: 'instant' });
+      jump(landedY(), 'instant');
       settle();
     });
   });
@@ -154,10 +168,35 @@ export function initPinCards() {
   // "Pricing" links land with all cards up, not at the start of the rise.
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.(`a[href="#${section.id}"]`);
-    if (!a || mode !== 'pinned' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!a || mode !== 'pinned' || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    window.scrollTo({ top: landedY(), behavior: reduced.matches ? 'auto' : 'smooth' });
-    history.pushState(null, '', `#${section.id}`);
+    jump(landedY(), reduced.matches ? 'auto' : 'smooth');
+    const hash = `#${section.id}`;
+    history[location.hash === hash ? 'replaceState' : 'pushState'](null, '', hash);
+    // Like a normal anchor jump, the next Tab continues from the section.
+    if (!section.hasAttribute('tabindex')) section.setAttribute('tabindex', '-1');
+    section.focus({ preventScroll: true });
+  });
+
+  // Opened at a #hash: pinning (and fonts) change the page height after the browser's own jump,
+  // so land again once layout settles, unless the visitor already took over.
+  let userMoved = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) =>
+    window.addEventListener(t, () => (userMoved = true), { once: true, passive: true }),
+  );
+  const landOnHash = () => {
+    if (userMoved || !location.hash) return;
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!target) return;
+    if (target === section && mode === 'pinned') jump(landedY(), 'instant');
+    else {
+      document.dispatchEvent(new Event('rxly:jump'));
+      target.scrollIntoView({ behavior: 'instant' }); // respects scroll-padding-top
+    }
+    settle();
+  };
+  window.addEventListener('hashchange', () => {
+    if (location.hash === `#${section.id}` && mode === 'pinned') jump(landedY(), 'instant');
   });
 
   new IntersectionObserver(
@@ -172,8 +211,15 @@ export function initPinCards() {
   window.addEventListener('resize', relayout, { passive: true });
   desk.addEventListener('change', relayout);
   reduced.addEventListener('change', relayout);
-  window.addEventListener('load', relayout);
-  document.fonts?.ready.then(relayout);
+  window.addEventListener('load', () => {
+    relayout();
+    landOnHash();
+  });
+  document.fonts?.ready.then(() => {
+    relayout();
+    landOnHash();
+  });
   document.addEventListener('rxly:lang', () => requestAnimationFrame(relayout)); // Bangla heading height differs
   relayout();
+  landOnHash();
 }

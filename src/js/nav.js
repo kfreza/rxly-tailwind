@@ -14,7 +14,7 @@ export function initNav() {
       const r = s.getBoundingClientRect();
       if (r.top <= line && r.bottom > line) current = i;
     });
-    links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
   };
 
   const JITTER_PX = 6; // ignore trackpad wobble
@@ -30,14 +30,19 @@ export function initNav() {
     const r = pin.getBoundingClientRect();
     return r.top < window.innerHeight && r.bottom > 0;
   };
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest?.('a[href^="#"]');
-    if (!a || a.getAttribute('href') === '#' || a.hasAttribute('data-scroll-top')) return;
+  const holdHeader = () => {
     jumping = true;
     header.removeAttribute('data-hidden');
     clearTimeout(jumpTimer);
     jumpTimer = setTimeout(() => (jumping = false), 2000); // fallback where scrollend is missing
+  };
+  document.addEventListener('click', (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // new tab: no jump here
+    const a = e.target.closest?.('a[href^="#"]');
+    if (a && a.getAttribute('href') !== '#') holdHeader();
   });
+  document.addEventListener('rxly:jump', holdHeader); // programmatic jumps (pin-cards.js)
+  if (location.hash) holdHeader(); // the browser's own jump to #hash on load
   window.addEventListener('scrollend', () => {
     jumping = false;
     clearTimeout(jumpTimer);
@@ -83,7 +88,7 @@ export function initNav() {
   if (!menu || !openBtn) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const EXIT_MS = 180; // must match components.css .menu-panel closing transition
+  const EXIT_MS = 180; // must match components.css .cs_menu_panel closing transition
   let exitTimer = 0;
 
   const focusables = () =>

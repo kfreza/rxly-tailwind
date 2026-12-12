@@ -5,11 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       document.documentElement.classList.add('cs_js');
-      // Failsafe: if main.js never starts (old browser, network), show the hidden content.
-      setTimeout(function () {
-        var c = document.documentElement.classList;
-        if (!c.contains('cs_ready')) c.remove('cs_js');
-      }, 3000);
+      // Failsafe: if main.js fails to load or throws before starting, show the hidden content.
+      addEventListener(
+        'error',
+        function (e) {
+          var c = document.documentElement.classList;
+          var scriptFailed = e.target && e.target.tagName === 'SCRIPT';
+          if ((scriptFailed || e instanceof ErrorEvent) && !c.contains('cs_ready')) c.remove('cs_js');
+        },
+        true,
+      );
       try {
         if (localStorage.getItem('rxly-lang') === 'bn') document.documentElement.lang = 'bn';
       } catch (e) {}
@@ -17,6 +22,10 @@
     <!-- @include partials/head-meta.html -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="module" src="/src/main.js"></script>
+    <!-- Browsers without ES modules never run main.js: show everything -->
+    <script nomodule>
+      document.documentElement.classList.remove('cs_js');
+    </script>
   </head>
   <body>
     <a href="#cs_main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-card" data-i18n="a11y.skip">Skip to content</a>

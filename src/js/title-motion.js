@@ -28,12 +28,7 @@ function splitText(textNode, mode, counter) {
     w.className = 'cs_tm_w';
     w.textContent = part;
     w.style.setProperty('--i', counter.n++);
-    if (mode === 'masked') {
-      const m = document.createElement('span');
-      m.className = 'cs_tm_mask';
-      m.appendChild(w);
-      frag.appendChild(m);
-    } else frag.appendChild(w);
+    frag.appendChild(w);
   });
   textNode.replaceWith(frag);
 }
@@ -48,13 +43,6 @@ function split(node, mode, counter) {
     if (isHighlight(child)) {
       child.classList.add('cs_tm_hl');
       child.style.setProperty('--i', counter.n++);
-      if (mode === 'masked') {
-        const m = document.createElement('span');
-        m.className = 'cs_tm_mask';
-        child.replaceWith(m);
-        m.appendChild(child);
-        child.classList.add('cs_tm_w');
-      }
       return;
     }
     split(child, mode, counter);
@@ -109,13 +97,14 @@ export function initTitleMotion() {
   const titles = [...document.querySelectorAll('[data-title-anim]')];
   if (!titles.length) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
+  // Without cs_js the titles are already visible: don't hide and replay them.
+  if (reduced || !document.documentElement.classList.contains('cs_js')) {
     titles.forEach((t) => t.classList.add('cs_tm_play'));
     return;
   }
   titles.forEach(prepare);
 
-  // tm-done after all animations finish lets CSS drop layers so text renders crisp.
+  // cs_tm_done after all animations finish lets CSS drop layers so text renders crisp.
   const finish = (t) => {
     if (t.classList.contains('cs_tm_done')) return;
     t.classList.add('cs_tm_done');

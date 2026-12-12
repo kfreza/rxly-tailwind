@@ -6,6 +6,10 @@ export function initHexWall() {
   if (!panels.length || !('IntersectionObserver' in window)) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches) return;
+  // Phones, data-saver and low-memory devices keep the still image (scene is ~120 KB gz + GPU load).
+  const conn = navigator.connection;
+  const lowEnd = conn?.saveData || (navigator.deviceMemory && navigator.deviceMemory < 4);
+  if (lowEnd || window.matchMedia('(max-width: 767px)').matches) return;
 
   const io = new IntersectionObserver(
     (entries) => {

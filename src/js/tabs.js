@@ -1,6 +1,6 @@
 // ARIA tabs with optional sliding pill and height-easing panel frame.
 const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
-const ENTER_MS = 850; // must outlast components.css .screen-panel entrance (780ms)
+const ENTER_MS = 850; // must outlast components.css .cs_screen_panel entrance (780ms)
 
 export function initTabs() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
