@@ -12,7 +12,7 @@
 @layer components {
   /* Buttons */
   .cs_btn {
-    @apply relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-lg px-[22px] py-[11px] text-base leading-[27px] font-medium whitespace-nowrap;
+    @apply relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-lg px-5.5 py-2.75 text-base leading-6.75 font-medium whitespace-nowrap;
     transition:
       background-color 0.2s,
       color 0.25s,
@@ -61,7 +61,7 @@
   /* Outline: fill anchored right at rest, left on hover */
   .cs_btn_outline {
     /* Border sits inside Figma's 49px height, so py loses 1px */
-    @apply border border-primary py-[10px] text-primary;
+    @apply border border-primary py-2.5 text-primary;
     /* White base keeps the blue text at 4.6:1 over the pale hero waves */
     background: linear-gradient(var(--color-primary), var(--color-primary)) no-repeat right / 0% 100% #fff;
   }
@@ -127,12 +127,12 @@
 
   /* Section label pill — Figma 249:22466 */
   .cs_pill {
-    @apply inline-flex items-center justify-center rounded-full bg-soft px-[18px] py-[9px] text-base leading-[18px] tracking-[-0.02em] text-body;
+    @apply inline-flex items-center justify-center rounded-full bg-soft px-4.5 py-2.25 text-base leading-4.5 tracking-[-0.02em] text-body;
   }
 
   /* Section heading + underlined word */
   .cs_section_title {
-    @apply text-[clamp(30px,7.7vw,40px)] leading-[1.15] font-bold tracking-[-0.025em] text-ink md:text-[40px] xl:text-[48px] xl:leading-[50.4px];
+    @apply text-[clamp(30px,7.7vw,40px)] leading-[1.15] font-bold tracking-tight text-ink md:text-[40px] xl:text-[48px] xl:leading-[50.4px];
   }
   .cs_mark {
     @apply relative inline-block font-medium whitespace-nowrap text-primary;
@@ -142,14 +142,14 @@
     @apply pointer-events-none absolute top-[calc(100%-0.02em)] right-0 left-0 h-auto w-full select-none;
   }
   .cs_section_lead {
-    @apply text-base leading-[27px] text-body md:text-lg;
+    @apply text-base leading-6.75 text-body md:text-lg;
   }
 
   .cs_float_card {
-    @apply flex items-center gap-2.5 rounded-[14px] bg-white px-[17px] py-[22px] shadow-float;
+    @apply flex items-center gap-2.5 rounded-[14px] bg-white px-4.25 py-5.5 shadow-float;
   }
   .cs_float_card_icon {
-    @apply flex size-[43px] shrink-0 items-center justify-center rounded-full bg-linear-to-b from-[#e2edfe] to-[#f6faff];
+    @apply flex size-10.75 shrink-0 items-center justify-center rounded-full bg-linear-to-b from-[#e2edfe] to-[#f6faff];
   }
   /* Hero float-card drift */
   @media (prefers-reduced-motion: no-preference) {
@@ -255,7 +255,7 @@
     transition-delay: calc(150ms + var(--i, 0) * 45ms);
   }
   .cs_menu_link {
-    @apply block border-b border-[#f0f4f9] py-3 text-[24px] font-bold tracking-[-0.025em] text-ink;
+    @apply block border-b border-[#f0f4f9] py-3 text-[24px] font-bold tracking-tight text-ink;
   }
   /* Must match .cs_is_open specificity, else the long durations above win */
   @media (prefers-reduced-motion: reduce) {
@@ -298,14 +298,14 @@
 
   /* Screens section — Figma 249:22523 */
   .cs_screen_tab {
-    @apply flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-soft px-[17px] text-base leading-[27px] font-medium whitespace-nowrap text-body transition-[color,background-color,box-shadow] duration-300 aria-selected:bg-primary aria-selected:text-white;
+    @apply flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-soft px-4.25 text-base leading-6.75 font-medium whitespace-nowrap text-body transition-[color,background-color,box-shadow] duration-300 aria-selected:bg-primary aria-selected:text-white;
   }
   .cs_screen_tab:not([aria-selected='true']):is(:hover, :focus-visible) {
     @apply bg-tint text-primary-dark shadow-[inset_0_0_0_1px_rgb(6_106_254/0.25)];
   }
   /* Label sits above the sliding pill */
   .cs_screen_tab > span {
-    @apply relative z-[1];
+    @apply relative z-1;
   }
   /* Sliding pill (js/tabs.js sets x, width); selected tab then drops its blue */
   .cs_tab_pill {
@@ -360,13 +360,13 @@
     }
   }
   .cs_screen_panel_name {
-    @apply text-[28px] leading-tight font-bold text-ink md:text-[40px] xl:text-[48px] xl:leading-[50px];
+    @apply text-[28px] leading-tight font-bold text-ink md:text-[40px] xl:text-[48px] xl:leading-12.5;
   }
   .cs_screen_panel_grid {
     @apply mt-5 grid gap-6 xl:mt-8 xl:grid-cols-[554fr_798fr];
   }
   .cs_screen_copy {
-    @apply relative isolate overflow-hidden rounded-lg border border-line bg-white p-6 md:p-10 xl:h-[470px] xl:px-[65px] xl:pt-[65px];
+    @apply relative isolate overflow-hidden rounded-lg border border-line bg-white p-6 md:p-10 xl:h-117.5 xl:px-16.25 xl:pt-16.25;
   }
   .cs_screen_check {
     @apply flex items-start gap-3 text-sm leading-5 text-body;
@@ -378,10 +378,10 @@
     @apply size-3;
   }
   .cs_screen_browser {
-    @apply flex flex-col overflow-hidden rounded-2xl border border-line bg-soft pr-[9px] pb-[9px] pl-[10px] xl:h-[470px];
+    @apply flex flex-col overflow-hidden rounded-2xl border border-line bg-soft pr-2.25 pb-2.25 pl-2.5 xl:h-117.5;
   }
   .cs_screen_browser_bar {
-    @apply flex h-[46px] shrink-0 items-center gap-2 px-[13px];
+    @apply flex h-11.5 shrink-0 items-center gap-2 px-3.25;
   }
   .cs_screen_browser_dots {
     @apply flex gap-1.5;
@@ -393,12 +393,12 @@
     @apply ml-2 rounded border border-line bg-white/75 px-3 py-1 text-[10px] leading-4 text-body;
   }
   .cs_screen_browser_img {
-    @apply block aspect-[777/413] w-full rounded-lg object-cover object-top;
+    @apply block aspect-777/413 w-full rounded-lg object-cover object-top;
   }
 
   /* How it works — Figma 249:22712 */
   .cs_step_card {
-    @apply relative flex list-none flex-col rounded-2xl border border-transparent p-4 pt-5 xl:will-change-transform sm:p-[23px] sm:pt-[30px] xl:min-h-[485px];
+    @apply relative flex list-none flex-col rounded-2xl border border-transparent p-4 pt-5 xl:will-change-transform sm:p-5.75 sm:pt-7.5 xl:min-h-121.25;
     /* Figma 249:22627: 1px gradient stroke via padding-box/border-box */
     background:
       linear-gradient(#f5f7fa, #f5f7fa) padding-box,
@@ -408,28 +408,28 @@
     @apply text-base leading-6 text-body;
   }
   .cs_step_card_title {
-    @apply mt-[17px] text-lg leading-7 font-bold text-ink md:text-xl;
+    @apply mt-4.25 text-lg leading-7 font-bold text-ink md:text-xl;
   }
   .cs_step_card_body {
-    @apply mt-[15px] text-base leading-6 text-pretty text-body;
+    @apply mt-3.75 text-base leading-6 text-pretty text-body;
   }
   .cs_step_card_demo {
-    @apply mt-6 shrink-0 rounded-2xl bg-white p-4 sm:p-6 xl:mt-auto xl:h-[250px];
+    @apply mt-6 shrink-0 rounded-2xl bg-white p-4 sm:p-6 xl:mt-auto xl:h-62.5;
   }
   .cs_step_card_kicker {
     @apply text-xs leading-3 font-semibold tracking-[0.32px] text-ink uppercase;
   }
   .cs_step_field {
-    @apply flex h-[45px] flex-col justify-center gap-1 rounded-lg border border-[#f2f1f3] bg-soft px-[9.6px];
+    @apply flex h-11.25 flex-col justify-center gap-1 rounded-lg border border-[#f2f1f3] bg-soft px-[9.6px];
   }
   .cs_step_day {
-    @apply flex size-6 items-center justify-center rounded bg-primary text-xs leading-[10px] font-semibold text-white;
+    @apply flex size-6 items-center justify-center rounded bg-primary text-xs leading-2.5 font-semibold text-white;
   }
   .cs_step_day_off {
     @apply bg-soft text-primary-dark;
   }
   .cs_step_channel {
-    @apply flex w-[70px] flex-col items-center gap-2 text-center text-sm leading-[10px] whitespace-nowrap text-body;
+    @apply flex w-17.5 flex-col items-center gap-2 text-center text-sm leading-2.5 whitespace-nowrap text-body;
   }
   .cs_step_channel_icon {
     @apply flex size-12 items-center justify-center rounded-lg;
@@ -438,25 +438,25 @@
   /* Bangladesh tiles — Figma 249:22199 */
   .cs_bd_tile {
     /* Figma: icon at 25.7, text at 98 from outer edge */
-    @apply relative z-10 flex gap-4 rounded-2xl border border-line bg-white px-4 py-[23px] shadow-card md:gap-[22.3px] md:p-[23px] md:pl-[24.7px] xl:min-h-[132px];
+    @apply relative z-10 flex gap-4 rounded-2xl border border-line bg-white px-4 py-5.75 shadow-card md:gap-[22.3px] md:p-5.75 md:pl-[24.7px] xl:min-h-33;
   }
   .cs_bd_tile_icon {
-    @apply mt-px flex size-[50px] shrink-0 items-center justify-center rounded-lg bg-primary/10;
+    @apply mt-px flex size-12.5 shrink-0 items-center justify-center rounded-lg bg-primary/10;
   }
   .cs_bd_tile_title {
     @apply text-lg leading-7 font-bold text-ink md:text-xl;
   }
   .cs_bd_tile_body {
-    @apply mt-2 max-w-[342px] text-base leading-6 text-pretty text-body;
+    @apply mt-2 max-w-85.5 text-base leading-6 text-pretty text-body;
   }
   /* Figma: dot at 61px; centred at 1200–1439 where cards grow taller */
   .cs_bd_dot {
-    @apply absolute top-[calc(50%-4px)] wide:top-[56.8px] hidden size-2 rounded-[4px] border-2 border-white bg-primary shadow-[0_0_0_1px_var(--color-primary),0_0_12.8px_rgb(6_106_254/0.4)] xl:block;
+    @apply absolute top-[calc(50%-4px)] wide:top-[56.8px] hidden size-2 rounded-sm border-2 border-white bg-primary shadow-[0_0_0_1px_var(--color-primary),0_0_12.8px_rgb(6_106_254/0.4)] xl:block;
   }
 
   /* Pricing — Figma 249:22345 */
   .cs_billing_btn {
-    @apply inline-flex h-10 cursor-pointer items-center rounded-full px-[17px] text-base leading-[27px] font-medium text-ink transition-colors aria-pressed:bg-primary aria-pressed:text-white;
+    @apply inline-flex h-10 cursor-pointer items-center rounded-full px-4.25 text-base leading-6.75 font-medium text-ink transition-colors aria-pressed:bg-primary aria-pressed:text-white;
   }
   .cs_billing_btn:not([aria-pressed='true']):is(:hover, :focus-visible) {
     @apply text-primary;
@@ -466,10 +466,10 @@
     @apply min-w-24 justify-center;
   }
   .cs_billing_btn_yearly {
-    @apply min-w-[150px] gap-[5px] pr-0 pl-5 aria-pressed:pr-[10px] aria-pressed:pl-[17px];
+    @apply min-w-37.5 gap-1.25 pr-0 pl-5 aria-pressed:pr-2.5 aria-pressed:pl-4.25;
   }
   .cs_billing_badge {
-    @apply inline-flex min-w-[79px] justify-center rounded-full bg-[#f2f1f3] px-1 text-[10px] leading-5 font-medium text-body transition-colors;
+    @apply inline-flex min-w-19.75 justify-center rounded-full bg-[#f2f1f3] px-1 text-[10px] leading-5 font-medium text-body transition-colors;
   }
   [aria-pressed='true'] > .cs_billing_badge {
     @apply bg-white/20 text-white;
@@ -518,29 +518,29 @@
     display: none;
   }
   .cs_plan {
-    @apply relative flex flex-col rounded-2xl border border-line bg-white p-[23px] xl:min-h-[489px];
+    @apply relative flex flex-col rounded-2xl border border-line bg-white p-5.75 xl:min-h-122.25;
   }
   .cs_plan_featured {
-    @apply border-primary bg-linear-to-b from-white from-[17%] to-[#f2f8ff];
+    @apply border-primary bg-linear-to-b from-white from-17% to-[#f2f8ff];
   }
   .cs_plan_name {
     @apply text-xl leading-7 font-bold text-ink;
   }
   .cs_plan_desc {
-    @apply text-base leading-[27px] text-body;
+    @apply text-base leading-6.75 text-body;
   }
   .cs_plan_price {
     /* Figma: "a month" is centred on the price, not baseline-aligned */
     @apply mt-6 flex items-center gap-2;
   }
   .cs_plan_price > span {
-    @apply text-[40px] leading-[50.4px] font-bold tracking-[-0.025em] text-ink md:text-[48px];
+    @apply text-[40px] leading-[50.4px] font-bold tracking-tight text-ink md:text-[48px];
   }
   .cs_plan_price > small {
-    @apply text-base leading-[27px] text-body;
+    @apply text-base leading-6.75 text-body;
   }
   .cs_plan_alt {
-    @apply mt-1 text-base leading-[27px] text-body;
+    @apply mt-1 text-base leading-6.75 text-body;
   }
   .cs_plan_cta {
     @apply mt-8 w-full;
@@ -584,7 +584,7 @@
     @apply origin-left scale-x-100;
   }
   .cs_faq_q {
-    @apply flex w-full cursor-pointer items-center justify-between gap-6 pt-6 pb-[23px] text-left transition-[padding] duration-300 ease-out text-base leading-[27px] font-medium text-ink md:text-lg;
+    @apply flex w-full cursor-pointer items-center justify-between gap-6 pt-6 pb-5.75 text-left transition-[padding] duration-300 ease-out text-base leading-6.75 font-medium text-ink md:text-lg;
   }
   .cs_faq_item:first-child .cs_faq_q {
     @apply xl:pt-0;
@@ -597,7 +597,7 @@
     @apply xl:pb-0;
   }
   .cs_faq_icon {
-    @apply flex size-[35px] shrink-0 items-center justify-center rounded-full bg-[#f2f1f3] transition-[rotate,background-color] duration-300 ease-out;
+    @apply flex size-8.75 shrink-0 items-center justify-center rounded-full bg-[#f2f1f3] transition-[rotate,background-color] duration-300 ease-out;
   }
   .cs_faq_q {
     @apply transition-[padding,color];
@@ -618,7 +618,7 @@
   }
   /* Grid row animates 0fr↔1fr; js/accordion.js makes closed answers inert */
   .cs_faq_a {
-    @apply -mt-[11px] grid max-w-[708px] grid-rows-[1fr] text-base leading-6 text-pretty text-body;
+    @apply -mt-2.75 grid max-w-177 grid-rows-[1fr] text-base leading-6 text-pretty text-body;
     transition:
       grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1),
       margin-top 0.4s cubic-bezier(0.4, 0, 0.2, 1),
@@ -628,7 +628,7 @@
     @apply min-h-0 overflow-hidden;
   }
   .cs_faq_a_inner > p {
-    @apply pb-[23px];
+    @apply pb-5.75;
   }
   /* data-acc-ready: accordion.js ran, so closed answers must look closed (they are inert) */
   .cs_js .cs_faq_item:not([data-open]) .cs_faq_a,

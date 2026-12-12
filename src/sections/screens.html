@@ -1,7 +1,7 @@
 <!-- The screens — Figma 249:22253 (band) … 249:22568 -->
-<section id="screens" class="relative isolate overflow-hidden bg-[#f5f7fa] py-12 md:py-16 lg:py-20 xl:pt-[120px] xl:pb-[120px]">
+<section id="screens" class="relative isolate overflow-hidden bg-[#f5f7fa] py-12 md:py-16 lg:py-20 xl:pt-30 xl:pb-30">
   <!-- Ring: animated SVG, placed from the 1920 Figma frame -->
-  <img src="/images/screens-ring.svg" data-static-src="/images/screens-ring-static.svg" alt="" class="pointer-events-none absolute top-[-466px] left-[calc(50%-1532px)] -z-10 hidden size-[1096px] max-w-none select-none xl:block" loading="lazy" />
+  <img src="/images/screens-ring.svg" data-static-src="/images/screens-ring-static.svg" alt="" class="pointer-events-none absolute -top-116.5 left-[calc(50%-1532px)] -z-10 hidden size-274 max-w-none select-none xl:block" loading="lazy" />
 
   <div class="cs_container_x">
     <header class="cs_reveal flex flex-col items-center text-center">
@@ -10,13 +10,13 @@
         <span class="cs_tm_lead" data-i18n="screens.title">Four screens.</span>
         <span class="cs_mark"><span data-i18n="screens.title_mark">No training day.</span><svg viewBox="0 0 346.253 12.5085" preserveAspectRatio="none" style="height: 0.261em" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" vector-effect="non-scaling-stroke" d="M1.00002 5.07347C36.3075 3.42347 108.928 0.893469 144.02 1.00347C231.322 1.22347 280.022 1.22347 346.197 4.96347C266.558 6.33847 116.324 4.96347 44.4719 11.5085" stroke="#066AFE" stroke-width="2" stroke-linecap="round" /></svg></span>
       </h2>
-      <p class="cs_section_lead mt-4 max-w-[745px]" data-i18n="screens.lead">Each person in the clinic gets one screen built for their job, and nothing they do not need.</p>
+      <p class="cs_section_lead mt-4 max-w-186.25" data-i18n="screens.lead">Each person in the clinic gets one screen built for their job, and nothing they do not need.</p>
     </header>
 
     <div data-tabs class="mt-8">
       <!-- Tabs (249:22523) -->
-      <div data-tabs-scroll class="relative -mx-5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
-        <div data-i18n-attr="aria-label:a11y.screens" role="tablist" aria-label="Rxly screens" class="relative mx-auto flex w-max gap-[5px] rounded-full border border-line bg-white p-1">
+      <div data-tabs-scroll class="relative -mx-5 overflow-x-auto px-5 scrollbar-none md:mx-0 md:px-0">
+        <div data-i18n-attr="aria-label:a11y.screens" role="tablist" aria-label="Rxly screens" class="relative mx-auto flex w-max gap-1.25 rounded-full border border-line bg-white p-1">
           <span class="cs_tab_pill" aria-hidden="true" data-tab-pill></span>
           <button type="button" role="tab" id="cs_tab_desk" aria-controls="cs_panel_desk" aria-selected="true" class="cs_screen_tab"><span data-i18n="screens.tab_desk">Front desk</span></button>
           <button type="button" role="tab" id="cs_tab_room" aria-controls="cs_panel_room" aria-selected="false" class="cs_screen_tab"><span data-i18n="screens.tab_room">Doctor's room</span></button>
@@ -26,7 +26,7 @@
       </div>
 
       <!-- Panel frame (301:4937) -->
-      <div data-tab-frame class="cs_reveal relative isolate mt-6 overflow-hidden rounded-[20px] bg-white p-4 md:p-6 xl:px-8 xl:pt-6 xl:pb-6">
+      <div data-tab-frame class="cs_reveal relative isolate mt-6 overflow-hidden rounded-card bg-white p-4 md:p-6 xl:px-8 xl:pt-6 xl:pb-6">
         <picture>
           <source type="image/avif" srcset="/images/screens-panel-bg-1376.avif 1376w, /images/screens-panel-bg-2752.avif 2752w" sizes="(min-width: 1440px) 1376px, calc(100vw - 64px)" />
           <source type="image/webp" srcset="/images/screens-panel-bg-1376.webp 1376w, /images/screens-panel-bg-2752.webp 2752w" sizes="(min-width: 1440px) 1376px, calc(100vw - 64px)" />
@@ -44,7 +44,7 @@
               </picture>
               <h4 class="cs_feature_title" data-i18n="screens.desk_title">The whole day on one board</h4>
               <p class="mt-2 text-base leading-6 text-pretty text-body" data-i18n="screens.desk_body">Sittings, floors and rooms across the top; quick booking on the left; the queue in four lanes on the right. The desk never opens a second screen.</p>
-              <ul class="mt-6 flex max-w-[390px] flex-col gap-3">
+              <ul class="mt-6 flex max-w-97.5 flex-col gap-3">
                 <li class="cs_screen_check"><span class="cs_screen_check_icon"><img src="/images/icon-check.svg" alt="" width="12" height="12" loading="lazy" /></span><span data-i18n="screens.desk_1">Book in ten seconds with a phone number</span></li>
                 <li class="cs_screen_check"><span class="cs_screen_check_icon"><img src="/images/icon-check.svg" alt="" width="12" height="12" loading="lazy" /></span><span data-i18n="screens.desk_2">Booked, waiting, with doctor, done</span></li>
                 <li class="cs_screen_check"><span class="cs_screen_check_icon"><img src="/images/icon-check.svg" alt="" width="12" height="12" loading="lazy" /></span><span data-i18n="screens.desk_3">Every change reaches the television and the phones at once</span></li>
@@ -72,7 +72,7 @@
               </picture>
               <h4 class="cs_feature_title" data-i18n="screens.room_title">The next patient, one key away</h4>
               <p class="mt-2 text-base leading-6 text-pretty text-body" data-i18n="screens.room_body">The doctor sees who is waiting, calls the next, and has their earlier visits and reports on the same screen as the pad.</p>
-              <ul class="mt-6 flex max-w-[390px] flex-col gap-3">
+              <ul class="mt-6 flex max-w-97.5 flex-col gap-3">
                 <li class="cs_screen_check"><span class="cs_screen_check_icon"><img src="/images/icon-check.svg" alt="" width="12" height="12" loading="lazy" /></span><span data-i18n="screens.room_1">Call next, skip, or bring someone back</span></li>
                 <li class="cs_screen_check"><span class="cs_screen_check_icon"><img src="/images/icon-check.svg" alt="" width="12" height="12" loading="lazy" /></span><span data-i18n="screens.room_2">Earlier visits and reports beside the pad</span></li>
                 <li class="cs_screen_check"><span class="cs_screen_check_icon"><img src="/images/icon-check.svg" alt="" width="12" height="12" loading="lazy" /></span><span data-i18n="screens.room_3">Video patients appear in the same list</span></li>
@@ -100,7 +100,7 @@
               </picture>
               <h4 class="cs_feature_title" data-i18n="screens.pad_title">Written in seconds, printed on your paper</h4>
               <p class="mt-2 text-base leading-6 text-pretty text-body" data-i18n="screens.pad_body">Complaints, findings, diagnosis, medicines, advice and the follow-up date, each a few keystrokes. The print matches your pad, and the patient gets a link too.</p>
-              <ul class="mt-6 flex max-w-[390px] flex-col gap-3">
+              <ul class="mt-6 flex max-w-97.5 flex-col gap-3">
                 <li class="cs_screen_check"><span class="cs_screen_check_icon"><img src="/images/icon-check.svg" alt="" width="12" height="12" loading="lazy" /></span><span data-i18n="screens.pad_1">Every medicine, with doses and timings</span></li>
                 <li class="cs_screen_check"><span class="cs_screen_check_icon"><img src="/images/icon-check.svg" alt="" width="12" height="12" loading="lazy" /></span><span data-i18n="screens.pad_2">Fifteen pad designs, or your own layout</span></li>
                 <li class="cs_screen_check"><span class="cs_screen_check_icon"><img src="/images/icon-check.svg" alt="" width="12" height="12" loading="lazy" /></span><span data-i18n="screens.pad_3">Printed, and texted to the patient as a link</span></li>
@@ -128,20 +128,20 @@
               </picture>
               <h4 class="cs_feature_title" data-i18n="screens.phone_title">Booking and waiting, from any phone</h4>
               <p class="mt-2 text-base leading-6 text-pretty text-body" data-i18n="screens.phone_body">No app. The booking page works on the cheapest phone in the queue, and the status page updates by itself while they wait.</p>
-              <ul class="mt-6 flex max-w-[390px] flex-col gap-3">
+              <ul class="mt-6 flex max-w-97.5 flex-col gap-3">
                 <li class="cs_screen_check"><span class="cs_screen_check_icon"><img src="/images/icon-check.svg" alt="" width="12" height="12" loading="lazy" /></span><span data-i18n="screens.phone_1">Book with a phone number, confirm by text</span></li>
                 <li class="cs_screen_check"><span class="cs_screen_check_icon"><img src="/images/icon-check.svg" alt="" width="12" height="12" loading="lazy" /></span><span data-i18n="screens.phone_2">See the live queue and the expected time</span></li>
                 <li class="cs_screen_check"><span class="cs_screen_check_icon"><img src="/images/icon-check.svg" alt="" width="12" height="12" loading="lazy" /></span><span data-i18n="screens.phone_3">Open the prescription later from the same link</span></li>
               </ul>
             </div>
             <div class="cs_screen_phones flex items-center justify-center gap-4 rounded-2xl border border-line bg-soft p-4 md:gap-8 md:p-6">
-              <picture class="flex w-[44%] max-w-[200px] shrink-0 justify-center">
+              <picture class="flex w-[44%] max-w-50 shrink-0 justify-center">
                 <source type="image/avif" srcset="/images/screens-book.avif" />
-                <img data-i18n-attr="alt:alt.screen_booking" src="/images/screens-book.webp" alt="The booking page on a phone" width="780" height="1688" class="h-auto max-h-[400px] w-full object-contain" loading="lazy" />
+                <img data-i18n-attr="alt:alt.screen_booking" src="/images/screens-book.webp" alt="The booking page on a phone" width="780" height="1688" class="h-auto max-h-100 w-full object-contain" loading="lazy" />
               </picture>
-              <picture class="flex w-[44%] max-w-[200px] shrink-0 justify-center">
+              <picture class="flex w-[44%] max-w-50 shrink-0 justify-center">
                 <source type="image/avif" srcset="/images/screens-status.avif" />
-                <img data-i18n-attr="alt:alt.screen_queue" src="/images/screens-status.webp" alt="The live queue page on a phone" width="780" height="1688" class="h-auto max-h-[400px] w-full object-contain" loading="lazy" />
+                <img data-i18n-attr="alt:alt.screen_queue" src="/images/screens-status.webp" alt="The live queue page on a phone" width="780" height="1688" class="h-auto max-h-100 w-full object-contain" loading="lazy" />
               </picture>
             </div>
           </div>
