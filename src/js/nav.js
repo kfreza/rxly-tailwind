@@ -1,4 +1,5 @@
-// Sticky header shadow + accessible mobile menu (focus trap, Esc, scroll lock).
+// Header behaviour: shadow once scrolled, active-section underline (scroll-spy), auto-hide on
+// scroll down, logo-to-top without a hash, and the accessible mobile menu (focus trap, Esc, scroll lock).
 export function initNav() {
   const header = document.querySelector('[data-nav]');
   if (!header) return;
@@ -19,16 +20,26 @@ export function initNav() {
   };
 
   // Auto-hide: slide the header up while scrolling down, bring it back on any scroll up.
-  // A small delta ignores trackpad jitter; it always shows near the top of the page.
+  // It always shows while the page is within one header-height of the top.
+  const JITTER_PX = 6; // ignore scroll moves smaller than this (trackpad wobble)
   let lastY = window.scrollY;
+
+  const updateHidden = (y) => {
+    if (y <= header.offsetHeight) {
+      header.removeAttribute('data-hidden');
+      lastY = y;
+      return;
+    }
+    const delta = y - lastY;
+    if (Math.abs(delta) < JITTER_PX) return;
+    header.toggleAttribute('data-hidden', delta > 0); // down = hide, up = show
+    lastY = y;
+  };
+
   const onScroll = () => {
     const y = window.scrollY;
     header.toggleAttribute('data-scrolled', y > 8);
-    const delta = y - lastY;
-    if (y <= header.offsetHeight) header.removeAttribute('data-hidden');
-    else if (delta > 6) header.setAttribute('data-hidden', '');
-    else if (delta < -6) header.removeAttribute('data-hidden');
-    if (Math.abs(delta) > 6 || y <= header.offsetHeight) lastY = y;
+    updateHidden(y);
     spy();
   };
   // Keyboard users tabbing into a hidden header should see it.

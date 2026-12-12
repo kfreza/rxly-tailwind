@@ -47,7 +47,7 @@ export function initPinCards() {
   let last = 0;
   let visible = false;
 
-  const navHeight = () => (nav ? nav.offsetHeight : 109);
+  const navHeight = () => (nav ? nav.offsetHeight : 109); // fallback = --nav-h at xl (app.css)
 
   // Pick the mode. Pinned only when the full Figma section fits at real size.
   const layout = () => {

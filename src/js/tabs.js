@@ -2,6 +2,9 @@
 // Optional motion hooks: [data-tab-pill] (blue pill that slides to the selected tab) and
 // [data-tab-frame] (panel frame that eases to the new panel's height).
 const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
+// How long a newly shown panel keeps .is-entering. Must outlast the slowest entrance in
+// components.css (.screen-panel.is-entering: last phone = 0.28s delay + 0.5s tab-in = 780ms).
+const ENTER_MS = 850;
 
 export function initTabs() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,7 +53,8 @@ export function initTabs() {
         panel.classList.remove('is-entering');
         void panel.offsetWidth; // restart the entrance if tabs are clicked quickly
         panel.classList.add('is-entering');
-        setTimeout(() => panel.classList.remove('is-entering'), 700);
+        clearTimeout(panel.enterTimer); // a quick re-click must not cut the restarted entrance short
+        panel.enterTimer = setTimeout(() => panel.classList.remove('is-entering'), ENTER_MS);
       }
       if (Math.abs(from - to) < 1) {
         frame.style.removeProperty('transition');

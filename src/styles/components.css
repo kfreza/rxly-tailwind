@@ -213,14 +213,15 @@
   .icon-btn::after {
     content: none;
   }
-  /* The plate shows while pressed and for keyboard focus. Hover adds it only where a real pointer
-     can hover and the bar has room (sm+); on touch, a sticky :hover left it on after the tap. */
+  /* The tint plate is always on (base rule above); interaction only turns the icon blue. Hover
+     does it only where a real pointer can hover and the bar has room (sm+): on touch, a sticky
+     :hover left the icon blue after the tap. */
   .icon-btn:is(:active, :focus-visible) {
-    @apply bg-tint text-primary;
+    @apply text-primary;
   }
   @media (hover: hover) and (width >= 36rem) {
     .icon-btn:hover {
-      @apply bg-tint text-primary;
+      @apply text-primary;
     }
   }
   .icon-btn:active {
@@ -365,6 +366,7 @@
   .screen-panel.is-entering .screen-phones > picture:first-child {
     animation-delay: 0.2s;
   }
+  /* The latest-ending entrance (0.28s + 0.5s). tabs.js ENTER_MS must stay longer than this. */
   .screen-panel.is-entering .screen-phones > picture:last-child {
     animation-delay: 0.28s;
   }
@@ -515,8 +517,8 @@
   @media (width >= 75rem) and (prefers-reduced-motion: no-preference) {
     [data-pin-section].is-pinned .pin-stage {
       position: sticky !important;
-      top: var(--nav-h, 109px);
-      height: calc(100vh - var(--nav-h, 109px));
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
       /* !important: beats the stage's Tailwind relative / overflow-x-clip utilities */
       overflow: hidden !important;
       /* The stage is the full window, but the Figma block is a fixed height, so on a tall

@@ -1,6 +1,6 @@
 <!-- Nav — Figma 345:6 -->
 <header data-nav class="sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter,translate] duration-300 data-[hidden]:-translate-y-full motion-reduce:transition-none data-[scrolled]:bg-white/85 data-[scrolled]:shadow-[0_1px_0_var(--color-line)] data-[scrolled]:backdrop-blur-md">
-  <nav class="container-x flex h-[76px] items-center justify-between gap-6 xl:h-[109px]" aria-label="Main">
+  <nav class="container-x flex h-(--nav-h) items-center justify-between gap-6" aria-label="Main">
     <a href="/" data-scroll-top class="shrink-0" aria-label="Rxly home">
       <img src="/images/logo.svg" alt="Rxly" width="77" height="40" class="h-8 w-auto xl:h-10" />
     </a>
@@ -41,18 +41,18 @@
 
 <!-- Mobile menu. Deliberately OUTSIDE <header>: once scrolled the header gets backdrop-blur, and a
      backdrop-filter makes an element the containing block for its position:fixed children — which
-     collapsed this panel to the header's 76px and spilled the links over the page.
+     collapsed this panel to the header height and spilled the links over the page.
      Motion: the panel grows out of the burger's own box to full screen (clip-path; js/nav.js measures
      the button into --clip-*), then the links stagger in. Demo: https://claude.ai/artifact/TaX9fTDH3vxhSmoA2JCBbv -->
 <div id="mobile-menu" data-menu hidden class="fixed inset-0 z-[60] xl:hidden">
   <!-- Shield: clip-path clips hit-testing as well as paint, so without this the not-yet-revealed
        part of the panel would pass taps through to the page underneath during the morph. -->
   <div class="absolute inset-0" aria-hidden="true"></div>
-  <!-- px and the row height mirror the bar's container-x gutter (20 / 32 from md) and its 76px
+  <!-- px and the row height mirror the bar's container-x gutter (20 / 32 from md) and its --nav-h
        height, so the logo and the close button land exactly on the logo and burger underneath
        them — nothing shifts as the panel opens. -->
   <div role="dialog" aria-modal="true" aria-label="Menu" class="menu-panel absolute inset-0 overflow-y-auto overscroll-contain bg-white px-5 pb-8 md:px-8">
-  <div class="flex h-[76px] shrink-0 items-center justify-between">
+  <div class="flex h-(--nav-h) shrink-0 items-center justify-between">
     <img src="/images/logo.svg" alt="Rxly" width="77" height="40" class="h-8 w-auto" />
     <!-- Plain cross, sized and placed to land on the burger underneath it. -->
     <button type="button" data-menu-close class="icon-btn inline-flex size-11 items-center justify-center rounded-lg text-ink" aria-label="Close menu">

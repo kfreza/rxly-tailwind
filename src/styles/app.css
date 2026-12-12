@@ -89,8 +89,17 @@ html[lang='bn'] :is(h3, h4, .faq-q, .step-card__title) {
     outline-offset: 3px;
     border-radius: 6px;
   }
+  /* Header bar height: the one source for nav.html (bar + mobile menu row), the hero's pull-up
+     under the bar, the pricing pin (components.css / pin-cards.js) and anchor offsets below. */
+  :root {
+    --nav-h: 76px;
+    @variant xl {
+      --nav-h: 109px;
+    }
+  }
+  /* Anchor jumps land a little below the header, so a section title never sits under it. */
   [id] {
-    scroll-margin-top: 96px;
+    scroll-margin-top: calc(var(--nav-h) + 20px);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
