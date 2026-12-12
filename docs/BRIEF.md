@@ -78,7 +78,7 @@ Tip: the Figma MCP can't list the whole 8582px frame at once. A read-only `use_f
    - Our records stay yours
 7. **Pricing**: "One price per clinic. Every feature, **every plan**."
    - Monthly/Yearly toggle ("Save up to 17%")
-   - Three plans: Solo ৳1,000 / Clinic ৳2,500 (highlighted, blue button) / Hospital ৳5,000. Yearly price is 10× the monthly.
+   - Three plans: Solo Tk1,000 / Clinic Tk2,500 (highlighted, blue button) / Hospital Tk5,000 (Bangla shows ৳১,০০০ …). Yearly price is 10× the monthly.
 8. **FAQ**: "Before you **start**"; 3D hexagon globe on the left; seven accordion questions:
    - How do patients get a serial?
    - What do I need to buy?
@@ -177,7 +177,7 @@ _This is the summary. The step-by-step checklist is in PLAN.md._
 
 ## Build status (2026-11-28)
 
-The page is built and checked. See [PLAN.md](PLAN.md) for the phase checklist, scripts and results (Lighthouse mobile 99/100/100/100, desktop 100/100/100/100; 42/42 interaction checks).
+The page is built and checked. See [PLAN.md](PLAN.md) for the phase checklist, scripts and results (Lighthouse mobile 99/100/100/100, desktop 100/100/100/100; 42/42 interaction checks). The December hardening pass (no-JS fallback, pause control, accessibility, performance, SEO) and the deploy notes are in PLAN.md too.
 
 ### Decisions made during the build
 - **Screens tab screenshots** come from the live site (`rxly.net/images/landing/desk.jpg`, `room.jpg`, `pad.jpg`, `book.png`, `status.png`). The copy for the Doctor's room, Prescription pad and Patient's phone tabs also comes from the live site, because Figma only has the Front desk tab.
@@ -197,6 +197,10 @@ The page is built and checked. See [PLAN.md](PLAN.md) for the phase checklist, s
 | Item | Where | Note |
 |---|---|---|
 | App URLs | nav, hero, pricing, CTA | Currently `https://app.rxly.net/login` and `https://app.rxly.net/register?plan=…` |
-| Bangla, 62 strings | `src/i18n/bn.manual.json` | Headings re-ordered for Bangla word order; prices in Bangla numerals |
-| "How it works" demo copy | `how.html` | Figma placeholders kept as designed: `$80`, `care.clario.health/maya`, "Dr. Maya Khan", "Amelia Brown" |
+| Bangla, 85 strings | `src/i18n/bn.manual.json` | Headings re-ordered for Bangla word order; prices in Bangla numerals; 23 screen-reader labels and image alts |
+| "How it works" demo copy | `how.html` | "Dr. Maya Khan", "Amelia Brown" (English placeholder name), sitting days Monday–Friday (Friday is the weekend here), `apollo.rxly.net/book` |
+| Demo address | `hero.html`, `how.html`, `screens.html` | `apollo.rxly.net` reads like a real hospital brand; use a made-up clinic name |
+| "Six screens" vs "Four screens" | `features.html:11`, `screens.html:10` | The site shows four tabs |
+| "One price per clinic." | `pricing.html:17` | Prices change with the number of doctors |
+| "Our records stay yours" | `bangladesh.html:55` | Confirm the app really exports everything |
 | "1 of 3" / "Active" demo labels | `how.html` | Kept from Figma |
