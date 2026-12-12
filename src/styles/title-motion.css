@@ -1,8 +1,26 @@
 /* Section title entrance animations, driven by js/title-motion.js. */
 
 /* Don't clip the underline's round stroke caps */
-[data-title-anim] svg {
+[data-title-anim] svg,
+.cs_hero_title svg {
   overflow: visible;
+}
+
+/* Hero h1: CSS-only entrance from first paint, never waits for JS (LCP on phones) */
+@media (prefers-reduced-motion: no-preference) {
+  .cs_hero_title {
+    animation: tm-hero 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .cs_hero_title svg path {
+    stroke-dasharray: 1;
+    animation: tm-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.5s both;
+  }
+  @keyframes tm-hero {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
 }
 .cs_tm_line {
   display: block;
@@ -43,13 +61,6 @@
     }
   }
 
-  [data-title-anim='rise'] {
-    --tm-draw: 0.75s;
-  }
-  .cs_tm_play[data-title-anim='rise'] .cs_tm_w {
-    animation: tm-rise 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: calc(var(--i) * 70ms);
-  }
   @keyframes tm-rise {
     from {
       transform: translateY(115%);

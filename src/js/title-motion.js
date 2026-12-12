@@ -1,5 +1,5 @@
 // Section title entrances; animations live in styles/title-motion.css.
-const SPLIT = { rise: 'masked', blur: 'words', wave: 'chars', flip: 'words', track: 'chars' };
+const SPLIT = { blur: 'words', wave: 'chars', flip: 'words', track: 'chars' };
 
 const isHighlight = (el) => el.classList?.contains('cs_mark') || !!el.querySelector?.(':scope > img, :scope > svg');
 
