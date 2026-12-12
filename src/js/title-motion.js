@@ -69,7 +69,10 @@ function prepare(title) {
   if (anim === 'track') {
     // --o = index in line; CSS fakes wide letter-spacing with transforms, no reflow.
     title.querySelectorAll('.cs_tm_line').forEach((line) => {
-      line.querySelectorAll('.cs_tm_c, .cs_tm_w:not(:has(.cs_tm_c)), .cs_tm_hl').forEach((u, i) => u.style.setProperty('--o', i));
+      // No :has() here: it throws on older browsers and would stop every script after this one.
+      [...line.querySelectorAll('.cs_tm_c, .cs_tm_w, .cs_tm_hl')]
+        .filter((u) => u.classList.contains('cs_tm_c') || u.classList.contains('cs_tm_hl') || !u.querySelector('.cs_tm_c'))
+        .forEach((u, i) => u.style.setProperty('--o', i));
     });
   }
   if (anim === 'lines') {

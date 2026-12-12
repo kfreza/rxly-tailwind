@@ -129,6 +129,37 @@ export function initPinCards() {
     apply();
   };
 
+  // Window scroll where every card has landed: progress 0.84, past the last window (0.82).
+  const landedY = () => {
+    const vh = window.innerHeight;
+    const begin = vh * 0.6;
+    const span = begin - navHeight() + (spacer ? spacer.offsetHeight : 0);
+    return section.getBoundingClientRect().top + window.scrollY - begin + 0.84 * span;
+  };
+  const settle = () => {
+    measure();
+    state.forEach((s) => (s.current = s.target));
+    apply();
+  };
+
+  // Keyboard focus on a card that hasn't risen yet: jump to the landed state so it's visible.
+  section.addEventListener('focusin', (e) => {
+    if (mode !== 'pinned' || !e.target.closest('[data-pin-track]') || state.every((s) => s.target >= 1)) return;
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: landedY(), behavior: 'instant' });
+      settle();
+    });
+  });
+
+  // "Pricing" links land with all cards up, not at the start of the rise.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.(`a[href="#${section.id}"]`);
+    if (!a || mode !== 'pinned' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    window.scrollTo({ top: landedY(), behavior: reduced.matches ? 'auto' : 'smooth' });
+    history.pushState(null, '', `#${section.id}`);
+  });
+
   new IntersectionObserver(
     (entries) => {
       visible = entries.some((e) => e.isIntersecting);

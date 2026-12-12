@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       document.documentElement.classList.add('cs_js');
+      // Failsafe: if main.js never starts (old browser, network), show the hidden content.
+      setTimeout(function () {
+        var c = document.documentElement.classList;
+        if (!c.contains('cs_ready')) c.remove('cs_js');
+      }, 3000);
       try {
         if (localStorage.getItem('rxly-lang') === 'bn') document.documentElement.lang = 'bn';
       } catch (e) {}

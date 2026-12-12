@@ -486,7 +486,7 @@
       top: var(--nav-h);
       height: calc(100vh - var(--nav-h));
       /* !important beats the stage's Tailwind relative / overflow-x-clip utilities */
-      overflow: hidden !important;
+      overflow: clip !important; /* clip, not hidden: focus can't scroll the stage itself */
       /* Centre the fixed-height block on tall windows; pin-cards.js guarantees it fits */
       display: flex;
       flex-direction: column;

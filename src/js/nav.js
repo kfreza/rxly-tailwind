@@ -20,8 +20,31 @@ export function initNav() {
   const JITTER_PX = 6; // ignore trackpad wobble
   let lastY = window.scrollY;
 
+  // Header stays shown during in-page jumps (scroll-padding expects it) and over pinned pricing,
+  // whose sticky stage sits at top: --nav-h and would leave a blank strip.
+  let jumping = false;
+  let jumpTimer = 0;
+  const pin = document.querySelector('[data-pin-section]');
+  const pinOnScreen = () => {
+    if (!pin?.classList.contains('cs_is_pinned')) return false;
+    const r = pin.getBoundingClientRect();
+    return r.top < window.innerHeight && r.bottom > 0;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[href^="#"]');
+    if (!a || a.getAttribute('href') === '#' || a.hasAttribute('data-scroll-top')) return;
+    jumping = true;
+    header.removeAttribute('data-hidden');
+    clearTimeout(jumpTimer);
+    jumpTimer = setTimeout(() => (jumping = false), 2000); // fallback where scrollend is missing
+  });
+  window.addEventListener('scrollend', () => {
+    jumping = false;
+    clearTimeout(jumpTimer);
+  });
+
   const updateHidden = (y) => {
-    if (y <= header.offsetHeight) {
+    if (y <= header.offsetHeight || jumping || pinOnScreen()) {
       header.removeAttribute('data-hidden');
       lastY = y;
       return;

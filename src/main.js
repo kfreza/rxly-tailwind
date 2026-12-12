@@ -12,15 +12,25 @@ import { initDotGlobes } from './js/dot-globe.js';
 import { initBdRing } from './js/bd-ring.js';
 import { initHexWall } from './js/hex-wall.js';
 
-initI18n();
-initTitleMotion(); // after i18n, so Bangla titles split by word
-initNav();
-initTabs();
-initAccordion();
-initPricing();
-initReveal();
-initScatter();
-initPinCards();
-initDotGlobes();
-initBdRing();
-initHexWall();
+document.documentElement.classList.add('cs_ready'); // head failsafe: scripts started
+
+// Each init runs on its own, so one failure can't stop the rest.
+const run = (init) => {
+  try {
+    init();
+  } catch (e) {
+    console.error(e);
+  }
+};
+run(initI18n);
+run(initTitleMotion); // after i18n, so Bangla titles split by word
+run(initNav);
+run(initTabs);
+run(initAccordion);
+run(initPricing);
+run(initReveal);
+run(initScatter);
+run(initPinCards);
+run(initDotGlobes);
+run(initBdRing);
+run(initHexWall);

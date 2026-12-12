@@ -81,8 +81,9 @@ html[lang='bn'] :is(h3, h4, .cs_faq_q, .cs_step_card_title) {
       --nav-h: 109px;
     }
   }
-  [id] {
-    scroll-margin-top: calc(var(--nav-h) + 20px);
+  /* Keeps anchor jumps and keyboard focus clear of the sticky header */
+  html {
+    scroll-padding-top: calc(var(--nav-h) + 20px);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
